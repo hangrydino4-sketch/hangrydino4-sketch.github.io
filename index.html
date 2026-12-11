@@ -272,7 +272,7 @@
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
       <div>
         <h2 class="text-2xl sm:text-3xl font-bold">Featured Python &amp; Security Projects</h2>
-        <p class="text-slate-400 text-sm mt-1">Click into any project's Live Demo to test it interactively, inspect its source code, and explore how its tools connect.</p>
+        <p class="text-slate-400 text-sm mt-1">Jump directly into any project's Live Demo, Source Code, or How It Works architecture breakdown.</p>
       </div>
       <!-- Category Filter -->
       <div class="flex gap-2 mono text-xs">
@@ -318,7 +318,7 @@
         </div>
         <ul class="text-slate-400 text-sm mt-2 space-y-1.5 list-disc list-inside leading-relaxed">
           <li>Deliver welcoming customer service by taking orders accurately at the front counter and processing payments efficiently.</li>
-          <li>Assemble, package, and verify orders for dine-in, carry-out, and mobile pickup to ensure speed, accuracy, and quality standards.</li>
+          <li>Assemble, package, and verify orders for dine-in, carry-out, and mobile pickup to ensure speed, accuracy, and food quality standards.</li>
           <li>Maintain a clean, organized, and well-stocked dining room and service area in compliance with health and safety guidelines.</li>
         </ul>
       </div>
@@ -424,7 +424,7 @@
           <span>&lt;/&gt; Source Code</span>
         </button>
         <button id="tab-how-btn" onclick="switchModalTab('how')" class="mono text-xs font-semibold px-3.5 sm:px-4 py-2.5 rounded-t-lg border-t border-x border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2 transition">
-          <svg class="w-3.5 h-3.5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"></path></svg>
+          <svg class="w-3.5 h-3.5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
           <span>How It Works</span>
         </button>
       </div>
@@ -471,10 +471,11 @@
           <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 sm:p-5 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h4 class="mono text-xs uppercase tracking-wider text-sky-400 font-bold flex items-center gap-2">
+                <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
                 <span>1. Pipeline &amp; Tool Integration</span>
               </h4>
               <span class="mono text-[11px] text-slate-400 bg-slate-950 border border-slate-800 px-2.5 py-0.5 rounded-full">
-                💡 Hover or focus underlined terms for definitions
+                Hover or focus underlined terms for definitions
               </span>
             </div>
             <div id="how-explanation" class="text-slate-300 text-xs sm:text-sm leading-relaxed"></div>
@@ -1955,7 +1956,7 @@ if __name__ == "__main__":
     let currentProjectId = "";
     let fimTampered = false;
 
-    // Render Clean Project Cards (How It Works stays hidden until clicking into the project modal)
+    // Render Project Cards with Live Demo, View Code, and How It Works buttons
     function renderProjects(filter = 'all') {
       const grid = document.getElementById('projects-grid');
       const filtered = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
@@ -1973,14 +1974,18 @@ if __name__ == "__main__":
             <div class="flex gap-2 flex-wrap mono text-xs text-slate-300 mb-5">
               ${project.tags.map(t => `<span class="bg-slate-900/90 border border-slate-800 px-2.5 py-1 rounded-md">${t}</span>`).join('')}
             </div>
-            <div class="grid grid-cols-2 gap-2.5">
-              <button onclick="openCodeModal('${project.id}', 'demo')" class="py-2.5 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 border border-emerald-500/40 hover:border-emerald-400">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                Live Demo
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button onclick="openCodeModal('${project.id}', 'demo')" class="py-2.5 px-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 font-semibold text-xs transition flex items-center justify-center gap-1.5 border border-emerald-500/40 hover:border-emerald-400">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span>Live Demo</span>
               </button>
-              <button onclick="openCodeModal('${project.id}', 'code')" class="py-2.5 px-3 rounded-xl bg-slate-800/90 hover:bg-sky-500 text-slate-200 hover:text-slate-950 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 border border-slate-700 hover:border-sky-400">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-                View Code
+              <button onclick="openCodeModal('${project.id}', 'code')" class="py-2.5 px-2.5 rounded-xl bg-slate-800/90 hover:bg-sky-500 text-slate-200 hover:text-slate-950 font-semibold text-xs transition flex items-center justify-center gap-1.5 border border-slate-700 hover:border-sky-400">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                <span>View Code</span>
+              </button>
+              <button onclick="openCodeModal('${project.id}', 'how')" class="py-2.5 px-2.5 rounded-xl bg-purple-500/15 hover:bg-purple-500 text-purple-300 hover:text-slate-950 font-semibold text-xs transition flex items-center justify-center gap-1.5 border border-purple-500/40 hover:border-purple-400">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                <span>How It Works</span>
               </button>
             </div>
           </div>
