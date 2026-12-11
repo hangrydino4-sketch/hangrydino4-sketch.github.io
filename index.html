@@ -56,15 +56,17 @@
       position: relative;
       display: inline-block;
       color: #7dd3fc;
-      border-bottom: 1px dashed rgba(56, 189, 248, 0.65);
+      border-bottom: 1px dashed rgba(56, 189, 248, 0.7);
       cursor: help;
       font-weight: 500;
       border-radius: 2px;
-      transition: color 0.15s ease, border-color 0.15s ease;
+      padding: 0 1px;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
     .term-tip:hover,
     .term-tip:focus {
       color: #e0f2fe;
+      background-color: rgba(56, 189, 248, 0.12);
       border-bottom-color: #38bdf8;
       outline: none;
     }
@@ -77,8 +79,8 @@
       left: 50%;
       transform: translateX(-50%) translateY(4px);
       width: max-content;
-      max-width: min(260px, calc(100vw - 32px));
-      padding: 8px 11px;
+      max-width: min(280px, calc(100vw - 32px));
+      padding: 9px 12px;
       border-radius: 10px;
       background-color: #020617;
       border: 1px solid #38bdf8;
@@ -89,11 +91,11 @@
       line-height: 1.45;
       text-align: left;
       white-space: normal;
-      box-shadow: 0 10px 25px -5px rgba(2, 6, 23, 0.9);
+      box-shadow: 0 12px 28px -5px rgba(2, 6, 23, 0.95);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      z-index: 45;
+      z-index: 80;
       transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
     }
     .term-tip:hover .term-bubble,
@@ -106,6 +108,16 @@
     .term-tip.tip-dismissed .term-bubble {
       opacity: 0 !important;
       visibility: hidden !important;
+    }
+
+    /* Clickable Flowchart Container */
+    .flowchart-trigger {
+      cursor: zoom-in;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .flowchart-trigger:hover {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 10px 25px -10px rgba(56, 189, 248, 0.25);
     }
   </style>
 </head>
@@ -260,9 +272,8 @@
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
       <div>
         <h2 class="text-2xl sm:text-3xl font-bold">Featured Python &amp; Security Projects</h2>
-        <p class="text-slate-400 text-sm mt-1">Click any project to inspect its complete, runnable Python source code and setup instructions.</p>
+        <p class="text-slate-400 text-sm mt-1">Click into any project's Live Demo to test it interactively, inspect its source code, and explore how its tools connect.</p>
       </div>
-      <!-- Category Filter -->
       <!-- Category Filter -->
       <div class="flex gap-2 mono text-xs">
         <button onclick="filterProjects('all')" id="filter-all" class="filter-btn bg-sky-500 text-slate-950 font-bold px-3 py-1.5 rounded-lg transition">All (6)</button>
@@ -382,11 +393,11 @@
     </div>
   </footer>
 
-  <!-- Project Source Code & Interactive Demo Modal -->
-  <div id="code-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+  <!-- Project Interactive Demo, Source Code & How It Works Modal (3 Tabs) -->
+  <div id="code-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
       <!-- Modal Header -->
-      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between gap-3 bg-slate-900">
+      <div class="px-5 sm:px-6 py-4 border-b border-slate-800 flex items-center justify-between gap-3 bg-slate-900">
         <div>
           <span id="modal-tag" class="mono text-xs text-sky-400">Python · AI</span>
           <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-white">Project Title</h3>
@@ -404,21 +415,25 @@
         </div>
       </div>
 
-      <!-- Modal Tabs -->
-      <div class="px-6 pt-3 bg-slate-900 border-b border-slate-800 flex gap-2">
-        <button id="tab-demo-btn" onclick="switchModalTab('demo')" class="mono text-xs font-bold px-4 py-2.5 rounded-t-lg border-t border-x border-slate-700 bg-slate-950 text-emerald-400 flex items-center gap-2">
-          <span>▶ Interactive Live Demo</span>
+      <!-- 3 Modal Tabs: Live Demo | Source Code | How It Works -->
+      <div class="px-5 sm:px-6 pt-3 bg-slate-900 border-b border-slate-800 flex flex-wrap gap-1.5 sm:gap-2">
+        <button id="tab-demo-btn" onclick="switchModalTab('demo')" class="mono text-xs font-bold px-3.5 sm:px-4 py-2.5 rounded-t-lg border-t border-x border-slate-700 bg-slate-950 text-emerald-400 flex items-center gap-2 transition">
+          <span>▶ Live Demo</span>
         </button>
-        <button id="tab-code-btn" onclick="switchModalTab('code')" class="mono text-xs font-semibold px-4 py-2.5 rounded-t-lg border-t border-x border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2">
-          <span>&lt;/&gt; Python Source Code</span>
+        <button id="tab-code-btn" onclick="switchModalTab('code')" class="mono text-xs font-semibold px-3.5 sm:px-4 py-2.5 rounded-t-lg border-t border-x border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2 transition">
+          <span>&lt;/&gt; Source Code</span>
+        </button>
+        <button id="tab-how-btn" onclick="switchModalTab('how')" class="mono text-xs font-semibold px-3.5 sm:px-4 py-2.5 rounded-t-lg border-t border-x border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2 transition">
+          <svg class="w-3.5 h-3.5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"></path></svg>
+          <span>How It Works</span>
         </button>
       </div>
 
       <!-- Modal Body -->
-      <div class="p-6 overflow-y-auto space-y-4 bg-slate-950/60">
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-4 bg-slate-950/60">
         <p id="modal-desc" class="text-slate-300 text-sm leading-relaxed"></p>
 
-        <!-- Interactive Demo Tab Panel -->
+        <!-- TAB 1: Interactive Demo Tab Panel -->
         <div id="modal-demo-panel" class="space-y-4">
           <div id="demo-controls" class="bg-slate-900/90 border border-slate-800 rounded-xl p-4"></div>
           <div class="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden">
@@ -435,7 +450,7 @@
           </div>
         </div>
 
-        <!-- Source Code Tab Panel -->
+        <!-- TAB 2: Source Code Tab Panel -->
         <div id="modal-code-panel" class="hidden space-y-4">
           <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
             <div class="mono text-xs text-slate-400">
@@ -449,8 +464,77 @@
 
           <pre class="bg-slate-950 border border-slate-800 rounded-xl p-4 overflow-x-auto text-xs mono text-slate-200 leading-relaxed"><code id="modal-code"></code></pre>
         </div>
+
+        <!-- TAB 3: How It Works (Architecture Flowchart + Artifacts + Hover Definitions) -->
+        <div id="modal-how-panel" class="hidden space-y-5">
+          <!-- Architecture Overview with Hoverable Terms -->
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 sm:p-5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="mono text-xs uppercase tracking-wider text-sky-400 font-bold flex items-center gap-2">
+                <span>1. Pipeline &amp; Tool Integration</span>
+              </h4>
+              <span class="mono text-[11px] text-slate-400 bg-slate-950 border border-slate-800 px-2.5 py-0.5 rounded-full">
+                💡 Hover or focus underlined terms for definitions
+              </span>
+            </div>
+            <div id="how-explanation" class="text-slate-300 text-xs sm:text-sm leading-relaxed"></div>
+          </div>
+
+          <!-- Interactive Click-to-Fullscreen Flowchart -->
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="mono text-xs uppercase tracking-wider text-emerald-400 font-bold">
+                2. System Architecture Flowchart
+              </h4>
+              <button type="button" onclick="openFlowchartFullscreen()" class="mono text-xs bg-sky-500/15 hover:bg-sky-500 text-sky-300 hover:text-slate-950 border border-sky-500/40 px-3 py-1 rounded-lg transition flex items-center gap-1.5 font-semibold">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+                Click Chart for Full Screen
+              </button>
+            </div>
+
+            <div id="how-flowchart-box" onclick="openFlowchartFullscreen()" role="button" tabindex="0" aria-label="Expand architecture flowchart to full screen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFlowchartFullscreen();}" class="flowchart-trigger bg-slate-950 border border-slate-800 rounded-xl p-3 sm:p-4 relative group">
+              <div id="how-flowchart-svg"></div>
+              <div class="mt-2 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] mono text-slate-400">
+                <span>Shows data handoffs, schemas, and guardrails between tools</span>
+                <span class="text-sky-400 group-hover:underline">⛶ Expand Full Screen</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pipeline Data Artifacts -->
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="mono text-xs uppercase tracking-wider text-purple-400 font-bold">
+                3. Pipeline Data Artifacts (Input → Tool Handoff → Output)
+              </h4>
+              <span class="mono text-[11px] text-slate-500">Real structures passed between steps</span>
+            </div>
+            <div id="how-artifacts-grid" class="grid md:grid-cols-3 gap-3"></div>
+          </div>
+        </div>
       </div>
     </div>
+  </div>
+
+  <!-- Full-Screen Flowchart Lightbox Modal -->
+  <div id="flowchart-fullscreen-modal" onclick="if(event.target===this) closeFlowchartFullscreen()" class="fixed inset-0 z-[60] hidden bg-slate-950/95 backdrop-blur-md flex flex-col p-4 sm:p-8">
+    <div class="max-w-6xl w-full mx-auto flex items-center justify-between gap-4 pb-4 border-b border-slate-800">
+      <div>
+        <span class="mono text-xs text-sky-400 uppercase tracking-wider">Full-Screen Architecture Diagram</span>
+        <h3 id="fullscreen-chart-title" class="text-base sm:text-xl font-bold text-white">Project Flowchart</h3>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline mono text-xs text-slate-400">Press ESC or click outside to exit</span>
+        <button onclick="closeFlowchartFullscreen()" class="mono text-xs bg-slate-800 hover:bg-rose-500/20 text-slate-200 hover:text-rose-300 border border-slate-700 hover:border-rose-500/40 px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 font-semibold">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          Exit Full Screen
+        </button>
+      </div>
+    </div>
+    <div class="flex-1 flex items-center justify-center overflow-auto py-4">
+      <div id="fullscreen-chart-container" class="w-full max-w-6xl bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 sm:p-8 shadow-2xl"></div>
+    </div>
+    <div id="fullscreen-chart-caption" class="max-w-5xl w-full mx-auto pt-3 border-t border-slate-800/80 text-xs sm:text-sm text-slate-300 text-center"></div>
   </div>
 
   <!-- Contact Modal -->
@@ -623,7 +707,7 @@
   </div>
 
   <!-- Custom Toast Notification (Replaces alert()) -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-800 border border-sky-500/50 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-sm">
+  <div id="toast" class="fixed bottom-5 right-5 z-[70] hidden bg-slate-800 border border-sky-500/50 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-sm">
     <span class="w-2 h-2 rounded-full bg-sky-400"></span>
     <span id="toast-msg">Copied to clipboard!</span>
   </div>
@@ -633,35 +717,40 @@
     // 0. GLOSSARY & ACCESSIBLE TOOLTIP HELPER FOR TECHNICAL TERMS
     // =========================================================================
     const TERM_GLOSSARY = {
-      'SOC': 'Security Operations Center: a team and system that monitors a network around the clock to spot and stop cyberattacks.',
-      'Gemini 2.5 Flash': 'A fast Google AI language model that reads logs, reasons about threats, and decides which helper functions to run.',
-      'tool-calling': 'A feature that lets an AI model ask Python to run specific helper functions and send back real facts before answering.',
-      'Pydantic': 'A Python library that forces AI text into a strict, predictable data format so downstream code never breaks.',
-      'ipaddress': 'A built-in Python module used to inspect IP addresses and check whether they belong to a private local network.',
-      'RFC 1918': 'The standard set of private IP address ranges (like 192.168.x.x) reserved for internal home or office networks.',
-      'UFW': 'Uncomplicated Firewall: a simple Linux tool used to block or allow network traffic by IP address.',
-      'RAG': 'Retrieval-Augmented Generation: a pattern that looks up trusted facts first and feeds them to an AI so it does not guess.',
-      'embeddings': 'Lists of numbers generated by an AI model that capture the meaning of text so similar alerts can be matched.',
-      'ChromaDB': 'A lightweight vector database that stores number embeddings and finds the closest matching records in milliseconds.',
-      'FIM': 'File Integrity Monitor: a security check that watches important files and alerts when their contents change unexpectedly.',
-      'MITRE ATT&CK': 'A public encyclopedia of real-world attacker tactics and techniques used by defenders to classify threats.',
-      '.eml': 'The standard file format used to save a single raw email message along with all of its hidden routing headers.',
-      'email.parser': 'A built-in Python module that splits a raw email file into readable parts like From, Subject, headers, and body text.',
-      'SPF': 'Sender Policy Framework: an email security record that lists which mail servers are allowed to send mail for a domain.',
-      'DKIM': 'DomainKeys Identified Mail: a digital signature attached to an email to prove it was not altered in transit.',
-      'regex': 'Regular expressions: compact text-matching patterns used to pull specific pieces like IP addresses or links out of messy logs.',
-      'SSH': 'Secure Shell: an encrypted network protocol administrators use to log into and control Linux servers remotely.',
-      'auth.log': 'The Linux system log file that records every login attempt, password failure, and authentication event.',
-      'Counter': 'A Python dictionary tool from the collections module that automatically tallies how many times each item appears.',
-      'brute-force': 'An automated attack that rapidly tries thousands of username and password guesses to break into an account.',
-      'TCP': 'Transmission Control Protocol: the core internet protocol that establishes reliable connections between two computers.',
-      'ports': 'Numbered network doorways on a computer (such as port 22 for SSH or port 80 for web traffic) where services listen.',
-      'sockets': 'Python low-level networking endpoints that open a direct connection to a remote IP address and port.',
-      'ThreadPoolExecutor': 'A Python tool that runs many tasks at the same time across worker threads instead of waiting one by one.',
-      'service banner': 'A short greeting message sent by a network service when connected, often revealing its software name and version.',
-      'SHA-256': 'A one-way cryptographic algorithm that turns any file into a unique 64-character digital fingerprint.',
-      'hashlib': 'A built-in Python library for computing secure fingerprints (hashes) like SHA-256 from files or text.',
-      'JSON': 'JavaScript Object Notation: a clean, human-readable text format for saving structured key-value data to a file.'
+      'SOC': 'Security Operations Center: a team and automated pipeline that monitors a network around the clock to spot and stop cyberattacks.',
+      'Gemini 2.5 Flash': 'A fast Google AI language model that reads logs, reasons about threats, and decides which Python helper functions to run.',
+      'tool-calling': 'A feature that lets an AI model pause and ask Python to execute real lookup functions before writing its conclusion.',
+      'SIEM': 'Security Information and Event Management: a central system that collects and searches login and security records across servers.',
+      'ASN': 'Autonomous System Number: a unique identifier assigned to each internet network operator or hosting provider.',
+      'Pydantic': 'A Python validation library that forces AI output into a strict, predictable JSON schema so downstream automation never breaks.',
+      'ipaddress': 'A built-in Python module used to inspect IP addresses and verify whether they belong to private or public network blocks.',
+      'RFC 1918': 'The standard set of private IPv4 address ranges (10.x.x.x, 172.16–31.x.x, 192.168.x.x) reserved for internal local networks.',
+      'UFW': 'Uncomplicated Firewall: a Linux command-line firewall tool used to block or allow network traffic by IP address or port.',
+      'RAG': 'Retrieval-Augmented Generation: a pattern that retrieves verified reference documents first so the AI cites facts instead of guessing.',
+      'embeddings': 'High-dimensional numeric vectors created by an AI model that capture the semantic meaning of text for similarity search.',
+      'ChromaDB': 'An in-memory vector database that stores numeric embeddings and finds the closest matching threat records in milliseconds.',
+      'cosine distance': 'A mathematical score measuring how close two embedding vectors are in meaning—lower numbers mean a stronger match.',
+      'FIM': 'File Integrity Monitor: a defensive tool that tracks cryptographic hashes of critical files and alerts on unauthorized edits.',
+      'MITRE ATT&CK': 'A globally recognized knowledge base of real-world attacker tactics and techniques used by defenders to classify threats.',
+      '.eml': 'The standard file format for saving a raw email message including all hidden routing headers, MIME boundaries, and body text.',
+      'email.parser': 'A built-in Python module that parses raw email bytes into structured headers (From, Reply-To, Auth-Results) and body parts.',
+      'SPF': 'Sender Policy Framework: a DNS record specifying which mail servers are authorized to send email on behalf of a domain.',
+      'DKIM': 'DomainKeys Identified Mail: a cryptographic signature attached to an email proving the message was not altered in transit.',
+      'DMARC': 'Domain-based Message Authentication, Reporting & Conformance: a policy telling mail servers how to handle emails that fail SPF or DKIM.',
+      'heuristics': 'Rule-based detection checks (such as mismatched Reply-To domains or raw IP links) used to flag suspicious patterns fast.',
+      'regex': 'Regular expressions: compact pattern-matching syntax used to extract structured tokens like IPv4 addresses or URLs from raw text.',
+      'SSH': 'Secure Shell: an encrypted network protocol administrators use to log into and manage Linux servers remotely.',
+      'auth.log': 'The Linux authentication log (/var/log/auth.log) recording every SSH login attempt, password failure, and sudo event.',
+      'Counter': 'A specialized Python dictionary from the collections module that automatically counts occurrences of items like offending IPs.',
+      'brute-force': 'An automated attack that rapidly guesses thousands of username and password combinations to break into an account.',
+      'TCP': 'Transmission Control Protocol: the core internet transport protocol that establishes reliable connections via a three-way handshake.',
+      'ports': 'Numbered network endpoints on a host (such as port 22 for SSH or port 80 for HTTP) where specific services listen.',
+      'sockets': 'Low-level Python networking endpoints used to open direct TCP connections to a target IP address and port.',
+      'ThreadPoolExecutor': 'A Python concurrency utility that runs many I/O tasks in parallel across worker threads instead of waiting sequentially.',
+      'service banner': 'An initial greeting string returned by a network service upon connection, often revealing software name and version.',
+      'SHA-256': 'A one-way cryptographic hash function that converts any file into a unique 64-character hexadecimal digital fingerprint.',
+      'hashlib': 'A built-in Python cryptography library used to compute secure digests such as SHA-256 across file byte chunks.',
+      'JSON': 'JavaScript Object Notation: a lightweight, structured key-value text format used to store baselines and exchange API data.'
     };
 
     function term(label, key = label) {
@@ -696,6 +785,11 @@
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        const fsModal = document.getElementById('flowchart-fullscreen-modal');
+        if (fsModal && !fsModal.classList.contains('hidden')) {
+          closeFlowchartFullscreen();
+          return;
+        }
         document.querySelectorAll('.term-tip').forEach(el => {
           el.classList.add('tip-dismissed');
           el.blur();
@@ -704,7 +798,7 @@
     });
 
     // =========================================================================
-    // 1. COMPLETE RUNNABLE PYTHON PROJECTS DATA
+    // 1. COMPLETE RUNNABLE PYTHON PROJECTS DATA (WITH HOW-IT-WORKS & ARTIFACTS)
     // =========================================================================
     const PROJECTS = [
       {
@@ -717,12 +811,16 @@
         shortDesc: 'Autonomous SOC agent using Gemini 2.5 Flash tool-calling, Pydantic structured outputs, and an ipaddress deterministic firewall guardrail to prevent blocking private/RFC1918 IPs.',
         tags: ['Python 3', 'google-genai', 'Pydantic', 'Tool Calling', 'Guardrails'],
         howItWorks: `
-          <p class="text-slate-300 text-xs leading-relaxed">
-            This ${term('SOC')} pipeline pairs an AI investigator with a strict Python safety check. First, ${term('Gemini 2.5 Flash')} reads a login log and uses ${term('tool-calling')} to query Python lookup functions for IP reputation and login history. Next, ${term('Pydantic')} packs those findings into a clean report with a suggested ${term('UFW')} firewall rule. Finally, Python's ${term('ipaddress')} module inspects the IP and blocks the rule if it belongs to a private ${term('RFC 1918')} network.
+          <p>
+            This ${term('SOC')} pipeline pairs an AI investigator with a strict Python safety check so automated firewall blocks never take down internal servers. First, ${term('Gemini 2.5 Flash')} reads a raw Linux ${term('auth.log')} snippet and uses ${term('tool-calling')} to invoke two Python functions: one checks threat intelligence reputation and ${term('ASN')} ownership, while the other queries ${term('SIEM')} login records to see if the attacker succeeded.
+          </p>
+          <p class="mt-2">
+            Next, ${term('Pydantic')} forces the model's findings into a strict ${term('JSON')} schema containing a proposed ${term('UFW')} firewall command. Before any command is approved, Python's built-in ${term('ipaddress')} module inspects the target IP and blocks execution if it falls inside an internal ${term('RFC 1918')} private network.
           </p>
         `,
+        diagramCaption: 'Data flows from /var/log/auth.log into Gemini 2.5 Flash, which triggers bidirectional Python tool calls, validates output via Pydantic, and passes through an RFC 1918 ipaddress guardrail.',
         diagramSvg: `
-          <svg viewBox="0 0 540 132" class="w-full h-auto" role="img" aria-label="Flowchart showing auth.log feeding Gemini 2.5 Flash, calling Python lookup tools, formatting via Pydantic, and passing through an ipaddress guardrail to UFW.">
+          <svg viewBox="0 0 680 185" class="w-full h-auto" role="img" aria-label="Flowchart showing auth.log feeding Gemini 2.5 Flash, calling Python lookup tools, formatting via Pydantic, and passing through an ipaddress guardrail to UFW.">
             <defs>
               <marker id="arr-sky-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
@@ -730,44 +828,82 @@
               <marker id="arr-em-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
               </marker>
+              <marker id="arr-pur-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#c084fc"/>
+              </marker>
             </defs>
-            <!-- Step 1 -->
-            <rect x="6" y="14" width="112" height="48" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
-            <text x="62" y="34" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">auth.log</text>
-            <text x="62" y="50" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">Raw SSH events</text>
+            <!-- Node 1: auth.log -->
+            <rect x="10" y="24" width="126" height="62" rx="10" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+            <text x="73" y="49" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">auth.log</text>
+            <text x="73" y="68" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">Raw SSH log lines</text>
 
-            <line x1="118" y1="38" x2="146" y2="38" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arr-sky-1)"/>
-            <text x="132" y="31" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-family="Inter, sans-serif">text</text>
+            <line x1="136" y1="55" x2="174" y2="55" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-sky-1)"/>
+            <text x="155" y="46" text-anchor="middle" fill="#7dd3fc" font-size="9" font-family="JetBrains Mono, monospace">prompt</text>
 
-            <!-- Step 2 -->
-            <rect x="148" y="14" width="124" height="48" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-            <text x="210" y="34" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">Gemini Flash</text>
-            <text x="210" y="50" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">Plans &amp; investigates</text>
+            <!-- Node 2: Gemini 2.5 Flash -->
+            <rect x="176" y="24" width="154" height="62" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+            <text x="253" y="49" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">Gemini 2.5 Flash</text>
+            <text x="253" y="68" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">Plans &amp; calls tools</text>
 
-            <!-- Tool loop below Step 2 -->
-            <line x1="192" y1="62" x2="192" y2="84" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arr-sky-1)"/>
-            <line x1="228" y1="84" x2="228" y2="62" stroke="#10b981" stroke-width="1.3" marker-end="url(#arr-em-1)"/>
-            <rect x="140" y="86" width="140" height="38" rx="7" fill="#020617" stroke="#475569" stroke-width="1.2"/>
-            <text x="210" y="102" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600" font-family="JetBrains Mono, monospace">Python Lookup Tools</text>
-            <text x="210" y="116" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="Inter, sans-serif">IP score &amp; login history</text>
+            <!-- Bidirectional Tool Loop -->
+            <line x1="226" y1="86" x2="226" y2="116" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arr-sky-1)"/>
+            <text x="196" y="105" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-family="JetBrains Mono, monospace">invoke()</text>
+            <line x1="280" y1="116" x2="280" y2="86" stroke="#10b981" stroke-width="1.5" marker-end="url(#arr-em-1)"/>
+            <text x="313" y="105" text-anchor="middle" fill="#6ee7b7" font-size="8.5" font-family="JetBrains Mono, monospace">dict JSON</text>
 
-            <line x1="272" y1="38" x2="300" y2="38" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arr-sky-1)"/>
-            <text x="286" y="31" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-family="Inter, sans-serif">notes</text>
+            <rect x="164" y="118" width="178" height="52" rx="9" fill="#020617" stroke="#334155" stroke-width="1.4"/>
+            <text x="253" y="139" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">Python Lookup Tools</text>
+            <text x="253" y="156" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">IP Reputation + SIEM Logins</text>
 
-            <!-- Step 3 -->
-            <rect x="302" y="14" width="104" height="48" rx="8" fill="#0f172a" stroke="#a855f7" stroke-width="1.5"/>
-            <text x="354" y="34" text-anchor="middle" fill="#d8b4fe" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">Pydantic</text>
-            <text x="354" y="50" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">Strict JSON report</text>
+            <!-- Arrow to Pydantic -->
+            <line x1="330" y1="55" x2="368" y2="55" stroke="#c084fc" stroke-width="1.8" marker-end="url(#arr-pur-1)"/>
+            <text x="349" y="46" text-anchor="middle" fill="#d8b4fe" font-size="9" font-family="JetBrains Mono, monospace">schema</text>
 
-            <line x1="406" y1="38" x2="432" y2="38" stroke="#10b981" stroke-width="1.5" marker-end="url(#arr-em-1)"/>
-            <text x="419" y="31" text-anchor="middle" fill="#6ee7b7" font-size="8.5" font-family="Inter, sans-serif">rule</text>
+            <!-- Node 3: Pydantic -->
+            <rect x="370" y="24" width="132" height="62" rx="10" fill="#0f172a" stroke="#a855f7" stroke-width="1.8"/>
+            <text x="436" y="49" text-anchor="middle" fill="#d8b4fe" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">Pydantic</text>
+            <text x="436" y="68" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">TriageReport JSON</text>
 
-            <!-- Step 4 -->
-            <rect x="434" y="14" width="100" height="48" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
-            <text x="484" y="34" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">ipaddress</text>
-            <text x="484" y="50" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">Guards UFW block</text>
+            <!-- Arrow to ipaddress Guardrail -->
+            <line x1="502" y1="55" x2="538" y2="55" stroke="#10b981" stroke-width="1.8" marker-end="url(#arr-em-1)"/>
+            <text x="520" y="46" text-anchor="middle" fill="#6ee7b7" font-size="9" font-family="JetBrains Mono, monospace">IP</text>
+
+            <!-- Node 4: ipaddress Guardrail -->
+            <rect x="540" y="24" width="130" height="62" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.8"/>
+            <text x="605" y="49" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">ipaddress</text>
+            <text x="605" y="68" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">RFC 1918 UFW Guard</text>
           </svg>
         `,
+        artifacts: [
+          {
+            stage: 'Artifact A · Raw Input',
+            title: '/var/log/auth.log Event',
+            caption: `Incoming ${term('SSH')} authentication failures and compromise line fed into ${term('Gemini 2.5 Flash')}.`,
+            code: `Dec 10 04:11:06 bastion sshd: Failed password for root from 185.220.101.44
+Dec 10 04:11:12 bastion sshd: Accepted password for deploy from 185.220.101.44`
+          },
+          {
+            stage: 'Artifact B · Tool Handoff',
+            title: 'Python Tool Return Dict',
+            caption: `Deterministic facts returned via ${term('tool-calling')} from mock threat intel & ${term('SIEM')} functions.`,
+            code: `{
+  "abuse_confidence_score": 98,
+  "isp": "Tor Exit Relay",
+  "successful_login_found": true,
+  "username": "deploy"
+}`
+          },
+          {
+            stage: 'Artifact C · Guarded Output',
+            title: 'Validated TriageReport',
+            caption: `Enforced by ${term('Pydantic')} and cleared by ${term('ipaddress')} (${term('RFC 1918')} check) before ${term('UFW')}.`,
+            code: `{
+  "target_ip": "185.220.101.44",
+  "severity": "CRITICAL",
+  "recommended_ufw_command": "sudo ufw deny from 185.220.101.44"
+}`
+          }
+        ],
         runCmd: 'export GEMINI_API_KEY="your_key" && python3 soc_triage_agent.py',
         code: `# Installation:
 # pip install google-genai pydantic
@@ -957,12 +1093,16 @@ if __name__ == "__main__":
         shortDesc: 'Zero-dependency Retrieval-Augmented Generation CLI that embeds MITRE ATT&CK Linux persistence techniques with gemini-embedding-001 into in-memory ChromaDB to triage FIM alerts with citations.',
         tags: ['Python 3', 'google-genai', 'ChromaDB', 'RAG', 'MITRE ATT&CK'],
         howItWorks: `
-          <p class="text-slate-300 text-xs leading-relaxed">
-            This ${term('RAG')} tool keeps AI answers grounded in verified security notes. First, Python turns built-in ${term('MITRE ATT&CK')} entries into number ${term('embeddings')} and stores them inside ${term('ChromaDB')}. When a ${term('FIM')} alert arrives, the script converts the alert into numbers too and pulls the top two matches from ChromaDB. ${term('Gemini 2.5 Flash')} then writes fix steps citing only those matched notes.
+          <p>
+            This ${term('RAG')} threat-hunting pipeline prevents AI hallucinations by grounding every answer in verified security intelligence. At startup, Python converts six curated ${term('MITRE ATT&CK')} Linux persistence techniques into numeric ${term('embeddings')} using <code>gemini-embedding-001</code> and indexes them inside an in-memory ${term('ChromaDB')} vector store.
+          </p>
+          <p class="mt-2">
+            When a ${term('FIM')} alert fires, the script embeds the alert text, ranks records by ${term('cosine distance')}, and feeds only the top two matching MITRE entries into ${term('Gemini 2.5 Flash')} to generate cited Linux remediation steps.
           </p>
         `,
+        diagramCaption: 'MITRE ATT&CK techniques are pre-indexed as vector embeddings in ChromaDB; incoming FIM alerts are embedded and matched by cosine distance before Gemini 2.5 Flash writes a cited briefing.',
         diagramSvg: `
-          <svg viewBox="0 0 540 132" class="w-full h-auto" role="img" aria-label="Flowchart showing MITRE ATT&CK notes embedded into ChromaDB, queried by a FIM alert, and passed to Gemini 2.5 Flash for a cited response.">
+          <svg viewBox="0 0 680 185" class="w-full h-auto" role="img" aria-label="Flowchart showing MITRE ATT&CK notes embedded into ChromaDB, queried by a FIM alert, and passed to Gemini 2.5 Flash for a cited response.">
             <defs>
               <marker id="arr-em-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
@@ -970,40 +1110,75 @@ if __name__ == "__main__":
               <marker id="arr-sky-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
               </marker>
+              <marker id="arr-pur-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#c084fc"/>
+              </marker>
             </defs>
-            <!-- Top Row: Alert -> Embedding -> ChromaDB -> Gemini -->
-            <rect x="6" y="14" width="106" height="46" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
-            <text x="59" y="33" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">FIM Alert</text>
-            <text x="59" y="49" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">Changed file path</text>
+            <!-- Node 1: FIM Alert -->
+            <rect x="10" y="24" width="126" height="62" rx="10" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+            <text x="73" y="49" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">FIM Alert</text>
+            <text x="73" y="68" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">Modified file path</text>
 
-            <line x1="112" y1="37" x2="138" y2="37" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arr-sky-2)"/>
-            <text x="125" y="30" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-family="Inter, sans-serif">text</text>
+            <line x1="136" y1="55" x2="172" y2="55" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-sky-2)"/>
+            <text x="154" y="46" text-anchor="middle" fill="#7dd3fc" font-size="9" font-family="JetBrains Mono, monospace">text</text>
 
-            <rect x="140" y="14" width="114" height="46" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-            <text x="197" y="33" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">Embed Model</text>
-            <text x="197" y="49" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">Text to numbers</text>
+            <!-- Node 2: Embed Model -->
+            <rect x="174" y="24" width="144" height="62" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+            <text x="246" y="49" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">Embed Model</text>
+            <text x="246" y="68" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">Text → float vector</text>
 
-            <line x1="254" y1="37" x2="282" y2="37" stroke="#10b981" stroke-width="1.5" marker-end="url(#arr-em-2)"/>
-            <text x="268" y="30" text-anchor="middle" fill="#6ee7b7" font-size="8.5" font-family="Inter, sans-serif">query</text>
+            <line x1="318" y1="55" x2="356" y2="55" stroke="#10b981" stroke-width="1.8" marker-end="url(#arr-em-2)"/>
+            <text x="337" y="46" text-anchor="middle" fill="#6ee7b7" font-size="9" font-family="JetBrains Mono, monospace">query</text>
 
-            <rect x="284" y="14" width="114" height="46" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
-            <text x="341" y="33" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">ChromaDB</text>
-            <text x="341" y="49" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">Finds top 2 matches</text>
-
-            <line x1="398" y1="37" x2="426" y2="37" stroke="#10b981" stroke-width="1.5" marker-end="url(#arr-em-2)"/>
-            <text x="412" y="30" text-anchor="middle" fill="#6ee7b7" font-size="8.5" font-family="Inter, sans-serif">facts</text>
-
-            <rect x="428" y="14" width="106" height="46" rx="8" fill="#0f172a" stroke="#a855f7" stroke-width="1.5"/>
-            <text x="481" y="33" text-anchor="middle" fill="#d8b4fe" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">Gemini Flash</text>
-            <text x="481" y="49" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">Cited fix guide</text>
+            <!-- Node 3: ChromaDB -->
+            <rect x="358" y="24" width="144" height="62" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.8"/>
+            <text x="430" y="49" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">ChromaDB</text>
+            <text x="430" y="68" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">Top-2 vector matches</text>
 
             <!-- Bottom Knowledge Base feeding ChromaDB -->
-            <rect x="266" y="86" width="150" height="38" rx="7" fill="#020617" stroke="#475569" stroke-width="1.2"/>
-            <text x="341" y="102" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600" font-family="JetBrains Mono, monospace">MITRE ATT&amp;CK Notes</text>
-            <text x="341" y="116" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="Inter, sans-serif">6 Linux persistence rules</text>
-            <line x1="341" y1="86" x2="341" y2="62" stroke="#10b981" stroke-width="1.3" marker-end="url(#arr-em-2)"/>
+            <rect x="336" y="118" width="188" height="52" rx="9" fill="#020617" stroke="#334155" stroke-width="1.4"/>
+            <text x="430" y="139" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">MITRE ATT&amp;CK KB</text>
+            <text x="430" y="156" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">6 Linux persistence rules</text>
+            <line x1="430" y1="118" x2="430" y2="88" stroke="#10b981" stroke-width="1.5" marker-end="url(#arr-em-2)"/>
+            <text x="466" y="106" text-anchor="middle" fill="#6ee7b7" font-size="8.5" font-family="JetBrains Mono, monospace">vectors</text>
+
+            <line x1="502" y1="55" x2="538" y2="55" stroke="#c084fc" stroke-width="1.8" marker-end="url(#arr-pur-2)"/>
+            <text x="520" y="46" text-anchor="middle" fill="#d8b4fe" font-size="9" font-family="JetBrains Mono, monospace">context</text>
+
+            <!-- Node 4: Gemini Flash -->
+            <rect x="540" y="24" width="130" height="62" rx="10" fill="#0f172a" stroke="#a855f7" stroke-width="1.8"/>
+            <text x="605" y="49" text-anchor="middle" fill="#d8b4fe" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">Gemini Flash</text>
+            <text x="605" y="68" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">Cited fix briefing</text>
           </svg>
         `,
+        artifacts: [
+          {
+            stage: 'Artifact A · FIM Alert Input',
+            title: 'File Tampering Event',
+            caption: `A ${term('SHA-256')} change alert from a ${term('FIM')} agent monitoring Linux system services.`,
+            code: `ALERT: Unauthorized SHA-256 hash change detected in
+/etc/systemd/system/backup.service`
+          },
+          {
+            stage: 'Artifact B · Vector Retrieval',
+            title: 'ChromaDB Similarity Hit',
+            caption: `Matched ${term('embeddings')} inside ${term('ChromaDB')} ranked by lowest ${term('cosine distance')}.`,
+            code: `{
+  "ids": ["T1543.002", "T1053.003"],
+  "distances": [0.184, 0.492],
+  "top_match": "Systemd Service Persistence"
+}`
+          },
+          {
+            stage: 'Artifact C · Grounded Briefing',
+            title: 'Cited Remediation Output',
+            caption: `Generated by ${term('Gemini 2.5 Flash')} strictly from retrieved ${term('MITRE ATT&CK')} context.`,
+            code: `Vector: Systemd Service Hijacking [MITRE T1543.002]
+1. sudo systemctl stop backup.service
+2. sudo systemctl disable backup.service
+3. sudo systemctl daemon-reload`
+          }
+        ],
         runCmd: 'export GEMINI_API_KEY="your_key" && python3 rag_threat_hunter.py',
         code: `# Installation:
 # pip install google-genai chromadb
@@ -1202,43 +1377,82 @@ if __name__ == "__main__":
         shortDesc: 'Parses raw .eml email headers to validate SPF/DKIM records, extracts embedded URLs, and uses an LLM to explain social engineering red flags.',
         tags: ['Python 3', 'email.parser', 'Regex', 'Gemini API'],
         howItWorks: `
-          <p class="text-slate-300 text-xs leading-relaxed">
-            This script inspects suspicious emails step by step. Python's ${term('email.parser')} opens a raw ${term('.eml')} file and separates the sender headers from the message body. Next, ${term('regex')} scans the text to pull out hidden web links, while rule checks flag mismatched reply addresses and failed ${term('SPF')} or ${term('DKIM')} checks. Those clues are then summarized into a clear risk report.
+          <p>
+            This triage script dissects suspicious emails before a user clicks a malicious link. Python's built-in ${term('email.parser')} reads raw ${term('.eml')} bytes and separates routing headers from plain-text body content.
+          </p>
+          <p class="mt-2">
+            Next, a ${term('regex')} scanner extracts every embedded URL while ${term('heuristics')} inspect <code>Authentication-Results</code> for failed ${term('SPF')}, ${term('DKIM')}, or ${term('DMARC')} checks and mismatched <code>Reply-To</code> domains, producing a structured red-flag report.
           </p>
         `,
+        diagramCaption: 'Raw .eml files pass through Python email.parser into a structured dictionary, where regex URL extraction and SPF/DKIM/DMARC heuristics generate a Triage Report.',
         diagramSvg: `
-          <svg viewBox="0 0 540 90" class="w-full h-auto" role="img" aria-label="Flowchart showing a .eml file parsed by email.parser, scanned by regex and SPF/DKIM checks, and output as a Triage Report.">
+          <svg viewBox="0 0 680 130" class="w-full h-auto" role="img" aria-label="Flowchart showing a .eml file parsed by email.parser, scanned by regex and SPF/DKIM checks, and output as a Triage Report.">
             <defs>
               <marker id="arr-sky-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
               </marker>
+              <marker id="arr-amb-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+              </marker>
+              <marker id="arr-em-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+              </marker>
             </defs>
-            <rect x="6" y="20" width="102" height="48" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
-            <text x="57" y="40" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">.eml File</text>
-            <text x="57" y="56" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">Raw email bytes</text>
+            <rect x="10" y="34" width="126" height="62" rx="10" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+            <text x="73" y="59" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">.eml File</text>
+            <text x="73" y="78" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">Raw RFC-822 bytes</text>
 
-            <line x1="108" y1="44" x2="136" y2="44" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arr-sky-3)"/>
-            <text x="122" y="37" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-family="Inter, sans-serif">bytes</text>
+            <line x1="136" y1="65" x2="174" y2="65" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-sky-3)"/>
+            <text x="155" y="56" text-anchor="middle" fill="#7dd3fc" font-size="9" font-family="JetBrains Mono, monospace">bytes</text>
 
-            <rect x="138" y="20" width="118" height="48" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-            <text x="197" y="40" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">email.parser</text>
-            <text x="197" y="56" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">Splits headers &amp; body</text>
+            <rect x="176" y="34" width="146" height="62" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+            <text x="249" y="59" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">email.parser</text>
+            <text x="249" y="78" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">Splits headers &amp; body</text>
 
-            <line x1="256" y1="44" x2="284" y2="44" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arr-sky-3)"/>
-            <text x="270" y="37" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-family="Inter, sans-serif">fields</text>
+            <line x1="322" y1="65" x2="360" y2="65" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#arr-amb-3)"/>
+            <text x="341" y="56" text-anchor="middle" fill="#fcd34d" font-size="9" font-family="JetBrains Mono, monospace">dict</text>
 
-            <rect x="286" y="20" width="122" height="48" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
-            <text x="347" y="40" text-anchor="middle" fill="#fcd34d" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">Regex &amp; Auth</text>
-            <text x="347" y="56" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">URLs, SPF &amp; DKIM</text>
+            <rect x="362" y="34" width="150" height="62" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8"/>
+            <text x="437" y="59" text-anchor="middle" fill="#fcd34d" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">Regex &amp; Auth</text>
+            <text x="437" y="78" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">URLs, SPF &amp; DKIM</text>
 
-            <line x1="408" y1="44" x2="434" y2="44" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arr-sky-3)"/>
-            <text x="421" y="37" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-family="Inter, sans-serif">flags</text>
+            <line x1="512" y1="65" x2="548" y2="65" stroke="#10b981" stroke-width="1.8" marker-end="url(#arr-em-3)"/>
+            <text x="530" y="56" text-anchor="middle" fill="#6ee7b7" font-size="9" font-family="JetBrains Mono, monospace">flags</text>
 
-            <rect x="436" y="20" width="98" height="48" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
-            <text x="485" y="40" text-anchor="middle" fill="#34d399" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">Risk Report</text>
-            <text x="485" y="56" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">Red-flag summary</text>
+            <rect x="550" y="34" width="120" height="62" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.8"/>
+            <text x="610" y="59" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">Risk Report</text>
+            <text x="610" y="78" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">Red-flag summary</text>
           </svg>
         `,
+        artifacts: [
+          {
+            stage: 'Artifact A · Raw .eml Header',
+            title: 'Incoming Mail Envelope',
+            caption: `Raw headers extracted from a ${term('.eml')} file showing spoofed display sender and ${term('SPF')} failure.`,
+            code: `From: "Billing" <billing@microsoft-support.com>
+Reply-To: pay@micros0ft-billing-alert.ru
+Authentication-Results: spf=fail; dkim=none`
+          },
+          {
+            stage: 'Artifact B · Parsed Structure',
+            title: 'email.parser + Regex Dict',
+            caption: `Normalized fields and extracted IP-based link produced by ${term('email.parser')} and ${term('regex')}.`,
+            code: `{
+  "from": "billing@microsoft-support.com",
+  "reply_to": "pay@micros0ft-billing-alert.ru",
+  "urls": ["http://91.214.124.88/auth/login.php"]
+}`
+          },
+          {
+            stage: 'Artifact C · Triage Output',
+            title: 'Heuristic Flag Summary',
+            caption: `Actionable red flags surfaced by ${term('heuristics')} checking ${term('SPF')}, ${term('DKIM')}, and ${term('DMARC')}.`,
+            code: `[!] Heuristic Flags:
+  - Mismatch between From and Reply-To
+  - SPF or DKIM authentication failed!
+  - Direct IP address used in URL`
+          }
+        ],
         runCmd: 'python3 phishing_triage.py suspicious_email.eml',
         code: `#!/usr/bin/env python3
 """
@@ -1315,43 +1529,79 @@ if __name__ == "__main__":
         shortDesc: 'Monitors /var/log/auth.log in real time on Ubuntu/Debian servers, detects repeated failed SSH login attempts, and flags brute-force IPs.',
         tags: ['Python 3', 'Linux', 'Regex', 'Incident Response'],
         howItWorks: `
-          <p class="text-slate-300 text-xs leading-relaxed">
-            This script reads Linux's ${term('auth.log')} line by line to spot ${term('SSH')} password-guessing attacks. A ${term('regex')} filter extracts the attacker's IP address and targeted username from each failed login line. Python's ${term('Counter')} tallies how many times each IP failed, then prints ready-to-run ${term('UFW')} block commands for any IP over the ${term('brute-force')} limit.
+          <p>
+            This blue-team audit script scans Linux's ${term('auth.log')} file to uncover automated ${term('SSH')} password-guessing campaigns. A compiled ${term('regex')} pattern extracts both the source IPv4 address and the targeted username from every <code>Failed password</code> entry.
+          </p>
+          <p class="mt-2">
+            Python's ${term('Counter')} aggregates failure totals per IP and per account, then flags any source exceeding the configured ${term('brute-force')} threshold with a ready-to-run ${term('UFW')} firewall remediation command.
           </p>
         `,
+        diagramCaption: 'Lines from /var/log/auth.log are filtered by compiled Regex, aggregated into frequency maps via Python Counter, and converted into UFW firewall recommendations.',
         diagramSvg: `
-          <svg viewBox="0 0 540 90" class="w-full h-auto" role="img" aria-label="Flowchart showing auth.log lines filtered by Regex, tallied by Python Counter, and output as UFW block commands.">
+          <svg viewBox="0 0 680 130" class="w-full h-auto" role="img" aria-label="Flowchart showing auth.log lines filtered by Regex, tallied by Python Counter, and output as UFW block commands.">
             <defs>
               <marker id="arr-em-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
               </marker>
+              <marker id="arr-sky-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+              </marker>
+              <marker id="arr-rose-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+              </marker>
             </defs>
-            <rect x="6" y="20" width="112" height="48" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
-            <text x="62" y="40" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">auth.log</text>
-            <text x="62" y="56" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">Linux login records</text>
+            <rect x="10" y="34" width="128" height="62" rx="10" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+            <text x="74" y="59" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">auth.log</text>
+            <text x="74" y="78" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">Linux SSH log stream</text>
 
-            <line x1="118" y1="44" x2="146" y2="44" stroke="#10b981" stroke-width="1.5" marker-end="url(#arr-em-4)"/>
-            <text x="132" y="37" text-anchor="middle" fill="#6ee7b7" font-size="8.5" font-family="Inter, sans-serif">lines</text>
+            <line x1="138" y1="65" x2="176" y2="65" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-sky-4)"/>
+            <text x="157" y="56" text-anchor="middle" fill="#7dd3fc" font-size="9" font-family="JetBrains Mono, monospace">lines</text>
 
-            <rect x="148" y="20" width="116" height="48" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-            <text x="206" y="40" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">Regex Filter</text>
-            <text x="206" y="56" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">Grabs IP &amp; username</text>
+            <rect x="178" y="34" width="144" height="62" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+            <text x="250" y="59" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">Regex Filter</text>
+            <text x="250" y="78" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">Extracts IP &amp; user</text>
 
-            <line x1="264" y1="44" x2="292" y2="44" stroke="#10b981" stroke-width="1.5" marker-end="url(#arr-em-4)"/>
-            <text x="278" y="37" text-anchor="middle" fill="#6ee7b7" font-size="8.5" font-family="Inter, sans-serif">hits</text>
+            <line x1="322" y1="65" x2="360" y2="65" stroke="#10b981" stroke-width="1.8" marker-end="url(#arr-em-4)"/>
+            <text x="341" y="56" text-anchor="middle" fill="#6ee7b7" font-size="9" font-family="JetBrains Mono, monospace">matches</text>
 
-            <rect x="294" y="20" width="112" height="48" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
-            <text x="350" y="40" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">Counter</text>
-            <text x="350" y="56" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">Tallies failures per IP</text>
+            <rect x="362" y="34" width="144" height="62" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.8"/>
+            <text x="434" y="59" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">Counter</text>
+            <text x="434" y="78" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">Tallies hits per IP</text>
 
-            <line x1="406" y1="44" x2="432" y2="44" stroke="#10b981" stroke-width="1.5" marker-end="url(#arr-em-4)"/>
-            <text x="419" y="37" text-anchor="middle" fill="#6ee7b7" font-size="8.5" font-family="Inter, sans-serif">alerts</text>
+            <line x1="506" y1="65" x2="542" y2="65" stroke="#fb7185" stroke-width="1.8" marker-end="url(#arr-rose-4)"/>
+            <text x="524" y="56" text-anchor="middle" fill="#fda4af" font-size="9" font-family="JetBrains Mono, monospace">>= N</text>
 
-            <rect x="434" y="20" width="100" height="48" rx="8" fill="#0f172a" stroke="#f43f5e" stroke-width="1.5"/>
-            <text x="484" y="40" text-anchor="middle" fill="#fda4af" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">UFW Advice</text>
-            <text x="484" y="56" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">Flags abusive IPs</text>
+            <rect x="544" y="34" width="126" height="62" rx="10" fill="#0f172a" stroke="#f43f5e" stroke-width="1.8"/>
+            <text x="607" y="59" text-anchor="middle" fill="#fda4af" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">UFW Advice</text>
+            <text x="607" y="78" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">Flags abusive IPs</text>
           </svg>
         `,
+        artifacts: [
+          {
+            stage: 'Artifact A · System Log Line',
+            title: '/var/log/auth.log Record',
+            caption: `Raw ${term('SSH')} failure entries written by <code>sshd</code> into Linux's ${term('auth.log')}.`,
+            code: `Dec 09 03:14:04 lab sshd[4812]: Failed password for
+invalid user admin from 45.155.205.93 port 54122 ssh2`
+          },
+          {
+            stage: 'Artifact B · Aggregated Tally',
+            title: 'collections.Counter Map',
+            caption: `Named ${term('regex')} groups tallied inside Python's ${term('Counter')} data structure.`,
+            code: `ip_counter = Counter({
+  "45.155.205.93": 14,
+  "103.82.19.44": 5
+})`
+          },
+          {
+            stage: 'Artifact C · Incident Output',
+            title: 'Threshold Alert & UFW Rule',
+            caption: `Actionable ${term('brute-force')} alert with copy-ready ${term('UFW')} containment syntax.`,
+            code: `[!] IPs Exceeding Threshold (5+ failures):
+  -> 45.155.205.93 | 14 failed attempts
+     (Suggest: ufw deny from 45.155.205.93)`
+          }
+        ],
         runCmd: 'sudo python3 ssh_sentinel.py --threshold 5',
         code: `#!/usr/bin/env python3
 """
@@ -1419,43 +1669,78 @@ if __name__ == "__main__":
         shortDesc: 'Fast concurrent TCP port scanner using Python ThreadPoolExecutor that identifies open services and grabs service version banners for authorized audits.',
         tags: ['Python 3', 'Sockets', 'Multithreading', 'TCP/IP'],
         howItWorks: `
-          <p class="text-slate-300 text-xs leading-relaxed">
-            Instead of checking one network doorway at a time, ${term('ThreadPoolExecutor')} splits a range of ${term('TCP')} ${term('ports')} across 100 parallel worker threads. Each worker uses Python ${term('sockets')} to test if a port answers on the target machine. When a port is open, the socket reads its ${term('service banner')} and collects all active services into a sorted table.
+          <p>
+            Scanning hundreds of network ${term('ports')} sequentially is slow because closed ports wait for timeouts. This tool uses Python's ${term('ThreadPoolExecutor')} to fan out a range of ${term('TCP')} ports across 100 concurrent worker threads.
+          </p>
+          <p class="mt-2">
+            Each worker opens non-blocking ${term('sockets')} via <code>connect_ex()</code>. Whenever a port completes a handshake, the socket sends a lightweight probe and reads the first line of its ${term('service banner')} into a sorted audit table.
           </p>
         `,
+        diagramCaption: 'A target port range is distributed by ThreadPoolExecutor across 100 parallel TCP sockets, capturing service banners from responsive ports into a sorted inventory.',
         diagramSvg: `
-          <svg viewBox="0 0 540 90" class="w-full h-auto" role="img" aria-label="Flowchart showing a port list distributed by ThreadPoolExecutor to Python sockets, reading service banners into an open port table.">
+          <svg viewBox="0 0 680 130" class="w-full h-auto" role="img" aria-label="Flowchart showing a port list distributed by ThreadPoolExecutor to Python sockets, reading service banners into an open port table.">
             <defs>
               <marker id="arr-amb-5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
               </marker>
+              <marker id="arr-sky-5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+              </marker>
+              <marker id="arr-em-5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+              </marker>
             </defs>
-            <rect x="6" y="20" width="102" height="48" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
-            <text x="57" y="40" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">Port Range</text>
-            <text x="57" y="56" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">IP &amp; TCP ports</text>
+            <rect x="10" y="34" width="124" height="62" rx="10" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+            <text x="72" y="59" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">Port Range</text>
+            <text x="72" y="78" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">Target IP &amp; ports</text>
 
-            <line x1="108" y1="44" x2="134" y2="44" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arr-amb-5)"/>
-            <text x="121" y="37" text-anchor="middle" fill="#fcd34d" font-size="8.5" font-family="Inter, sans-serif">jobs</text>
+            <line x1="134" y1="65" x2="170" y2="65" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#arr-amb-5)"/>
+            <text x="152" y="56" text-anchor="middle" fill="#fcd34d" font-size="9" font-family="JetBrains Mono, monospace">map()</text>
 
-            <rect x="136" y="20" width="128" height="48" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
-            <text x="200" y="40" text-anchor="middle" fill="#fcd34d" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">ThreadPool</text>
-            <text x="200" y="56" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">100 parallel workers</text>
+            <rect x="172" y="34" width="156" height="62" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8"/>
+            <text x="250" y="59" text-anchor="middle" fill="#fcd34d" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">ThreadPool</text>
+            <text x="250" y="78" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">100 parallel workers</text>
 
-            <line x1="264" y1="44" x2="290" y2="44" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arr-amb-5)"/>
-            <text x="277" y="37" text-anchor="middle" fill="#fcd34d" font-size="8.5" font-family="Inter, sans-serif">TCP</text>
+            <line x1="328" y1="65" x2="366" y2="65" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-sky-5)"/>
+            <text x="347" y="56" text-anchor="middle" fill="#7dd3fc" font-size="9" font-family="JetBrains Mono, monospace">SYN</text>
 
-            <rect x="292" y="20" width="114" height="48" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-            <text x="349" y="40" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">TCP Sockets</text>
-            <text x="349" y="56" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">Connects &amp; reads banner</text>
+            <rect x="368" y="34" width="144" height="62" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+            <text x="440" y="59" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">TCP Sockets</text>
+            <text x="440" y="78" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">Connect &amp; read banner</text>
 
-            <line x1="406" y1="44" x2="432" y2="44" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arr-amb-5)"/>
-            <text x="419" y="37" text-anchor="middle" fill="#fcd34d" font-size="8.5" font-family="Inter, sans-serif">open</text>
+            <line x1="512" y1="65" x2="548" y2="65" stroke="#10b981" stroke-width="1.8" marker-end="url(#arr-em-5)"/>
+            <text x="530" y="56" text-anchor="middle" fill="#6ee7b7" font-size="9" font-family="JetBrains Mono, monospace">open</text>
 
-            <rect x="434" y="20" width="100" height="48" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
-            <text x="484" y="40" text-anchor="middle" fill="#34d399" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">Port Table</text>
-            <text x="484" y="56" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">Sorted service list</text>
+            <rect x="550" y="34" width="120" height="62" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.8"/>
+            <text x="610" y="59" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">Port Table</text>
+            <text x="610" y="78" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">Sorted service list</text>
           </svg>
         `,
+        artifacts: [
+          {
+            stage: 'Artifact A · CLI Parameters',
+            title: 'Target & Port Range',
+            caption: `Host IP and ${term('TCP')} ${term('ports')} range queued into ${term('ThreadPoolExecutor')}.`,
+            code: `target = "127.0.0.1"
+ports  = range(20, 1025)  # 1,005 TCP ports
+workers = 100`
+          },
+          {
+            stage: 'Artifact B · Wire Exchange',
+            title: 'Socket Probe & Banner',
+            caption: `Raw bytes received over Python ${term('sockets')} revealing the remote ${term('service banner')}.`,
+            code: `>>> s.connect_ex(("127.0.0.1", 22)) == 0
+<<< b"SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.5\\r\\n"`
+          },
+          {
+            stage: 'Artifact C · Recon Table',
+            title: 'Enumerated Service List',
+            caption: `Sorted audit report mapping open ${term('ports')} to exposed software versions.`,
+            code: `Port 22   /tcp | SSH-2.0-OpenSSH_9.6p1 Ubuntu
+Port 80   /tcp | HTTP/1.1 200 OK (nginx/1.24.0)
+Port 443  /tcp | Open (TLS/SSL Handshake Ready)`
+          }
+        ],
         runCmd: 'python3 net_recon.py 127.0.0.1 --ports 20-1024',
         code: `#!/usr/bin/env python3
 """
@@ -1515,52 +1800,88 @@ if __name__ == "__main__":
         shortDesc: 'Creates cryptographic SHA-256 baselines of critical configuration directories (like /etc) and detects unauthorized file modifications or tampering.',
         tags: ['Python 3', 'hashlib', 'SHA-256', 'JSON'],
         howItWorks: `
-          <p class="text-slate-300 text-xs leading-relaxed">
-            This ${term('FIM')} watches folders for secret edits. During setup, Python's ${term('hashlib')} reads every file in chunks and creates a unique ${term('SHA-256')} fingerprint, saving the trusted list in a ${term('JSON')} file. Later, the script re-hashes the folder and compares the new fingerprints against the saved JSON snapshot to spot modified, added, or deleted files.
+          <p>
+            This ${term('FIM')} detects silent configuration tampering by fingerprinting files mathematically. During initialization (<code>--init</code>), Python's ${term('hashlib')} streams every file in 8 KB chunks to compute a 64-character ${term('SHA-256')} digest and writes the trusted snapshot to a ${term('JSON')} baseline file.
+          </p>
+          <p class="mt-2">
+            During subsequent audits, the script re-hashes the directory and compares the live dictionary against <code>fim_baseline.json</code>—immediately catching modified, newly injected, or deleted files.
           </p>
         `,
+        diagramCaption: 'Files in the target directory are hashed in 8 KB blocks via hashlib SHA-256, stored in fim_baseline.json, and diffed during audits to surface modified, added, or deleted paths.',
         diagramSvg: `
-          <svg viewBox="0 0 540 132" class="w-full h-auto" role="img" aria-label="Flowchart showing target folder files hashed by hashlib SHA-256, saved to fim_baseline.json, and compared during audits to produce a Tamper Report.">
+          <svg viewBox="0 0 680 185" class="w-full h-auto" role="img" aria-label="Flowchart showing target folder files hashed by hashlib SHA-256, saved to fim_baseline.json, and compared during audits to produce a Tamper Report.">
             <defs>
               <marker id="arr-pur-6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#c084fc"/>
+              </marker>
+              <marker id="arr-sky-6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
               </marker>
               <marker id="arr-em-6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
               </marker>
             </defs>
-            <rect x="6" y="14" width="106" height="46" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
-            <text x="59" y="33" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">Target Dir</text>
-            <text x="59" y="49" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">Config files</text>
+            <rect x="10" y="24" width="126" height="62" rx="10" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+            <text x="73" y="49" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">Target Dir</text>
+            <text x="73" y="68" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">/etc/nginx files</text>
 
-            <line x1="112" y1="37" x2="138" y2="37" stroke="#c084fc" stroke-width="1.5" marker-end="url(#arr-pur-6)"/>
-            <text x="125" y="30" text-anchor="middle" fill="#d8b4fe" font-size="8.5" font-family="Inter, sans-serif">bytes</text>
+            <line x1="136" y1="55" x2="172" y2="55" stroke="#c084fc" stroke-width="1.8" marker-end="url(#arr-pur-6)"/>
+            <text x="154" y="46" text-anchor="middle" fill="#d8b4fe" font-size="9" font-family="JetBrains Mono, monospace">8KB</text>
 
-            <rect x="140" y="14" width="118" height="46" rx="8" fill="#0f172a" stroke="#a855f7" stroke-width="1.5"/>
-            <text x="199" y="33" text-anchor="middle" fill="#d8b4fe" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">hashlib SHA-256</text>
-            <text x="199" y="49" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">Creates fingerprints</text>
+            <rect x="174" y="24" width="148" height="62" rx="10" fill="#0f172a" stroke="#a855f7" stroke-width="1.8"/>
+            <text x="248" y="49" text-anchor="middle" fill="#d8b4fe" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">hashlib SHA-256</text>
+            <text x="248" y="68" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">64-char fingerprints</text>
 
-            <line x1="258" y1="37" x2="286" y2="37" stroke="#c084fc" stroke-width="1.5" marker-end="url(#arr-pur-6)"/>
-            <text x="272" y="30" text-anchor="middle" fill="#d8b4fe" font-size="8.5" font-family="Inter, sans-serif">hashes</text>
+            <line x1="322" y1="55" x2="358" y2="55" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-sky-6)"/>
+            <text x="340" y="46" text-anchor="middle" fill="#7dd3fc" font-size="9" font-family="JetBrains Mono, monospace">dict</text>
 
-            <rect x="288" y="14" width="112" height="46" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-            <text x="344" y="33" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">Diff Engine</text>
-            <text x="344" y="49" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">Compares snapshots</text>
-
-            <line x1="400" y1="37" x2="426" y2="37" stroke="#10b981" stroke-width="1.5" marker-end="url(#arr-em-6)"/>
-            <text x="413" y="30" text-anchor="middle" fill="#6ee7b7" font-size="8.5" font-family="Inter, sans-serif">diff</text>
-
-            <rect x="428" y="14" width="106" height="46" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
-            <text x="481" y="33" text-anchor="middle" fill="#34d399" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">Audit Report</text>
-            <text x="481" y="49" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">Lists edited files</text>
+            <rect x="360" y="24" width="142" height="62" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+            <text x="431" y="49" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">Diff Engine</text>
+            <text x="431" y="68" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">Compares snapshots</text>
 
             <!-- Stored JSON baseline below Diff Engine -->
-            <rect x="266" y="86" width="156" height="38" rx="7" fill="#020617" stroke="#475569" stroke-width="1.2"/>
-            <text x="344" y="102" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600" font-family="JetBrains Mono, monospace">fim_baseline.json</text>
-            <text x="344" y="116" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="Inter, sans-serif">Saved trusted hashes</text>
-            <line x1="344" y1="86" x2="344" y2="62" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arr-pur-6)"/>
+            <rect x="336" y="118" width="190" height="52" rx="9" fill="#020617" stroke="#334155" stroke-width="1.4"/>
+            <text x="431" y="139" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">fim_baseline.json</text>
+            <text x="431" y="156" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">Trusted SHA-256 baseline</text>
+            <line x1="431" y1="118" x2="431" y2="88" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arr-sky-6)"/>
+            <text x="466" y="106" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-family="JetBrains Mono, monospace">baseline</text>
+
+            <line x1="502" y1="55" x2="538" y2="55" stroke="#10b981" stroke-width="1.8" marker-end="url(#arr-em-6)"/>
+            <text x="520" y="46" text-anchor="middle" fill="#6ee7b7" font-size="9" font-family="JetBrains Mono, monospace">diff</text>
+
+            <rect x="540" y="24" width="130" height="62" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.8"/>
+            <text x="605" y="49" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">Audit Report</text>
+            <text x="605" y="68" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">Tamper alert list</text>
           </svg>
         `,
+        artifacts: [
+          {
+            stage: 'Artifact A · Trusted Snapshot',
+            title: 'fim_baseline.json',
+            caption: `Initial ${term('SHA-256')} digests recorded by ${term('hashlib')} and serialized to ${term('JSON')}.`,
+            code: `{
+  "/etc/nginx/nginx.conf":
+    "9f86d081884c7d659a2feaa0c55ad015..."
+}`
+          },
+          {
+            stage: 'Artifact B · Live Re-Hash',
+            title: 'Current Directory Digest',
+            caption: `Even a single modified byte produces a completely different ${term('SHA-256')} hash.`,
+            code: `baseline_hash = "9f86d081884c7d65..."
+current_hash  = "4b227777d4dd1fc6..."
+# Hashes diverge -> Tampering confirmed!`
+          },
+          {
+            stage: 'Artifact C · FIM Alert Report',
+            title: 'Integrity Diff Summary',
+            caption: `Output generated by the ${term('FIM')} comparison engine for incident responders.`,
+            code: `=== FILE INTEGRITY AUDIT REPORT ===
+Modified Files : 1
+  [MODIFIED] /etc/nginx/nginx.conf
+Added Files    : 0 | Deleted Files : 0`
+          }
+        ],
         runCmd: 'python3 fim_guardian.py --init /etc/nginx',
         code: `#!/usr/bin/env python3
 """
@@ -1634,7 +1955,7 @@ if __name__ == "__main__":
     let currentProjectId = "";
     let fimTampered = false;
 
-    // Render Project Cards
+    // Render Clean Project Cards (How It Works stays hidden until clicking into the project modal)
     function renderProjects(filter = 'all') {
       const grid = document.getElementById('projects-grid');
       const filtered = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
@@ -1646,19 +1967,7 @@ if __name__ == "__main__":
               <h3 class="text-xl font-bold text-white leading-snug">${project.title}</h3>
               <span class="mono text-xs ${project.badgeColor} whitespace-nowrap bg-slate-900/90 border border-slate-700/80 px-2.5 py-1 rounded-md">${project.badge}</span>
             </div>
-            <p class="text-slate-400 text-sm mb-4 leading-relaxed">${project.shortDesc}</p>
-
-            <!-- How the Tools Work Together & Inline SVG Flowchart -->
-            <div class="bg-slate-950/75 border border-slate-800/90 rounded-xl p-3.5 mb-5 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="mono text-[11px] uppercase tracking-wider text-sky-400 font-semibold">How the Tools Work Together</span>
-                <span class="text-[11px] text-slate-500">Hover/focus terms</span>
-              </div>
-              ${project.howItWorks}
-              <div class="bg-slate-900/80 border border-slate-800 rounded-lg p-2.5">
-                ${project.diagramSvg}
-              </div>
-            </div>
+            <p class="text-slate-400 text-sm mb-5 leading-relaxed">${project.shortDesc}</p>
           </div>
           <div>
             <div class="flex gap-2 flex-wrap mono text-xs text-slate-300 mb-5">
@@ -1691,25 +2000,59 @@ if __name__ == "__main__":
     }
 
     // =========================================================================
-    // 2. MODAL, INTERACTIVE PROJECT DEMOS & CLIPBOARD CONTROLS
+    // 2. MODAL (3 TABS), INTERACTIVE DEMOS, FLOWCHART FULLSCREEN & CLIPBOARD
     // =========================================================================
     function switchModalTab(tab) {
-      const demoPanel = document.getElementById('modal-demo-panel');
-      const codePanel = document.getElementById('modal-code-panel');
-      const demoBtn = document.getElementById('tab-demo-btn');
-      const codeBtn = document.getElementById('tab-code-btn');
+      const panels = {
+        demo: document.getElementById('modal-demo-panel'),
+        code: document.getElementById('modal-code-panel'),
+        how: document.getElementById('modal-how-panel')
+      };
+      const buttons = {
+        demo: { el: document.getElementById('tab-demo-btn'), activeColor: 'text-emerald-400' },
+        code: { el: document.getElementById('tab-code-btn'), activeColor: 'text-sky-400' },
+        how:  { el: document.getElementById('tab-how-btn'),  activeColor: 'text-purple-400' }
+      };
 
-      if (tab === 'demo') {
-        demoPanel.classList.remove('hidden');
-        codePanel.classList.add('hidden');
-        demoBtn.className = 'mono text-xs font-bold px-4 py-2.5 rounded-t-lg border-t border-x border-slate-700 bg-slate-950 text-emerald-400 flex items-center gap-2';
-        codeBtn.className = 'mono text-xs font-semibold px-4 py-2.5 rounded-t-lg border-t border-x border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2';
-      } else {
-        demoPanel.classList.add('hidden');
-        codePanel.classList.remove('hidden');
-        codeBtn.className = 'mono text-xs font-bold px-4 py-2.5 rounded-t-lg border-t border-x border-slate-700 bg-slate-950 text-sky-400 flex items-center gap-2';
-        demoBtn.className = 'mono text-xs font-semibold px-4 py-2.5 rounded-t-lg border-t border-x border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2';
-      }
+      Object.keys(panels).forEach(key => {
+        if (key === tab) {
+          panels[key].classList.remove('hidden');
+          buttons[key].el.className = `mono text-xs font-bold px-3.5 sm:px-4 py-2.5 rounded-t-lg border-t border-x border-slate-700 bg-slate-950 ${buttons[key].activeColor} flex items-center gap-2 transition`;
+        } else {
+          panels[key].classList.add('hidden');
+          buttons[key].el.className = 'mono text-xs font-semibold px-3.5 sm:px-4 py-2.5 rounded-t-lg border-t border-x border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2 transition';
+        }
+      });
+    }
+
+    function renderHowItWorksPanel(proj) {
+      document.getElementById('how-explanation').innerHTML = proj.howItWorks;
+      document.getElementById('how-flowchart-svg').innerHTML = proj.diagramSvg;
+
+      const artifactsGrid = document.getElementById('how-artifacts-grid');
+      artifactsGrid.innerHTML = (proj.artifacts || []).map(art => `
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 flex flex-col justify-between space-y-2.5">
+          <div>
+            <span class="mono text-[10px] uppercase tracking-wider text-purple-400 font-semibold">${art.stage}</span>
+            <h5 class="text-xs sm:text-sm font-bold text-white mt-0.5">${art.title}</h5>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">${art.caption}</p>
+          </div>
+          <pre class="bg-slate-900/90 border border-slate-800/90 rounded-lg p-2.5 text-[11px] mono text-slate-200 overflow-x-auto leading-relaxed whitespace-pre-wrap">${art.code}</pre>
+        </div>
+      `).join('');
+    }
+
+    function openFlowchartFullscreen() {
+      const proj = PROJECTS.find(p => p.id === currentProjectId);
+      if (!proj) return;
+      document.getElementById('fullscreen-chart-title').textContent = `${proj.title} — Tool Architecture`;
+      document.getElementById('fullscreen-chart-container').innerHTML = proj.diagramSvg;
+      document.getElementById('fullscreen-chart-caption').textContent = proj.diagramCaption || '';
+      document.getElementById('flowchart-fullscreen-modal').classList.remove('hidden');
+    }
+
+    function closeFlowchartFullscreen() {
+      document.getElementById('flowchart-fullscreen-modal').classList.add('hidden');
     }
 
     function openCodeModal(projectId, defaultTab = 'demo') {
@@ -1724,6 +2067,7 @@ if __name__ == "__main__":
       document.getElementById('modal-run-cmd').textContent = proj.runCmd;
       document.getElementById('modal-code').textContent = proj.code;
       setupProjectDemo(projectId);
+      renderHowItWorksPanel(proj);
       switchModalTab(defaultTab);
       document.getElementById('code-modal').classList.remove('hidden');
     }
@@ -1731,7 +2075,6 @@ if __name__ == "__main__":
     function setupProjectDemo(projectId) {
       const controls = document.getElementById('demo-controls');
       const termTitle = document.getElementById('demo-terminal-title');
-      const output = document.getElementById('demo-terminal-output');
 
       if (projectId === 'soc-triage-agent') {
         termTitle.textContent = 'bash — python3 soc_triage_agent.py';
