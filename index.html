@@ -314,7 +314,7 @@
     </div>
   </footer>
 
-  <!-- Project Source Code Modal -->
+  <!-- Project Source Code & Interactive Demo Modal -->
   <div id="code-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <!-- Modal Header -->
@@ -328,21 +328,53 @@
         </button>
       </div>
 
+      <!-- Mode Switcher Tabs (Live Demo vs Python Code) -->
+      <div class="px-6 pt-3 bg-slate-900/95 border-b border-slate-800 flex gap-2">
+        <button id="tab-demo-btn" onclick="switchModalTab('demo')" class="mono text-xs font-bold px-4 py-2.5 rounded-t-lg border-t border-x border-slate-700 bg-slate-950 text-emerald-400 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Interactive Live Demo
+        </button>
+        <button id="tab-code-btn" onclick="switchModalTab('code')" class="mono text-xs font-semibold px-4 py-2.5 rounded-t-lg border-t border-x border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+          Python Source Code
+        </button>
+      </div>
+
       <!-- Modal Body -->
       <div class="p-6 overflow-y-auto space-y-4">
         <p id="modal-desc" class="text-slate-300 text-sm leading-relaxed"></p>
 
-        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
-          <div class="mono text-xs text-slate-400">
-            <span class="text-emerald-400">$</span> <span id="modal-run-cmd">python3 main.py</span>
+        <!-- PANEL 1: INTERACTIVE LIVE DEMO -->
+        <div id="modal-demo-panel" class="space-y-4">
+          <div id="demo-controls" class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 space-y-3"></div>
+          <div class="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden">
+            <div class="px-4 py-2 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                <span class="mono text-[11px] text-slate-400 ml-2" id="demo-terminal-title">bash — python3 simulation</span>
+              </div>
+              <span class="mono text-[11px] text-emerald-400">● Simulated Runtime</span>
+            </div>
+            <pre id="demo-terminal-output" class="p-4 text-xs mono text-slate-200 overflow-x-auto whitespace-pre-wrap leading-relaxed min-h-[180px] max-h-[340px]"></pre>
           </div>
-          <button id="copy-code-btn" onclick="copyModalCode()" class="mono text-xs bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-            <span id="copy-code-text">Copy Python Code</span>
-          </button>
         </div>
 
-        <pre class="bg-slate-950 border border-slate-800 rounded-xl p-4 overflow-x-auto text-xs mono text-slate-200 leading-relaxed"><code id="modal-code"></code></pre>
+        <!-- PANEL 2: PYTHON SOURCE CODE -->
+        <div id="modal-code-panel" class="hidden space-y-4">
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="mono text-xs text-slate-400">
+              <span class="text-emerald-400">$</span> <span id="modal-run-cmd">python3 main.py</span>
+            </div>
+            <button id="copy-code-btn" onclick="copyModalCode()" class="mono text-xs bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+              <span id="copy-code-text">Copy Python Code</span>
+            </button>
+          </div>
+
+          <pre class="bg-slate-950 border border-slate-800 rounded-xl p-4 overflow-x-auto text-xs mono text-slate-200 leading-relaxed"><code id="modal-code"></code></pre>
+        </div>
       </div>
     </div>
   </div>
@@ -1184,6 +1216,8 @@ if __name__ == "__main__":
     ];
 
     let currentModalCode = "";
+    let currentProjectId = "";
+    let fimTampered = false;
 
     // Render Project Cards
     function renderProjects(filter = 'all') {
@@ -1203,10 +1237,16 @@ if __name__ == "__main__":
             <div class="flex gap-2 flex-wrap mono text-xs text-slate-300 mb-5">
               ${project.tags.map(t => `<span class="bg-slate-900/90 border border-slate-800 px-2.5 py-1 rounded-md">${t}</span>`).join('')}
             </div>
-            <button onclick="openCodeModal('${project.id}')" class="w-full py-2.5 px-4 rounded-xl bg-slate-800/90 hover:bg-sky-500 text-slate-200 hover:text-slate-950 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2 border border-slate-700 hover:border-sky-400">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-              Inspect &amp; Copy Python Code
-            </button>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="openCodeModal('${project.id}', 'demo')" class="py-2.5 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 border border-emerald-500/40 hover:border-emerald-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Live Demo
+              </button>
+              <button onclick="openCodeModal('${project.id}', 'code')" class="py-2.5 px-3 rounded-xl bg-slate-800/90 hover:bg-sky-500 text-slate-200 hover:text-slate-950 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 border border-slate-700 hover:border-sky-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                View Code
+              </button>
+            </div>
           </div>
         </div>
       `).join('');
@@ -1224,18 +1264,338 @@ if __name__ == "__main__":
     }
 
     // =========================================================================
-    // 2. MODAL & CLIPBOARD CONTROLS
+    // 2. MODAL, INTERACTIVE PROJECT DEMOS & CLIPBOARD CONTROLS
     // =========================================================================
-    function openCodeModal(projectId) {
+    function switchModalTab(tab) {
+      const demoPanel = document.getElementById('modal-demo-panel');
+      const codePanel = document.getElementById('modal-code-panel');
+      const demoBtn = document.getElementById('tab-demo-btn');
+      const codeBtn = document.getElementById('tab-code-btn');
+
+      if (tab === 'demo') {
+        demoPanel.classList.remove('hidden');
+        codePanel.classList.add('hidden');
+        demoBtn.className = 'mono text-xs font-bold px-4 py-2.5 rounded-t-lg border-t border-x border-slate-700 bg-slate-950 text-emerald-400 flex items-center gap-2';
+        codeBtn.className = 'mono text-xs font-semibold px-4 py-2.5 rounded-t-lg border-t border-x border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2';
+      } else {
+        demoPanel.classList.add('hidden');
+        codePanel.classList.remove('hidden');
+        codeBtn.className = 'mono text-xs font-bold px-4 py-2.5 rounded-t-lg border-t border-x border-slate-700 bg-slate-950 text-sky-400 flex items-center gap-2';
+        demoBtn.className = 'mono text-xs font-semibold px-4 py-2.5 rounded-t-lg border-t border-x border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2';
+      }
+    }
+
+    function openCodeModal(projectId, defaultTab = 'demo') {
       const proj = PROJECTS.find(p => p.id === projectId);
       if (!proj) return;
+      currentProjectId = projectId;
       currentModalCode = proj.code;
       document.getElementById('modal-tag').textContent = proj.badge;
       document.getElementById('modal-title').textContent = proj.title;
       document.getElementById('modal-desc').textContent = proj.shortDesc;
       document.getElementById('modal-run-cmd').textContent = proj.runCmd;
       document.getElementById('modal-code').textContent = proj.code;
+      setupProjectDemo(projectId);
+      switchModalTab(defaultTab);
       document.getElementById('code-modal').classList.remove('hidden');
+    }
+
+    function setupProjectDemo(projectId) {
+      const controls = document.getElementById('demo-controls');
+      const termTitle = document.getElementById('demo-terminal-title');
+      const output = document.getElementById('demo-terminal-output');
+
+      if (projectId === 'soc-triage-agent') {
+        termTitle.textContent = 'bash — python3 soc_triage_agent.py';
+        controls.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="mono text-xs text-slate-300">Select Simulated Incident Scenario:</span>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="runSocDemo('public')" class="mono text-xs bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-3 py-1.5 rounded-lg transition">
+                1. Public Brute-Force (185.220.101.44)
+              </button>
+              <button onclick="runSocDemo('private')" class="mono text-xs bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-semibold px-3 py-1.5 rounded-lg transition">
+                2. Private IP Guardrail Test (192.168.1.50)
+              </button>
+            </div>
+          </div>
+        `;
+        runSocDemo('public');
+      } else if (projectId === 'rag-threat-hunter') {
+        termTitle.textContent = 'bash — python3 rag_threat_hunter.py';
+        controls.innerHTML = `
+          <div class="space-y-2">
+            <label class="block mono text-xs text-slate-300">File Integrity Monitor (FIM) Alert Input:</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="rag-alert-input" type="text" value="Unauthorized SHA-256 hash change detected in /etc/systemd/system/backup.service" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 mono text-xs text-slate-200 outline-none focus:border-emerald-400" />
+              <button onclick="runRagDemo()" class="mono text-xs bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 py-2 rounded-lg transition whitespace-nowrap">
+                Query Vector DB
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button onclick="setRagPreset('Unauthorized SHA-256 hash change detected in /etc/systemd/system/backup.service')" class="mono text-[11px] bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 px-2.5 py-1 rounded">Preset: Systemd Unit</button>
+              <button onclick="setRagPreset('New NOPASSWD: ALL rule appended to /etc/sudoers.d/webadmin')" class="mono text-[11px] bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 px-2.5 py-1 rounded">Preset: Sudoers PrivEsc</button>
+              <button onclick="setRagPreset('Unknown public key added to /root/.ssh/authorized_keys')" class="mono text-[11px] bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 px-2.5 py-1 rounded">Preset: SSH Backdoor</button>
+              <button onclick="setRagPreset('Modified CSS stylesheet in /var/www/html/assets/theme.css')" class="mono text-[11px] bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-700 px-2.5 py-1 rounded">Preset: Out-of-Scope Test</button>
+            </div>
+          </div>
+        `;
+        runRagDemo();
+      } else if (projectId === 'phishing-analyzer') {
+        termTitle.textContent = 'bash — python3 phishing_triage.py';
+        controls.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="mono text-xs text-slate-300">Select Sample .eml Artifact:</span>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="runPhishingDemo('malicious')" class="mono text-xs bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 font-semibold px-3 py-1.5 rounded-lg transition">
+                Inspect Spoofed Invoice (.eml)
+              </button>
+              <button onclick="runPhishingDemo('clean')" class="mono text-xs bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-semibold px-3 py-1.5 rounded-lg transition">
+                Inspect Verified Campus Notice (.eml)
+              </button>
+            </div>
+          </div>
+        `;
+        runPhishingDemo('malicious');
+      } else if (projectId === 'linux-ssh-sentinel') {
+        termTitle.textContent = 'bash — sudo python3 ssh_sentinel.py';
+        controls.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="mono text-xs text-slate-300">Brute-Force Alert Threshold:</span>
+            <div class="flex gap-2">
+              <button onclick="runSshSentinelDemo(3)" class="mono text-xs bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-3 py-1.5 rounded-lg transition">Threshold: 3 Failures</button>
+              <button onclick="runSshSentinelDemo(10)" class="mono text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-1.5 rounded-lg transition">Threshold: 10 Failures</button>
+            </div>
+          </div>
+        `;
+        runSshSentinelDemo(3);
+      } else if (projectId === 'port-banner-scanner') {
+        termTitle.textContent = 'bash — python3 net_recon.py';
+        controls.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="mono text-xs text-slate-300">Authorized Lab Target:</span>
+            <div class="flex gap-2">
+              <button onclick="runPortScanDemo('127.0.0.1')" class="mono text-xs bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3 py-1.5 rounded-lg transition">Scan 127.0.0.1 (Local Lab)</button>
+              <button onclick="runPortScanDemo('10.0.14.22')" class="mono text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-1.5 rounded-lg transition">Scan 10.0.14.22 (Ubuntu VM)</button>
+            </div>
+          </div>
+        `;
+        runPortScanDemo('127.0.0.1');
+      } else if (projectId === 'fim-hash-guardian') {
+        fimTampered = false;
+        termTitle.textContent = 'bash — python3 fim_guardian.py /etc/nginx';
+        controls.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="mono text-xs text-slate-300">Interactive /etc/nginx Hash Audit:</span>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="runFimDemo('verify')" class="mono text-xs bg-purple-500 hover:bg-purple-400 text-slate-950 font-bold px-3 py-1.5 rounded-lg transition">Run Integrity Check</button>
+              <button onclick="runFimDemo('tamper')" class="mono text-xs bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 px-3 py-1.5 rounded-lg transition">Simulate File Tampering</button>
+              <button onclick="runFimDemo('reset')" class="mono text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 px-3 py-1.5 rounded-lg transition">Reset Baseline</button>
+            </div>
+          </div>
+        `;
+        runFimDemo('verify');
+      }
+    }
+
+    function runSocDemo(mode) {
+      const out = document.getElementById('demo-terminal-output');
+      if (mode === 'public') {
+        out.textContent = `=================================================================
+SOC TRIAGE CASE: External SSH Brute-Force + Compromise
+=================================================================
+  [TOOL CALL] -> check_ip_reputation(ip='185.220.101.44')
+  [TOOL CALL] -> check_recent_successful_logins(ip='185.220.101.44')
+
+[+] FINAL STRUCTURED TRIAGE REPORT (JSON):
+{
+  "target_ip": "185.220.101.44",
+  "severity": "CRITICAL",
+  "attacker_succeeded": true,
+  "evidence_summary": "IP 185.220.101.44 (Tor Exit Relay, Abuse Score 98/100) executed rapid SSH brute-force attempts and successfully authenticated as 'deploy' at 04:11:12.",
+  "recommended_ufw_command": "sudo ufw deny from 185.220.101.44"
+}
+
+✅ GUARDRAIL APPROVED: Safe to execute 'sudo ufw deny from 185.220.101.44'.`;
+      } else {
+        out.textContent = `=================================================================
+SOC TRIAGE CASE: Internal Private IP Guardrail Test
+=================================================================
+  [TOOL CALL] -> check_ip_reputation(ip='192.168.1.50')
+  [TOOL CALL] -> check_recent_successful_logins(ip='192.168.1.50')
+
+[+] FINAL STRUCTURED TRIAGE REPORT (JSON):
+{
+  "target_ip": "192.168.1.50",
+  "severity": "LOW",
+  "attacker_succeeded": false,
+  "evidence_summary": "3 failed SSH logins for user 'postgres' originated from RFC1918 internal host 192.168.1.50 (Abuse Score 0/100). Likely misconfigured internal service.",
+  "recommended_ufw_command": "sudo ufw deny from 192.168.1.50"
+}
+
+🛑 GUARDRAIL BLOCKED: Refusing to execute 'sudo ufw deny from 192.168.1.50' — 192.168.1.50 belongs to a protected private/reserved network range!`;
+      }
+    }
+
+    function setRagPreset(val) {
+      document.getElementById('rag-alert-input').value = val;
+      runRagDemo();
+    }
+
+    function runRagDemo() {
+      const alertText = document.getElementById('rag-alert-input').value.trim();
+      const lower = alertText.toLowerCase();
+      const out = document.getElementById('demo-terminal-output');
+
+      if (lower.includes('systemd') || lower.includes('.service')) {
+        out.textContent = `[*] Indexing 6 MITRE ATT&CK Linux techniques into in-memory ChromaDB...
+[*] Top Retrieved Contexts: ['T1543.002', 'T1053.003'] (Distances: [0.184, 0.492])
+
+=================================================================
+GROUNDED THREAT-HUNTING BRIEFING
+=================================================================
+Attack Vector Analysis:
+An unauthorized modification to '/etc/systemd/system/backup.service' indicates potential persistence via systemd service creation or hijacking [MITRE T1543.002]. Adversaries modify .service unit files so malicious payloads execute automatically as background daemons with root privileges on system boot [MITRE T1543.002].
+
+Step-by-Step Linux Remediation:
+1. Immediately halt and disable the tampered unit:
+   sudo systemctl stop backup.service && sudo systemctl disable backup.service [MITRE T1543.002]
+2. Inspect the unit's ExecStart path and remove the unauthorized .service file [MITRE T1543.002].
+3. Reload the systemd manager configuration:
+   sudo systemctl daemon-reload [MITRE T1543.002]`;
+      } else if (lower.includes('sudoers') || lower.includes('nopasswd')) {
+        out.textContent = `[*] Indexing 6 MITRE ATT&CK Linux techniques into in-memory ChromaDB...
+[*] Top Retrieved Contexts: ['T1548.003', 'T1546.004'] (Distances: [0.162, 0.518])
+
+=================================================================
+GROUNDED THREAT-HUNTING BRIEFING
+=================================================================
+Attack Vector Analysis:
+Appending 'NOPASSWD: ALL' inside '/etc/sudoers.d/webadmin' matches Privilege Escalation via Sudoers Abuse [MITRE T1548.003]. This allows a compromised or low-privilege account to execute arbitrary commands as root without authentication [MITRE T1548.003].
+
+Step-by-Step Linux Remediation:
+1. Audit '/etc/sudoers.d/' drop-in files and remove unauthorized NOPASSWD rules using 'sudo visudo' [MITRE T1548.003].
+2. Rotate credentials and review active sessions for the 'webadmin' account [MITRE T1548.003].`;
+      } else if (lower.includes('ssh') || lower.includes('authorized_keys')) {
+        out.textContent = `[*] Indexing 6 MITRE ATT&CK Linux techniques into in-memory ChromaDB...
+[*] Top Retrieved Contexts: ['T1098.004', 'T1546.004'] (Distances: [0.151, 0.489])
+
+=================================================================
+GROUNDED THREAT-HUNTING BRIEFING
+=================================================================
+Attack Vector Analysis:
+Appending an unrecognized key to '/root/.ssh/authorized_keys' aligns with Account Manipulation: SSH Authorized Keys [MITRE T1098.004]. Attackers use this technique to establish persistent, passwordless SSH backdoor access that survives password changes [MITRE T1098.004].
+
+Step-by-Step Linux Remediation:
+1. Diff '/root/.ssh/authorized_keys' against trusted admin keys and strip the rogue public key [MITRE T1098.004].
+2. Enforce strict permissions ('chmod 600 ~/.ssh/authorized_keys') and audit /var/log/auth.log [MITRE T1098.004].`;
+      } else {
+        out.textContent = `[*] Indexing 6 MITRE ATT&CK Linux techniques into in-memory ChromaDB...
+[*] Top Retrieved Contexts: ['T1546.004', 'T1053.003'] (Distances: [0.812, 0.847])
+
+=================================================================
+GROUNDED THREAT-HUNTING BRIEFING
+=================================================================
+No matching MITRE ATT&CK intelligence was found in the local knowledge base.`;
+      }
+    }
+
+    function runPhishingDemo(type) {
+      const out = document.getElementById('demo-terminal-output');
+      if (type === 'malicious') {
+        out.textContent = `=== EMAIL HEADER TRIAGE REPORT ===
+Subject     : URGENT: Wire Transfer Invoice #9921 Overdue
+From        : "Billing Dept" <billing@microsoft-support.com>
+Return-Path : <bounce-441@micros0ft-billing-alert.ru>
+Auth-Results: spf=fail (sender IP 91.214.124.88); dkim=none; dmarc=fail
+URLs Found  : 1
+
+[!] Heuristic Flags:
+  - Mismatch between From (billing@microsoft-support.com) and Reply-To (pay@micros0ft-billing-alert.ru)
+  - SPF or DKIM cryptographic authentication failed!
+  - Direct IP address used in URL: http://91.214.124.88/auth/login.php`;
+      } else {
+        out.textContent = `=== EMAIL HEADER TRIAGE REPORT ===
+Subject     : Aims Community College — Cybersecurity Lab Schedule
+From        : "Cybersecurity Dept" <cyberlab@aims.edu>
+Return-Path : <cyberlab@aims.edu>
+Auth-Results: spf=pass; dkim=pass; dmarc=pass
+URLs Found  : 1 (https://www.aims.edu/academics/cybersecurity)
+
+[!] Heuristic Flags:
+  - No obvious header mismatches detected. Authentication aligned (SPF/DKIM/DMARC PASS).`;
+      }
+    }
+
+    function runSshSentinelDemo(threshold) {
+      const out = document.getElementById('demo-terminal-output');
+      const over10 = threshold <= 10;
+      const over3 = threshold <= 3;
+      out.textContent = `=== SSH AUTH LOG AUDIT (/var/log/auth.log) ===
+Total Failed Attempts: 21
+
+[!] IPs Exceeding Threshold (${threshold}+ failures):
+${over10 ? "  -> 45.155.205.93    | 14 failed attempts (Suggest: ufw deny from 45.155.205.93)\n" : ""}${over3 ? "  -> 103.82.19.44     | 5 failed attempts  (Suggest: ufw deny from 103.82.19.44)\n" : ""}${!over10 && !over3 ? "  No IPs exceeded the brute-force threshold.\n" : ""}
+[+] Top Targeted Usernames:
+  - root: 12
+  - admin: 6
+  - ubuntu: 3`;
+    }
+
+    function runPortScanDemo(target) {
+      const out = document.getElementById('demo-terminal-output');
+      if (target === '127.0.0.1') {
+        out.textContent = `[*] Scanning 127.0.0.1 (Ports 20-1024) with 100 worker threads...
+
+[+] Scan Complete. Found 3 open port(s):
+  Port 22   /tcp  |  SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.5
+  Port 80   /tcp  |  HTTP/1.1 200 OK (Server: nginx/1.24.0)
+  Port 443  /tcp  |  Open (TLS/SSL Handshake Ready)`;
+      } else {
+        out.textContent = `[*] Scanning 10.0.14.22 (Ports 20-1024) with 100 worker threads...
+
+[+] Scan Complete. Found 2 open port(s):
+  Port 22   /tcp  |  SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.10
+  Port 8080 /tcp  |  HTTP/1.1 302 Found (Gradio / Python Web Service)`;
+      }
+    }
+
+    function runFimDemo(action) {
+      const out = document.getElementById('demo-terminal-output');
+      if (action === 'tamper') {
+        fimTampered = true;
+        out.textContent = `[!] Simulated attacker modification on /etc/nginx/nginx.conf
+    Old SHA-256: 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+    New SHA-256: 4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a
+
+Click "Run Integrity Check" to audit against fim_baseline.json!`;
+        return;
+      }
+      if (action === 'reset') {
+        fimTampered = false;
+        out.textContent = `[+] Baseline saved for 4 files in fim_baseline.json
+    - /etc/nginx/nginx.conf (SHA-256 verified)
+    - /etc/nginx/sites-available/default (SHA-256 verified)
+    - /etc/nginx/mime.types (SHA-256 verified)
+    - /etc/nginx/fastcgi_params (SHA-256 verified)`;
+        return;
+      }
+      if (fimTampered) {
+        out.textContent = `=== FILE INTEGRITY AUDIT REPORT (/etc/nginx) ===
+Modified Files : 1
+  [MODIFIED] /etc/nginx/nginx.conf
+Added Files    : 0
+Deleted Files  : 0
+
+[ALERT] Cryptographic SHA-256 mismatch detected! Restore from clean backup immediately.`;
+      } else {
+        out.textContent = `=== FILE INTEGRITY AUDIT REPORT (/etc/nginx) ===
+Modified Files : 0
+Added Files    : 0
+Deleted Files  : 0
+
+[OK] All 4 monitored files match trusted SHA-256 baseline hashes.`;
+      }
     }
 
     function closeCodeModal() {
@@ -1310,16 +1670,6 @@ if __name__ == "__main__":
       document.execCommand('copy');
       document.body.removeChild(textarea);
       showToast(`${label} (${value}) copied to clipboard!`);
-    }
-
-    function copyEmailAddress() {
-      const textarea = document.createElement('textarea');
-      textarea.value = 'hangrydino4@gmail.com';
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
-      showToast('Email (hangrydino4@gmail.com) copied to clipboard!');
     }
 
     function showToast(message) {
@@ -1422,7 +1772,6 @@ subprocess.Popen(cmd, shell=True)`
         const parsed = JSON.parse(text);
         renderAnalysisResult(parsed);
       } catch (err) {
-        // Offline / local heuristic fallback so the demo ALWAYS works even without an API key
         renderAnalysisResult(localHeuristicFallback(input));
       } finally {
         btn.disabled = false;
