@@ -73,14 +73,13 @@
     .term-tip:focus-visible {
       box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.55);
     }
-    .term-bubble {
-      position: absolute;
-      bottom: calc(100% + 8px);
-      left: 50%;
-      transform: translateX(-50%) translateY(4px);
+    #global-term-tooltip {
+      position: fixed;
+      top: 0;
+      left: 0;
       width: max-content;
-      max-width: min(280px, calc(100vw - 32px));
-      padding: 9px 12px;
+      max-width: min(300px, calc(100vw - 24px));
+      padding: 10px 13px;
       border-radius: 10px;
       background-color: #020617;
       border: 1px solid #38bdf8;
@@ -91,23 +90,17 @@
       line-height: 1.45;
       text-align: left;
       white-space: normal;
-      box-shadow: 0 12px 28px -5px rgba(2, 6, 23, 0.95);
+      overflow-wrap: break-word;
+      box-shadow: 0 14px 32px -4px rgba(2, 6, 23, 0.96), 0 0 0 1px rgba(56, 189, 248, 0.2);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      z-index: 80;
-      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+      z-index: 120;
+      transition: opacity 0.14s ease, visibility 0.14s ease;
     }
-    .term-tip:hover .term-bubble,
-    .term-tip:focus .term-bubble,
-    .term-tip.tip-open .term-bubble {
+    #global-term-tooltip.visible {
       opacity: 1;
       visibility: visible;
-      transform: translateX(-50%) translateY(0);
-    }
-    .term-tip.tip-dismissed .term-bubble {
-      opacity: 0 !important;
-      visibility: hidden !important;
     }
 
     /* Clickable Flowchart Container */
@@ -713,6 +706,9 @@
     <span id="toast-msg">Copied to clipboard!</span>
   </div>
 
+  <!-- Global Viewport-Clamped Technical Term Tooltip -->
+  <div id="global-term-tooltip" role="tooltip" aria-hidden="true"></div>
+
   <script>
     // =========================================================================
     // 0. GLOSSARY & ACCESSIBLE TOOLTIP HELPER FOR TECHNICAL TERMS
@@ -754,47 +750,125 @@
       'JSON': 'JavaScript Object Notation: a lightweight, structured key-value text format used to store baselines and exchange API data.'
     };
 
-    function term(label, key = label) {
-      const def = TERM_GLOSSARY[key] || '';
-      return `<span class="term-tip" tabindex="0" role="button" aria-label="${label}: ${def}">${label}<span class="term-bubble" role="tooltip">${def}</span></span>`;
+    let activeTermEl = null;
+
+    function escapeAttr(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
     }
 
-    // Keep tooltips inside viewport horizontally and allow Escape key to dismiss cleanly
-    function clampTooltipPosition(tipEl) {
-      tipEl.classList.remove('tip-dismissed');
-      const bubble = tipEl.querySelector('.term-bubble');
-      if (!bubble) return;
-      bubble.style.left = '50%';
-      bubble.style.transform = 'translateX(-50%) translateY(0)';
-      const rect = bubble.getBoundingClientRect();
-      const pad = 12;
-      let shift = 0;
-      if (rect.left < pad) shift = pad - rect.left;
-      else if (rect.right > window.innerWidth - pad) shift = (window.innerWidth - pad) - rect.right;
-      if (shift !== 0) {
-        bubble.style.transform = `translateX(calc(-50% + ${shift}px)) translateY(0)`;
+    function term(label, key = label) {
+      const def = TERM_GLOSSARY[key] || '';
+      const safeLabel = escapeAttr(label);
+      const safeDef = escapeAttr(def);
+      return `<span class="term-tip" tabindex="0" role="button" data-term="${safeLabel}" data-def="${safeDef}" aria-label="${safeLabel}: ${safeDef}">${label}</span>`;
+    }
+
+    // Position the global fixed tooltip strictly inside the viewport bounds
+    function showTermTooltip(tipEl) {
+      const tooltip = document.getElementById('global-term-tooltip');
+      if (!tooltip || !tipEl) return;
+
+      const label = tipEl.getAttribute('data-term') || '';
+      const def = tipEl.getAttribute('data-def') || '';
+      if (!def) return;
+
+      activeTermEl = tipEl;
+      tooltip.innerHTML = `<span class="block mono text-[11px] font-bold text-sky-400 mb-0.5">${label}</span><span>${def}</span>`;
+      tooltip.setAttribute('aria-hidden', 'false');
+
+      // Measure dimensions offscreen first
+      tooltip.style.left = '0px';
+      tooltip.style.top = '0px';
+      tooltip.classList.add('visible');
+
+      const tipRect = tipEl.getBoundingClientRect();
+      const boxRect = tooltip.getBoundingClientRect();
+      const margin = 12;
+      const gap = 8;
+
+      // Center horizontally on the term, then clamp strictly inside [margin, viewportWidth - margin]
+      let left = tipRect.left + (tipRect.width / 2) - (boxRect.width / 2);
+      const maxLeft = Math.max(margin, window.innerWidth - boxRect.width - margin);
+      left = Math.min(Math.max(margin, left), maxLeft);
+
+      // Prefer placing above the term; flip below if too close to top edge
+      let top = tipRect.top - boxRect.height - gap;
+      if (top < margin) {
+        top = tipRect.bottom + gap;
       }
+      // Clamp vertically so it never overflows the bottom edge either
+      const maxTop = Math.max(margin, window.innerHeight - boxRect.height - margin);
+      top = Math.min(Math.max(margin, top), maxTop);
+
+      tooltip.style.left = `${Math.round(left)}px`;
+      tooltip.style.top = `${Math.round(top)}px`;
+    }
+
+    function hideTermTooltip() {
+      const tooltip = document.getElementById('global-term-tooltip');
+      if (!tooltip) return;
+      tooltip.classList.remove('visible');
+      tooltip.setAttribute('aria-hidden', 'true');
+      activeTermEl = null;
     }
 
     document.addEventListener('mouseover', (e) => {
       const tip = e.target.closest('.term-tip');
-      if (tip) clampTooltipPosition(tip);
+      if (tip) {
+        showTermTooltip(tip);
+      }
+    });
+    document.addEventListener('mouseout', (e) => {
+      const tip = e.target.closest('.term-tip');
+      if (tip && (!e.relatedTarget || !tip.contains(e.relatedTarget))) {
+        hideTermTooltip();
+      }
     });
     document.addEventListener('focusin', (e) => {
       const tip = e.target.closest('.term-tip');
-      if (tip) clampTooltipPosition(tip);
+      if (tip) showTermTooltip(tip);
+    });
+    document.addEventListener('focusout', (e) => {
+      const tip = e.target.closest('.term-tip');
+      if (tip) hideTermTooltip();
+    });
+    // Support touch taps on mobile devices
+    document.addEventListener('click', (e) => {
+      const tip = e.target.closest('.term-tip');
+      if (tip) {
+        e.stopPropagation();
+        if (activeTermEl === tip) {
+          hideTermTooltip();
+        } else {
+          showTermTooltip(tip);
+        }
+      } else if (activeTermEl) {
+        hideTermTooltip();
+      }
+    });
+    // Reposition or hide when scrolling containers or resizing window
+    window.addEventListener('scroll', () => {
+      if (activeTermEl) showTermTooltip(activeTermEl);
+    }, true);
+    window.addEventListener('resize', () => {
+      if (activeTermEl) showTermTooltip(activeTermEl);
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        if (activeTermEl) {
+          activeTermEl.blur();
+          hideTermTooltip();
+          return;
+        }
         const fsModal = document.getElementById('flowchart-fullscreen-modal');
         if (fsModal && !fsModal.classList.contains('hidden')) {
           closeFlowchartFullscreen();
           return;
         }
-        document.querySelectorAll('.term-tip').forEach(el => {
-          el.classList.add('tip-dismissed');
-          el.blur();
-        });
       }
     });
 
