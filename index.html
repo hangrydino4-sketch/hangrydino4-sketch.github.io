@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Elijah Berg | Python, AI & Cybersecurity Portfolio</title>
+  <!-- Open Graph & Social Share Preview Tags -->
+  <meta name="description" content="Cybersecurity P-TECH student at Aims Community College & Silver Creek High School. Interactive AI Security Sandbox, autonomous SOC agents, RAG threat hunting, and Python blue-team tools." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hangrydino4-sketch.github.io/" />
+  <meta property="og:title" content="Elijah Berg | Python, AI & Cybersecurity Portfolio" />
+  <meta property="og:description" content="Explore interactive demos and runnable Python code for Autonomous SOC Triage Agents, MITRE ATT&CK RAG Threat Hunting, and Linux Security tools." />
+  <meta property="og:site_name" content="Elijah Berg Portfolio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Elijah Berg | Python, AI & Cybersecurity Portfolio" />
+  <meta name="twitter:description" content="Interactive AI Security Sandbox & runnable Python cybersecurity projects by Elijah Berg." />
   <!-- Custom Terminal (>_ ) Bookmark & Tab Icon (Inline SVG - Zero External Files Needed) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3Cpath d='M16 22 L28 32 L16 42' fill='none' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='32' y1='42' x2='48' y2='42' stroke='%2310b981' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -318,50 +328,56 @@
   <div id="code-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <!-- Modal Header -->
-      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900">
+      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between gap-3 bg-slate-900">
         <div>
           <span id="modal-tag" class="mono text-xs text-sky-400">Python · AI</span>
           <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-white">Project Title</h3>
         </div>
-        <button onclick="closeCodeModal()" class="text-slate-400 hover:text-white p-2 rounded-lg hover:bg-slate-800 transition" aria-label="Close modal">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-        </button>
+        <div class="flex items-center gap-2">
+          <a id="modal-repo-link" href="https://github.com/hangrydino4-sketch" target="_blank" rel="noopener noreferrer" class="mono text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
+            <span class="hidden sm:inline">Open Repo on GitHub</span>
+            <span class="sm:hidden">GitHub</span>
+            <span>↗</span>
+          </a>
+          <button onclick="closeCodeModal()" class="text-slate-400 hover:text-white p-2 rounded-lg hover:bg-slate-800 transition" aria-label="Close modal">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+        </div>
       </div>
 
-      <!-- Mode Switcher Tabs (Live Demo vs Python Code) -->
-      <div class="px-6 pt-3 bg-slate-900/95 border-b border-slate-800 flex gap-2">
+      <!-- Modal Tabs -->
+      <div class="px-6 pt-3 bg-slate-900 border-b border-slate-800 flex gap-2">
         <button id="tab-demo-btn" onclick="switchModalTab('demo')" class="mono text-xs font-bold px-4 py-2.5 rounded-t-lg border-t border-x border-slate-700 bg-slate-950 text-emerald-400 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          Interactive Live Demo
+          <span>▶ Interactive Live Demo</span>
         </button>
         <button id="tab-code-btn" onclick="switchModalTab('code')" class="mono text-xs font-semibold px-4 py-2.5 rounded-t-lg border-t border-x border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-          Python Source Code
+          <span>&lt;/&gt; Python Source Code</span>
         </button>
       </div>
 
       <!-- Modal Body -->
-      <div class="p-6 overflow-y-auto space-y-4">
+      <div class="p-6 overflow-y-auto space-y-4 bg-slate-950/60">
         <p id="modal-desc" class="text-slate-300 text-sm leading-relaxed"></p>
 
-        <!-- PANEL 1: INTERACTIVE LIVE DEMO -->
+        <!-- Interactive Demo Tab Panel -->
         <div id="modal-demo-panel" class="space-y-4">
-          <div id="demo-controls" class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 space-y-3"></div>
+          <div id="demo-controls" class="bg-slate-900/90 border border-slate-800 rounded-xl p-4"></div>
           <div class="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden">
-            <div class="px-4 py-2 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
+            <div class="px-4 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
               <div class="flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
-                <span class="mono text-[11px] text-slate-400 ml-2" id="demo-terminal-title">bash — python3 simulation</span>
+                <span id="demo-terminal-title" class="mono text-xs text-slate-400 ml-2">bash — python3</span>
               </div>
               <span class="mono text-[11px] text-emerald-400">● Simulated Runtime</span>
             </div>
-            <pre id="demo-terminal-output" class="p-4 text-xs mono text-slate-200 overflow-x-auto whitespace-pre-wrap leading-relaxed min-h-[180px] max-h-[340px]"></pre>
+            <pre id="demo-terminal-output" class="p-4 text-xs mono text-slate-200 overflow-x-auto leading-relaxed whitespace-pre-wrap"></pre>
           </div>
         </div>
 
-        <!-- PANEL 2: PYTHON SOURCE CODE -->
+        <!-- Source Code Tab Panel -->
         <div id="modal-code-panel" class="hidden space-y-4">
           <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
             <div class="mono text-xs text-slate-400">
@@ -565,6 +581,7 @@
         title: 'Autonomous SOC Triage & Remediation Agent',
         badge: 'Agentic AI · SecOps',
         badgeColor: 'text-sky-400',
+        repoUrl: 'https://github.com/hangrydino4-sketch/autonomous-soc-triage-agent',
         shortDesc: 'Autonomous SOC agent using Gemini 2.5 Flash tool-calling, Pydantic structured outputs, and an ipaddress deterministic firewall guardrail to prevent blocking private/RFC1918 IPs.',
         tags: ['Python 3', 'google-genai', 'Pydantic', 'Tool Calling', 'Guardrails'],
         runCmd: 'export GEMINI_API_KEY="your_key" && python3 soc_triage_agent.py',
@@ -752,6 +769,7 @@ if __name__ == "__main__":
         title: 'RAG Threat-Hunting Assistant (MITRE ATT&CK)',
         badge: 'RAG · ChromaDB',
         badgeColor: 'text-emerald-400',
+        repoUrl: 'https://github.com/hangrydino4-sketch/mitre-rag-threat-hunter',
         shortDesc: 'Zero-dependency Retrieval-Augmented Generation CLI that embeds MITRE ATT&CK Linux persistence techniques with gemini-embedding-001 into in-memory ChromaDB to triage FIM alerts with citations.',
         tags: ['Python 3', 'google-genai', 'ChromaDB', 'RAG', 'MITRE ATT&CK'],
         runCmd: 'export GEMINI_API_KEY="your_key" && python3 rag_threat_hunter.py',
@@ -948,6 +966,7 @@ if __name__ == "__main__":
         title: 'AI Phishing & Email Header Analyzer',
         badge: 'Python · AI API',
         badgeColor: 'text-sky-400',
+        repoUrl: 'https://github.com/hangrydino4-sketch/cybersecurity-python-toolkit',
         shortDesc: 'Parses raw .eml email headers to validate SPF/DKIM records, extracts embedded URLs, and uses an LLM to explain social engineering red flags.',
         tags: ['Python 3', 'email.parser', 'Regex', 'Gemini API'],
         runCmd: 'python3 phishing_triage.py suspicious_email.eml',
@@ -1022,6 +1041,7 @@ if __name__ == "__main__":
         title: 'Linux SSH Brute-Force & Auth Sentinel',
         badge: 'Linux · Blue Team',
         badgeColor: 'text-emerald-400',
+        repoUrl: 'https://github.com/hangrydino4-sketch/cybersecurity-python-toolkit',
         shortDesc: 'Monitors /var/log/auth.log in real time on Ubuntu/Debian servers, detects repeated failed SSH login attempts, and flags brute-force IPs.',
         tags: ['Python 3', 'Linux', 'Regex', 'Incident Response'],
         runCmd: 'sudo python3 ssh_sentinel.py --threshold 5',
@@ -1087,6 +1107,7 @@ if __name__ == "__main__":
         title: 'Multi-Threaded Port & Banner Grabber',
         badge: 'Networking · Recon',
         badgeColor: 'text-amber-400',
+        repoUrl: 'https://github.com/hangrydino4-sketch/cybersecurity-python-toolkit',
         shortDesc: 'Fast concurrent TCP port scanner using Python ThreadPoolExecutor that identifies open services and grabs service version banners for authorized audits.',
         tags: ['Python 3', 'Sockets', 'Multithreading', 'TCP/IP'],
         runCmd: 'python3 net_recon.py 127.0.0.1 --ports 20-1024',
@@ -1144,6 +1165,7 @@ if __name__ == "__main__":
         title: 'SHA-256 File Integrity Monitor (FIM)',
         badge: 'Defense · Cryptography',
         badgeColor: 'text-purple-400',
+        repoUrl: 'https://github.com/hangrydino4-sketch/cybersecurity-python-toolkit',
         shortDesc: 'Creates cryptographic SHA-256 baselines of critical configuration directories (like /etc) and detects unauthorized file modifications or tampering.',
         tags: ['Python 3', 'hashlib', 'SHA-256', 'JSON'],
         runCmd: 'python3 fim_guardian.py --init /etc/nginx',
@@ -1292,6 +1314,7 @@ if __name__ == "__main__":
       currentModalCode = proj.code;
       document.getElementById('modal-tag').textContent = proj.badge;
       document.getElementById('modal-title').textContent = proj.title;
+      document.getElementById('modal-repo-link').href = proj.repoUrl || 'https://github.com/hangrydino4-sketch';
       document.getElementById('modal-desc').textContent = proj.shortDesc;
       document.getElementById('modal-run-cmd').textContent = proj.runCmd;
       document.getElementById('modal-code').textContent = proj.code;
