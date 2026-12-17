@@ -35,6 +35,11 @@
     scrollbar-color: #212531 #090A0D;
   }
 
+  :focus-visible {
+    outline: 2px solid #F59E0B;
+    outline-offset: 3px;
+  }
+
   ::-webkit-scrollbar {
     width: 7px;
     height: 7px;
@@ -69,4 +74,35 @@
 
 .animate-pulse-slow {
   animation: pulse-slow 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+a, button {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  [role="dialog"], [role="dialog"] * {
+    visibility: visible;
+  }
+  [role="dialog"] {
+    position: absolute;
+    inset: 0;
+    max-height: none;
+    background: white;
+    color: black;
+  }
 }
