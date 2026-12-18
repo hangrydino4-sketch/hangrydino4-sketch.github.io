@@ -9,9 +9,9 @@ const education = [
 
 export default function ExperienceLedger() {
   return (
-    <section id="experience" className="py-10">
+    <section id="experience" className="py-10" aria-labelledby="experience-title">
       <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-emerald">Operator record</p>
-      <h2 className="mt-1 font-display text-3xl font-semibold">Experience & Education</h2>
+      <h2 id="experience-title" className="mt-1 font-display text-3xl font-semibold">Experience & Education</h2>
       <div className="mt-5 border-t border-hairline">
         {experience.map((item) => (
           <article key={item.org} className="grid gap-2 border-b border-hairline py-5 md:grid-cols-[150px_1fr]">

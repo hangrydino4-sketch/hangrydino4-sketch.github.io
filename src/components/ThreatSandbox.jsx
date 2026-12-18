@@ -75,34 +75,34 @@ export default function ThreatSandbox() {
       </div>
       <div className="flex flex-wrap gap-2 border-t border-hairline pt-4">
         {Object.keys(samples).map((key) => (
-          <button key={key} type="button" onClick={() => { setInput(samples[key]); setResult(null); setError(''); }} className="min-h-11 border border-hairline px-3 font-mono text-[10px] text-bone/70 hover:border-amber hover:text-amber">
+          <button key={key} type="button" onClick={() => { setInput(samples[key]); setResult(null); setError(''); }} className="min-h-11 border border-hairline px-3 font-mono text-[10px] text-bone/70 hover:border-amber hover:text-amber active:translate-y-px">
             Load {key === 'ssh' ? 'Linux auth' : key === 'script' ? 'obfuscated script' : 'phishing'} sample
           </button>
         ))}
-        <button type="button" onClick={() => { setInput(''); setResult(null); setError(''); }} className="min-h-11 px-3 font-mono text-[10px] text-bone/50"><RotateCcw size={13} className="mr-1 inline" /> Clear</button>
+        <button type="button" onClick={() => { setInput(''); setResult(null); setError(''); }} className="min-h-11 px-3 font-mono text-[10px] text-bone/70 active:translate-y-px"><RotateCcw aria-hidden="true" size={13} className="mr-1 inline" /> Clear</button>
       </div>
       <div className="mt-4 grid border border-hairline md:grid-cols-[1fr_260px]">
         <div className="border-b border-hairline p-4 md:border-b-0 md:border-r">
-          <label htmlFor="security-input" className="mb-2 block font-mono text-[10px] uppercase text-bone/45">Security artifact</label>
+          <label htmlFor="security-input" className="mb-2 block font-mono text-[10px] uppercase text-bone/70">Security artifact</label>
           <textarea id="security-input" value={input} onChange={(event) => setInput(event.target.value)} rows={8} className="w-full resize-y bg-obsidian p-3 font-mono text-xs leading-5 outline-none" placeholder="Paste email headers, auth logs, or a suspicious script…" />
           {error && <p role="alert" className="mt-2 text-sm text-amber">{error}</p>}
-          <button type="button" onClick={runAnalysis} className="mt-3 flex min-h-11 items-center gap-2 bg-amber px-4 font-mono text-[11px] font-bold text-obsidian">
-            <Play size={14} /> Run threat analysis
+          <button type="button" onClick={runAnalysis} className="mt-3 flex min-h-11 items-center gap-2 bg-amber px-4 font-mono text-[11px] font-bold text-obsidian active:translate-y-px">
+            <Play aria-hidden="true" size={14} /> Run threat analysis
           </button>
         </div>
         <div className="p-4 font-mono text-[11px]" aria-live="polite">
           {result ? (
             <>
-              <p className="text-bone/45">THREAT ASSESSMENT</p>
+              <p className="text-bone/70">THREAT ASSESSMENT</p>
               <p className={`mt-2 text-sm ${result.risk === 'HIGH RISK' ? 'text-amber' : 'text-emerald'}`}>{result.risk}</p>
-              <p className="mt-5 text-bone/45">DETECTED</p>
+              <p className="mt-5 text-bone/70">DETECTED</p>
               <p className="mt-1 text-bone/80">{result.type}</p>
-              <p className="mt-5 text-bone/45">SUMMARY</p>
+              <p className="mt-5 text-bone/70">SUMMARY</p>
               <p className="mt-1 leading-5 text-bone/70">{result.summary}</p>
-              <p className="mt-5 text-bone/45">MITIGATION</p>
+              <p className="mt-5 text-bone/70">MITIGATION</p>
               <p className="mt-1 leading-5 text-bone/70">{result.mitigation}</p>
             </>
-          ) : <p className="text-bone/35">Awaiting artifact…</p>}
+          ) : <p className="text-bone/70">Awaiting artifact…</p>}
         </div>
       </div>
     </section>

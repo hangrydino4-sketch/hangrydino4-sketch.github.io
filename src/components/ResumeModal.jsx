@@ -48,16 +48,16 @@ export default function ResumeModal({ open, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm" role="presentation">
-      <article ref={panelRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="resume-title" className="max-h-[92vh] w-full max-w-3xl overflow-y-auto border border-hairline bg-panel p-6 md:p-10">
+      <article ref={panelRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="resume-title" className="modal-panel max-h-[92vh] w-full max-w-3xl overflow-y-auto border border-hairline bg-panel p-6 md:p-10">
         <header className="flex justify-between gap-4 border-b border-hairline pb-5">
           <div>
             <h2 id="resume-title" className="font-display text-3xl">Elijah Berg</h2>
             <p className="mt-1 font-mono text-[10px] text-emerald">Longmont, CO · hangrydino4@gmail.com · 303-946-3798</p>
           </div>
           <div className="flex items-center gap-2">
-            <button type="button" onClick={copyResume} className="flex min-h-11 items-center gap-2 border border-hairline px-3 font-mono text-[10px]"><Copy size={14} /> {copyStatus || 'Copy'}</button>
-            <button type="button" onClick={() => window.print()} className="flex min-h-11 items-center gap-2 border border-hairline px-3 font-mono text-[10px]"><Printer size={14} /> Print</button>
-            <button type="button" onClick={onClose} aria-label="Close resume" className="min-h-11 min-w-11"><X className="mx-auto" /></button>
+            <button type="button" onClick={copyResume} className="flex min-h-11 items-center gap-2 border border-hairline px-3 font-mono text-[10px]"><Copy aria-hidden="true" size={14} /> {copyStatus || 'Copy'}</button>
+            <button type="button" onClick={() => window.print()} className="flex min-h-11 items-center gap-2 border border-hairline px-3 font-mono text-[10px]"><Printer aria-hidden="true" size={14} /> Print</button>
+            <button type="button" onClick={onClose} aria-label="Close resume" className="min-h-11 min-w-11"><X aria-hidden="true" className="mx-auto" /></button>
           </div>
         </header>
         <section className="mt-6">

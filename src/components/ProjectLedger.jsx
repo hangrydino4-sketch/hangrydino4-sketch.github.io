@@ -33,32 +33,45 @@ function ProjectModal({ project, onClose }) {
   }
 
   const tabs = ['Demo', 'Source', 'Architecture'];
+  function handleTabKeyDown(event) {
+    const currentIndex = tabs.indexOf(tab);
+    let nextIndex;
+    if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % tabs.length;
+    if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+    if (event.key === 'Home') nextIndex = 0;
+    if (event.key === 'End') nextIndex = tabs.length - 1;
+    if (nextIndex === undefined) return;
+    event.preventDefault();
+    const nextTab = tabs[nextIndex];
+    setTab(nextTab);
+    requestAnimationFrame(() => document.getElementById(`project-tab-${nextTab.toLowerCase()}`)?.focus());
+  }
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm" role="presentation">
-      <div ref={panelRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="project-modal-title" className="max-h-[92vh] w-full max-w-5xl overflow-hidden border border-hairline bg-panel">
+      <div ref={panelRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="project-modal-title" className="modal-panel max-h-[92vh] w-full max-w-5xl overflow-hidden border border-hairline bg-panel">
         <header className="flex items-start justify-between border-b border-hairline p-5">
           <div>
             <p className="font-mono text-[10px] text-amber">{project.index} / {project.badge}</p>
             <h2 id="project-modal-title" className="mt-2 font-display text-2xl">{project.title}</h2>
           </div>
           <div className="flex items-center gap-2">
-            <a href={project.repoUrl} target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-2 border border-hairline px-3 font-mono text-[10px]">
-              <ExternalLink size={14} /> Repository
+            <a href={project.repoUrl} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} repository in a new tab`} className="flex min-h-11 items-center gap-2 border border-hairline px-3 font-mono text-[10px]">
+              <ExternalLink aria-hidden="true" size={14} /> Repository
             </a>
-            <button type="button" onClick={onClose} aria-label="Close project" className="min-h-11 min-w-11"><X className="mx-auto" /></button>
+            <button type="button" onClick={onClose} aria-label="Close project" className="min-h-11 min-w-11"><X aria-hidden="true" className="mx-auto" /></button>
           </div>
         </header>
-        <nav aria-label="Project inspection tabs" role="tablist" className="flex border-b border-hairline">
+        <nav aria-label="Project inspection tabs" role="tablist" onKeyDown={handleTabKeyDown} className="flex border-b border-hairline">
           {tabs.map((name) => (
-            <button key={name} type="button" role="tab" aria-selected={tab === name} aria-controls={`project-panel-${name.toLowerCase()}`} onClick={() => setTab(name)} className={`min-h-11 border-r border-hairline px-5 font-mono text-[11px] ${tab === name ? 'bg-amber text-obsidian' : 'text-bone/60 hover:text-bone'}`}>{name}</button>
+            <button id={`project-tab-${name.toLowerCase()}`} key={name} type="button" role="tab" aria-selected={tab === name} aria-controls={`project-panel-${name.toLowerCase()}`} tabIndex={tab === name ? 0 : -1} onClick={() => setTab(name)} className={`min-h-11 border-r border-hairline px-5 font-mono text-[11px] ${tab === name ? 'bg-amber text-obsidian' : 'text-bone/70 hover:text-bone'}`}>{name}</button>
           ))}
         </nav>
         <div className="max-h-[68vh] overflow-y-auto p-5">
           {tab === 'Demo' && (
-            <div id="project-panel-demo" role="tabpanel" className="space-y-5">
+            <div id="project-panel-demo" role="tabpanel" aria-labelledby="project-tab-demo" className="space-y-5">
               <p className="max-w-3xl text-bone/70">{project.shortDesc}</p>
-              <button type="button" onClick={runDemo} className="flex min-h-11 items-center gap-2 bg-amber px-4 font-mono text-[11px] font-bold text-obsidian">
-                <Play size={14} /> {demoLabels[project.id] ?? 'Run simulated demo'}
+              <button type="button" onClick={runDemo} className="flex min-h-11 items-center gap-2 bg-amber px-4 font-mono text-[11px] font-bold text-obsidian active:translate-y-px">
+                <Play aria-hidden="true" size={14} /> {demoLabels[project.id] ?? 'Run simulated demo'}
               </button>
               <div className="grid gap-3 md:grid-cols-3">
                 {project.artifacts?.map((artifact) => (
@@ -79,16 +92,16 @@ function ProjectModal({ project, onClose }) {
             </div>
           )}
           {tab === 'Source' && (
-            <div id="project-panel-source" role="tabpanel">
+            <div id="project-panel-source" role="tabpanel" aria-labelledby="project-tab-source">
               <div className="mb-3 flex items-center justify-between">
                 <code className="font-mono text-xs text-amber">$ {project.runCmd}</code>
-                <button type="button" onClick={copySource} className="flex min-h-11 items-center gap-2 border border-hairline px-3 font-mono text-[10px]"><Copy size={14} /> {copyStatus || 'Copy Python'}</button>
+                <button type="button" onClick={copySource} className="flex min-h-11 items-center gap-2 border border-hairline px-3 font-mono text-[10px]"><Copy aria-hidden="true" size={14} /> {copyStatus || 'Copy Python'}</button>
               </div>
               <pre className="overflow-x-auto bg-obsidian p-5 text-xs leading-5 text-bone/75"><code>{project.code}</code></pre>
             </div>
           )}
           {tab === 'Architecture' && (
-            <div id="project-panel-architecture" role="tabpanel">
+            <div id="project-panel-architecture" role="tabpanel" aria-labelledby="project-tab-architecture">
               <div className="overflow-x-auto [&_svg]:min-w-[680px]" dangerouslySetInnerHTML={{ __html: project.diagramSvg }} />
               <p className="mt-4 text-sm text-bone/60">{project.diagramCaption}</p>
             </div>
@@ -112,9 +125,9 @@ export default function ProjectLedger({ projects }) {
               <span className="font-mono text-xs text-amber">{project.index}</span>
               <span>
                 <strong className="block font-display text-lg font-semibold">{project.title}</strong>
-                <span className="mt-1 block font-mono text-[9px] uppercase tracking-wider text-bone/45">{project.tags.slice(0, 4).join(' · ')}</span>
+                <span className="mt-1 block font-mono text-[9px] uppercase tracking-wider text-bone/70">{project.tags.slice(0, 4).join(' · ')}</span>
               </span>
-              <ArrowUpRight size={18} className="text-bone/35 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-amber" />
+              <ArrowUpRight aria-hidden="true" size={18} className="text-bone/70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-amber" />
             </button>
           ))}
         </div>

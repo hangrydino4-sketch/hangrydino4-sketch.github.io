@@ -10,6 +10,8 @@ export default function useModalFocus(open, onClose) {
 
     const trigger = document.activeElement;
     const panel = panelRef.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const focusableSelector =
       'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -44,6 +46,7 @@ export default function useModalFocus(open, onClose) {
     document.addEventListener('keydown', handleKeydown);
     return () => {
       document.removeEventListener('keydown', handleKeydown);
+      document.body.style.overflow = previousOverflow;
       if (trigger instanceof HTMLElement) trigger.focus();
     };
   }, [open]);

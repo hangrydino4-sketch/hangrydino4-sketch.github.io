@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { Component } from 'react';
+import { Component, useState } from 'react';
 import TelemetryRail from './components/TelemetryRail.jsx';
 import ThreatSandbox from './components/ThreatSandbox.jsx';
 import ProjectLedger from './components/ProjectLedger.jsx';
@@ -38,7 +37,7 @@ export default function App() {
     <PortfolioErrorBoundary>
       <main className="min-h-screen bg-obsidian text-bone lg:grid lg:grid-cols-[36%_64%]">
         <TelemetryRail onResume={() => setResumeOpen(true)} />
-        <div className="min-w-0 px-6 md:px-10 lg:h-screen lg:overflow-y-auto lg:px-12 xl:px-16">
+        <div className="min-w-0 px-6 md:px-10 lg:h-screen lg:overflow-y-auto lg:px-12 xl:px-16" role="region" aria-label="Portfolio workspace">
           <ThreatSandbox />
           <ProjectLedger projects={PROJECTS} />
           <ExperienceLedger />
