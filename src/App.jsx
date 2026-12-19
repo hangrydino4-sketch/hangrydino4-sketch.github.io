@@ -5,6 +5,7 @@ import ThreatSandbox from './components/ThreatSandbox.jsx';
 import ProjectLedger from './components/ProjectLedger.jsx';
 import ExperienceLedger from './components/ExperienceLedger.jsx';
 import ResumeModal from './components/ResumeModal.jsx';
+import ScrollRail from './components/ScrollRail.jsx';
 import { RevealBlock, SplitProgressRail } from './components/MotionPrimitives.jsx';
 import { useSoundEngine } from './hooks/useSoundEngine.js';
 import { PROJECTS } from './data/projects.js';
@@ -41,6 +42,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <ScrollRail />
       <SplitProgressRail containerRef={workspaceRef} />
       <PortfolioErrorBoundary>
         <main className="min-h-screen bg-obsidian text-bone lg:grid lg:grid-cols-[36%_64%]">
