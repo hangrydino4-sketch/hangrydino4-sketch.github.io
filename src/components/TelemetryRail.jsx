@@ -7,7 +7,7 @@ import { TactileNav } from './MotionPrimitives.jsx';
 const NAV_ITEMS = [
   { id: 'hero', label: 'Overview', href: '#hero' },
   { id: 'projects', label: 'Projects', href: '#projects' },
-  { id: 'skills', label: 'Skills', href: '#sandbox' },
+  { id: 'skills', label: 'Skills', href: '#skills' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
@@ -16,9 +16,9 @@ export default function TelemetryRail({ onResume, activeSection, onSectionChange
     <aside id="hero" className="primary-pane-spatial lg:sticky lg:top-0 lg:h-screen overflow-y-auto border-b lg:border-b-0 lg:border-r border-hairline bg-obsidian px-6 py-7 lg:px-10 lg:py-10">
       <SpatialRigBackdrop activeSection={activeSection} />
       <div className="mb-10 flex items-center justify-between">
-        <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-emerald">● Telemetry // Live</span>
+        <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-[var(--accent-purple)]">● Telemetry // Live</span>
         <div className="flex items-center gap-3">
-          <Radio aria-hidden="true" size={16} className="text-amber" />
+          <Radio aria-hidden="true" size={16} className="text-[var(--accent-purple)]" />
           <SoundToggle enabled={sound.enabled} onToggle={sound.toggle} />
         </div>
       </div>
@@ -38,17 +38,17 @@ export default function TelemetryRail({ onResume, activeSection, onSectionChange
         <div className="mt-8 grid grid-cols-3 border border-hairline">
           {[['06', 'Projects'], ['PY', 'Primary'], ['AI', 'Security']].map(([value, label]) => (
             <div key={label} className="border-r border-hairline px-3 py-4 last:border-r-0">
-              <strong className="block font-mono text-lg text-bone">{value}</strong>
+              <strong className={`block font-mono text-lg ${value === '06' ? 'text-[var(--accent-purple)]' : 'text-bone'}`}>{value}</strong>
               <span className="font-mono text-[9px] uppercase tracking-widest text-bone/70">{label}</span>
             </div>
           ))}
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
           <button type="button" onClick={onResume} className="flex min-h-11 items-center gap-2 border border-hairline px-4 font-mono text-xs text-bone">RESUME</button>
-          <a href="https://github.com/hangrydino4-sketch" target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-2 border border-hairline px-4 font-mono text-xs text-bone">
+          <a href="https://github.com/hangrydino4-sketch" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 border border-hairline px-4 font-mono text-xs text-bone">
             <Github aria-hidden="true" size={14} /> GITHUB
           </a>
-          <a href="https://www.linkedin.com/in/elijah-berg-3b345b3b5" target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-2 border border-hairline px-4 font-mono text-xs text-bone">
+          <a href="https://www.linkedin.com/in/elijah-berg-3b345b3b5" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 border border-hairline px-4 font-mono text-xs text-bone">
             <Linkedin aria-hidden="true" size={14} /> LINKEDIN
           </a>
           <a href="mailto:hangrydino4@gmail.com" className="flex min-h-11 items-center gap-2 border border-hairline px-4 font-mono text-xs text-bone">

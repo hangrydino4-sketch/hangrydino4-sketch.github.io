@@ -10,7 +10,7 @@ export const PROJECTS = [
     index: '01',
     title: 'Autonomous SOC Triage & Remediation Agent',
     badge: 'Agentic AI · SecOps',
-    accent: 'amber',
+    accent: 'purple',
     repoUrl: 'https://github.com/hangrydino4-sketch/autonomous-soc-triage-agent',
     shortDesc:
       'Autonomous SOC agent using Gemini 2.5 Flash tool-calling, Pydantic structured outputs, and an ipaddress deterministic firewall guardrail to prevent blocking private/RFC1918 IPs.',
@@ -25,10 +25,10 @@ export const PROJECTS = [
       <svg viewBox="0 0 680 185" class="w-full h-auto" role="img" aria-label="Flowchart showing auth.log feeding Gemini 2.5 Flash, calling Python lookup tools, formatting via Pydantic, and passing through an ipaddress guardrail to UFW.">
         <defs>
           <marker id="arr-amb-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
           </marker>
           <marker id="arr-em-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#a1a1aa"/>
           </marker>
           <marker id="arr-bone-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#F2F4F7"/>
@@ -38,17 +38,17 @@ export const PROJECTS = [
         <text x="73" y="49" text-anchor="middle" fill="#F2F4F7" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">auth.log</text>
         <text x="73" y="68" text-anchor="middle" fill="#9CA3AF" font-size="10" font-family="IBM Plex Sans, sans-serif">Raw SSH log lines</text>
 
-        <line x1="136" y1="55" x2="174" y2="55" stroke="#F59E0B" stroke-width="1.8" marker-end="url(#arr-amb-1)"/>
-        <text x="155" y="46" text-anchor="middle" fill="#F59E0B" font-size="9" font-family="JetBrains Mono, monospace">prompt</text>
+        <line x1="136" y1="55" x2="174" y2="55" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#arr-amb-1)"/>
+        <text x="155" y="46" text-anchor="middle" fill="#a78bfa" font-size="9" font-family="JetBrains Mono, monospace">prompt</text>
 
-        <rect x="176" y="24" width="154" height="62" rx="6" fill="#101217" stroke="#F59E0B" stroke-width="1.8"/>
-        <text x="253" y="49" text-anchor="middle" fill="#F59E0B" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">Gemini 2.5 Flash</text>
+        <rect x="176" y="24" width="154" height="62" rx="6" fill="#101217" stroke="#a78bfa" stroke-width="1.8"/>
+        <text x="253" y="49" text-anchor="middle" fill="#a78bfa" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">Gemini 2.5 Flash</text>
         <text x="253" y="68" text-anchor="middle" fill="#9CA3AF" font-size="10" font-family="IBM Plex Sans, sans-serif">Plans &amp; calls tools</text>
 
-        <line x1="226" y1="86" x2="226" y2="116" stroke="#F59E0B" stroke-width="1.5" marker-end="url(#arr-amb-1)"/>
-        <text x="196" y="105" text-anchor="middle" fill="#F59E0B" font-size="8.5" font-family="JetBrains Mono, monospace">invoke()</text>
-        <line x1="280" y1="116" x2="280" y2="86" stroke="#10B981" stroke-width="1.5" marker-end="url(#arr-em-1)"/>
-        <text x="313" y="105" text-anchor="middle" fill="#10B981" font-size="8.5" font-family="JetBrains Mono, monospace">dict JSON</text>
+        <line x1="226" y1="86" x2="226" y2="116" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arr-amb-1)"/>
+        <text x="196" y="105" text-anchor="middle" fill="#a78bfa" font-size="8.5" font-family="JetBrains Mono, monospace">invoke()</text>
+        <line x1="280" y1="116" x2="280" y2="86" stroke="#a1a1aa" stroke-width="1.5" marker-end="url(#arr-em-1)"/>
+        <text x="313" y="105" text-anchor="middle" fill="#a1a1aa" font-size="8.5" font-family="JetBrains Mono, monospace">dict JSON</text>
 
         <rect x="164" y="118" width="178" height="52" rx="6" fill="#090A0D" stroke="#212531" stroke-width="1.4"/>
         <text x="253" y="139" text-anchor="middle" fill="#F2F4F7" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">Python Lookup Tools</text>
@@ -61,11 +61,11 @@ export const PROJECTS = [
         <text x="436" y="49" text-anchor="middle" fill="#F2F4F7" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">Pydantic</text>
         <text x="436" y="68" text-anchor="middle" fill="#9CA3AF" font-size="10" font-family="IBM Plex Sans, sans-serif">TriageReport JSON</text>
 
-        <line x1="502" y1="55" x2="538" y2="55" stroke="#10B981" stroke-width="1.8" marker-end="url(#arr-em-1)"/>
-        <text x="520" y="46" text-anchor="middle" fill="#10B981" font-size="9" font-family="JetBrains Mono, monospace">IP</text>
+        <line x1="502" y1="55" x2="538" y2="55" stroke="#a1a1aa" stroke-width="1.8" marker-end="url(#arr-em-1)"/>
+        <text x="520" y="46" text-anchor="middle" fill="#a1a1aa" font-size="9" font-family="JetBrains Mono, monospace">IP</text>
 
-        <rect x="540" y="24" width="130" height="62" rx="6" fill="#101217" stroke="#10B981" stroke-width="1.8"/>
-        <text x="605" y="49" text-anchor="middle" fill="#10B981" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">ipaddress</text>
+        <rect x="540" y="24" width="130" height="62" rx="6" fill="#101217" stroke="#a1a1aa" stroke-width="1.8"/>
+        <text x="605" y="49" text-anchor="middle" fill="#a1a1aa" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">ipaddress</text>
         <text x="605" y="68" text-anchor="middle" fill="#9CA3AF" font-size="10" font-family="IBM Plex Sans, sans-serif">RFC 1918 UFW Guard</text>
       </svg>
     `,
@@ -292,7 +292,7 @@ if __name__ == "__main__":
     index: '02',
     title: 'RAG Threat-Hunting Assistant (MITRE ATT&CK)',
     badge: 'RAG · ChromaDB',
-    accent: 'emerald',
+    accent: 'muted',
     repoUrl: 'https://github.com/hangrydino4-sketch/mitre-rag-threat-hunter',
     shortDesc:
       'Zero-dependency Retrieval-Augmented Generation CLI that embeds MITRE ATT&CK Linux persistence techniques with gemini-embedding-001 into in-memory ChromaDB to triage FIM alerts with citations.',
@@ -307,10 +307,10 @@ if __name__ == "__main__":
       <svg viewBox="0 0 680 185" class="w-full h-auto" role="img" aria-label="Flowchart showing MITRE ATT&CK notes embedded into ChromaDB, queried by a FIM alert, and passed to Gemini 2.5 Flash for a cited response.">
         <defs>
           <marker id="arr-em-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#a1a1aa"/>
           </marker>
           <marker id="arr-amb-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
           </marker>
           <marker id="arr-bone-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#F2F4F7"/>
@@ -320,25 +320,25 @@ if __name__ == "__main__":
         <text x="73" y="49" text-anchor="middle" fill="#F2F4F7" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">FIM Alert</text>
         <text x="73" y="68" text-anchor="middle" fill="#9CA3AF" font-size="10" font-family="IBM Plex Sans, sans-serif">Modified file path</text>
 
-        <line x1="136" y1="55" x2="172" y2="55" stroke="#F59E0B" stroke-width="1.8" marker-end="url(#arr-amb-2)"/>
-        <text x="154" y="46" text-anchor="middle" fill="#F59E0B" font-size="9" font-family="JetBrains Mono, monospace">text</text>
+        <line x1="136" y1="55" x2="172" y2="55" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#arr-amb-2)"/>
+        <text x="154" y="46" text-anchor="middle" fill="#a78bfa" font-size="9" font-family="JetBrains Mono, monospace">text</text>
 
-        <rect x="174" y="24" width="144" height="62" rx="6" fill="#101217" stroke="#F59E0B" stroke-width="1.8"/>
-        <text x="246" y="49" text-anchor="middle" fill="#F59E0B" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">Embed Model</text>
+        <rect x="174" y="24" width="144" height="62" rx="6" fill="#101217" stroke="#a78bfa" stroke-width="1.8"/>
+        <text x="246" y="49" text-anchor="middle" fill="#a78bfa" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">Embed Model</text>
         <text x="246" y="68" text-anchor="middle" fill="#9CA3AF" font-size="10" font-family="IBM Plex Sans, sans-serif">Text → float vector</text>
 
-        <line x1="318" y1="55" x2="356" y2="55" stroke="#10B981" stroke-width="1.8" marker-end="url(#arr-em-2)"/>
-        <text x="337" y="46" text-anchor="middle" fill="#10B981" font-size="9" font-family="JetBrains Mono, monospace">query</text>
+        <line x1="318" y1="55" x2="356" y2="55" stroke="#a1a1aa" stroke-width="1.8" marker-end="url(#arr-em-2)"/>
+        <text x="337" y="46" text-anchor="middle" fill="#a1a1aa" font-size="9" font-family="JetBrains Mono, monospace">query</text>
 
-        <rect x="358" y="24" width="144" height="62" rx="6" fill="#101217" stroke="#10B981" stroke-width="1.8"/>
-        <text x="430" y="49" text-anchor="middle" fill="#10B981" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">ChromaDB</text>
+        <rect x="358" y="24" width="144" height="62" rx="6" fill="#101217" stroke="#a1a1aa" stroke-width="1.8"/>
+        <text x="430" y="49" text-anchor="middle" fill="#a1a1aa" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">ChromaDB</text>
         <text x="430" y="68" text-anchor="middle" fill="#9CA3AF" font-size="10" font-family="IBM Plex Sans, sans-serif">Top-2 vector matches</text>
 
         <rect x="336" y="118" width="188" height="52" rx="6" fill="#090A0D" stroke="#212531" stroke-width="1.4"/>
         <text x="430" y="139" text-anchor="middle" fill="#F2F4F7" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">MITRE ATT&amp;CK KB</text>
         <text x="430" y="156" text-anchor="middle" fill="#9CA3AF" font-size="9.5" font-family="IBM Plex Sans, sans-serif">6 Linux persistence rules</text>
-        <line x1="430" y1="118" x2="430" y2="88" stroke="#10B981" stroke-width="1.5" marker-end="url(#arr-em-2)"/>
-        <text x="466" y="106" text-anchor="middle" fill="#10B981" font-size="8.5" font-family="JetBrains Mono, monospace">vectors</text>
+        <line x1="430" y1="118" x2="430" y2="88" stroke="#a1a1aa" stroke-width="1.5" marker-end="url(#arr-em-2)"/>
+        <text x="466" y="106" text-anchor="middle" fill="#a1a1aa" font-size="8.5" font-family="JetBrains Mono, monospace">vectors</text>
 
         <line x1="502" y1="55" x2="538" y2="55" stroke="#F2F4F7" stroke-width="1.8" marker-end="url(#arr-bone-2)"/>
         <text x="520" y="46" text-anchor="middle" fill="#F2F4F7" font-size="9" font-family="JetBrains Mono, monospace">context</text>
@@ -578,7 +578,7 @@ if __name__ == "__main__":
     index: '03',
     title: 'AI Phishing & Email Header Analyzer',
     badge: 'Python · AI API',
-    accent: 'amber',
+    accent: 'purple',
     repoUrl: 'https://github.com/hangrydino4-sketch/cybersecurity-python-toolkit',
     shortDesc:
       'Parses raw .eml email headers to validate SPF/DKIM records, extracts embedded URLs, and uses an LLM to explain social engineering red flags.',
@@ -596,10 +596,10 @@ if __name__ == "__main__":
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#F2F4F7"/>
           </marker>
           <marker id="arr-amb-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
           </marker>
           <marker id="arr-em-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#a1a1aa"/>
           </marker>
         </defs>
         <rect x="10" y="34" width="126" height="62" rx="6" fill="#101217" stroke="#212531" stroke-width="1.5"/>
@@ -613,18 +613,18 @@ if __name__ == "__main__":
         <text x="249" y="59" text-anchor="middle" fill="#F2F4F7" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">email.parser</text>
         <text x="249" y="78" text-anchor="middle" fill="#9CA3AF" font-size="10" font-family="IBM Plex Sans, sans-serif">Splits headers &amp; body</text>
 
-        <line x1="322" y1="65" x2="360" y2="65" stroke="#F59E0B" stroke-width="1.8" marker-end="url(#arr-amb-3)"/>
-        <text x="341" y="56" text-anchor="middle" fill="#F59E0B" font-size="9" font-family="JetBrains Mono, monospace">dict</text>
+        <line x1="322" y1="65" x2="360" y2="65" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#arr-amb-3)"/>
+        <text x="341" y="56" text-anchor="middle" fill="#a78bfa" font-size="9" font-family="JetBrains Mono, monospace">dict</text>
 
-        <rect x="362" y="34" width="150" height="62" rx="6" fill="#101217" stroke="#F59E0B" stroke-width="1.8"/>
-        <text x="437" y="59" text-anchor="middle" fill="#F59E0B" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">Regex &amp; Auth</text>
+        <rect x="362" y="34" width="150" height="62" rx="6" fill="#101217" stroke="#a78bfa" stroke-width="1.8"/>
+        <text x="437" y="59" text-anchor="middle" fill="#a78bfa" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">Regex &amp; Auth</text>
         <text x="437" y="78" text-anchor="middle" fill="#9CA3AF" font-size="10" font-family="IBM Plex Sans, sans-serif">URLs, SPF &amp; DKIM</text>
 
-        <line x1="512" y1="65" x2="548" y2="65" stroke="#10B981" stroke-width="1.8" marker-end="url(#arr-em-3)"/>
-        <text x="530" y="56" text-anchor="middle" fill="#10B981" font-size="9" font-family="JetBrains Mono, monospace">flags</text>
+        <line x1="512" y1="65" x2="548" y2="65" stroke="#a1a1aa" stroke-width="1.8" marker-end="url(#arr-em-3)"/>
+        <text x="530" y="56" text-anchor="middle" fill="#a1a1aa" font-size="9" font-family="JetBrains Mono, monospace">flags</text>
 
-        <rect x="550" y="34" width="120" height="62" rx="6" fill="#101217" stroke="#10B981" stroke-width="1.8"/>
-        <text x="610" y="59" text-anchor="middle" fill="#10B981" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">Risk Report</text>
+        <rect x="550" y="34" width="120" height="62" rx="6" fill="#101217" stroke="#a1a1aa" stroke-width="1.8"/>
+        <text x="610" y="59" text-anchor="middle" fill="#a1a1aa" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">Risk Report</text>
         <text x="610" y="78" text-anchor="middle" fill="#9CA3AF" font-size="10" font-family="IBM Plex Sans, sans-serif">Red-flag summary</text>
       </svg>
     `,
@@ -730,7 +730,7 @@ if __name__ == "__main__":
     index: '04',
     title: 'Linux SSH Brute-Force & Auth Sentinel',
     badge: 'Linux · Blue Team',
-    accent: 'emerald',
+    accent: 'muted',
     repoUrl: 'https://github.com/hangrydino4-sketch/cybersecurity-python-toolkit',
     shortDesc:
       'Monitors /var/log/auth.log in real time on Ubuntu/Debian servers, detects repeated failed SSH login attempts, and flags brute-force IPs.',
@@ -745,13 +745,13 @@ if __name__ == "__main__":
       <svg viewBox="0 0 680 130" class="w-full h-auto" role="img" aria-label="Flowchart showing auth.log lines filtered by Regex, tallied by Python Counter, and output as UFW block commands.">
         <defs>
           <marker id="arr-em-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#a1a1aa"/>
           </marker>
           <marker id="arr-bone-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#F2F4F7"/>
           </marker>
           <marker id="arr-amb-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
           </marker>
         </defs>
         <rect x="10" y="34" width="128" height="62" rx="6" fill="#101217" stroke="#212531" stroke-width="1.5"/>
@@ -765,18 +765,18 @@ if __name__ == "__main__":
         <text x="250" y="59" text-anchor="middle" fill="#F2F4F7" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">Regex Filter</text>
         <text x="250" y="78" text-anchor="middle" fill="#9CA3AF" font-size="10" font-family="IBM Plex Sans, sans-serif">Extracts IP &amp; user</text>
 
-        <line x1="322" y1="65" x2="360" y2="65" stroke="#10B981" stroke-width="1.8" marker-end="url(#arr-em-4)"/>
-        <text x="341" y="56" text-anchor="middle" fill="#10B981" font-size="9" font-family="JetBrains Mono, monospace">matches</text>
+        <line x1="322" y1="65" x2="360" y2="65" stroke="#a1a1aa" stroke-width="1.8" marker-end="url(#arr-em-4)"/>
+        <text x="341" y="56" text-anchor="middle" fill="#a1a1aa" font-size="9" font-family="JetBrains Mono, monospace">matches</text>
 
-        <rect x="362" y="34" width="144" height="62" rx="6" fill="#101217" stroke="#10B981" stroke-width="1.8"/>
-        <text x="434" y="59" text-anchor="middle" fill="#10B981" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">Counter</text>
+        <rect x="362" y="34" width="144" height="62" rx="6" fill="#101217" stroke="#a1a1aa" stroke-width="1.8"/>
+        <text x="434" y="59" text-anchor="middle" fill="#a1a1aa" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">Counter</text>
         <text x="434" y="78" text-anchor="middle" fill="#9CA3AF" font-size="10" font-family="IBM Plex Sans, sans-serif">Tallies hits per IP</text>
 
-        <line x1="506" y1="65" x2="542" y2="65" stroke="#F59E0B" stroke-width="1.8" marker-end="url(#arr-amb-4)"/>
-        <text x="524" y="56" text-anchor="middle" fill="#F59E0B" font-size="9" font-family="JetBrains Mono, monospace">&gt;= N</text>
+        <line x1="506" y1="65" x2="542" y2="65" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#arr-amb-4)"/>
+        <text x="524" y="56" text-anchor="middle" fill="#a78bfa" font-size="9" font-family="JetBrains Mono, monospace">&gt;= N</text>
 
-        <rect x="544" y="34" width="126" height="62" rx="6" fill="#101217" stroke="#F59E0B" stroke-width="1.8"/>
-        <text x="607" y="59" text-anchor="middle" fill="#F59E0B" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">UFW Advice</text>
+        <rect x="544" y="34" width="126" height="62" rx="6" fill="#101217" stroke="#a78bfa" stroke-width="1.8"/>
+        <text x="607" y="59" text-anchor="middle" fill="#a78bfa" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">UFW Advice</text>
         <text x="607" y="78" text-anchor="middle" fill="#9CA3AF" font-size="10" font-family="IBM Plex Sans, sans-serif">Flags abusive IPs</text>
       </svg>
     `,
@@ -871,7 +871,7 @@ if __name__ == "__main__":
     index: '05',
     title: 'Multi-Threaded Port & Banner Grabber',
     badge: 'Networking · Recon',
-    accent: 'amber',
+    accent: 'purple',
     repoUrl: 'https://github.com/hangrydino4-sketch/cybersecurity-python-toolkit',
     shortDesc:
       'Fast concurrent TCP port scanner using Python ThreadPoolExecutor that identifies open services and grabs service version banners for authorized audits.',
@@ -886,24 +886,24 @@ if __name__ == "__main__":
       <svg viewBox="0 0 680 130" class="w-full h-auto" role="img" aria-label="Flowchart showing a port list distributed by ThreadPoolExecutor to Python sockets, reading service banners into an open port table.">
         <defs>
           <marker id="arr-amb-5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
           </marker>
           <marker id="arr-bone-5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#F2F4F7"/>
           </marker>
           <marker id="arr-em-5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#a1a1aa"/>
           </marker>
         </defs>
         <rect x="10" y="34" width="124" height="62" rx="6" fill="#101217" stroke="#212531" stroke-width="1.5"/>
         <text x="72" y="59" text-anchor="middle" fill="#F2F4F7" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">Port Range</text>
         <text x="72" y="78" text-anchor="middle" fill="#9CA3AF" font-size="10" font-family="IBM Plex Sans, sans-serif">Target IP &amp; ports</text>
 
-        <line x1="134" y1="65" x2="170" y2="65" stroke="#F59E0B" stroke-width="1.8" marker-end="url(#arr-amb-5)"/>
-        <text x="152" y="56" text-anchor="middle" fill="#F59E0B" font-size="9" font-family="JetBrains Mono, monospace">map()</text>
+        <line x1="134" y1="65" x2="170" y2="65" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#arr-amb-5)"/>
+        <text x="152" y="56" text-anchor="middle" fill="#a78bfa" font-size="9" font-family="JetBrains Mono, monospace">map()</text>
 
-        <rect x="172" y="34" width="156" height="62" rx="6" fill="#101217" stroke="#F59E0B" stroke-width="1.8"/>
-        <text x="250" y="59" text-anchor="middle" fill="#F59E0B" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">ThreadPool</text>
+        <rect x="172" y="34" width="156" height="62" rx="6" fill="#101217" stroke="#a78bfa" stroke-width="1.8"/>
+        <text x="250" y="59" text-anchor="middle" fill="#a78bfa" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">ThreadPool</text>
         <text x="250" y="78" text-anchor="middle" fill="#9CA3AF" font-size="10" font-family="IBM Plex Sans, sans-serif">100 parallel workers</text>
 
         <line x1="328" y1="65" x2="366" y2="65" stroke="#F2F4F7" stroke-width="1.8" marker-end="url(#arr-bone-5)"/>
@@ -913,11 +913,11 @@ if __name__ == "__main__":
         <text x="440" y="59" text-anchor="middle" fill="#F2F4F7" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">TCP Sockets</text>
         <text x="440" y="78" text-anchor="middle" fill="#9CA3AF" font-size="10" font-family="IBM Plex Sans, sans-serif">Connect &amp; read banner</text>
 
-        <line x1="512" y1="65" x2="548" y2="65" stroke="#10B981" stroke-width="1.8" marker-end="url(#arr-em-5)"/>
-        <text x="530" y="56" text-anchor="middle" fill="#10B981" font-size="9" font-family="JetBrains Mono, monospace">open</text>
+        <line x1="512" y1="65" x2="548" y2="65" stroke="#a1a1aa" stroke-width="1.8" marker-end="url(#arr-em-5)"/>
+        <text x="530" y="56" text-anchor="middle" fill="#a1a1aa" font-size="9" font-family="JetBrains Mono, monospace">open</text>
 
-        <rect x="550" y="34" width="120" height="62" rx="6" fill="#101217" stroke="#10B981" stroke-width="1.8"/>
-        <text x="610" y="59" text-anchor="middle" fill="#10B981" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">Port Table</text>
+        <rect x="550" y="34" width="120" height="62" rx="6" fill="#101217" stroke="#a1a1aa" stroke-width="1.8"/>
+        <text x="610" y="59" text-anchor="middle" fill="#a1a1aa" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">Port Table</text>
         <text x="610" y="78" text-anchor="middle" fill="#9CA3AF" font-size="10" font-family="IBM Plex Sans, sans-serif">Sorted service list</text>
       </svg>
     `,
@@ -1002,7 +1002,7 @@ if __name__ == "__main__":
     index: '06',
     title: 'SHA-256 File Integrity Monitor (FIM)',
     badge: 'Defense · Cryptography',
-    accent: 'emerald',
+    accent: 'muted',
     repoUrl: 'https://github.com/hangrydino4-sketch/cybersecurity-python-toolkit',
     shortDesc:
       'Creates cryptographic SHA-256 baselines of critical configuration directories (like /etc) and detects unauthorized file modifications or tampering.',
@@ -1017,24 +1017,24 @@ if __name__ == "__main__":
       <svg viewBox="0 0 680 185" class="w-full h-auto" role="img" aria-label="Flowchart showing target folder files hashed by hashlib SHA-256, saved to fim_baseline.json, and compared during audits to produce a Tamper Report.">
         <defs>
           <marker id="arr-amb-6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
           </marker>
           <marker id="arr-bone-6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#F2F4F7"/>
           </marker>
           <marker id="arr-em-6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#a1a1aa"/>
           </marker>
         </defs>
         <rect x="10" y="24" width="126" height="62" rx="6" fill="#101217" stroke="#212531" stroke-width="1.5"/>
         <text x="73" y="49" text-anchor="middle" fill="#F2F4F7" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">Target Dir</text>
         <text x="73" y="68" text-anchor="middle" fill="#9CA3AF" font-size="10" font-family="IBM Plex Sans, sans-serif">/etc/nginx files</text>
 
-        <line x1="136" y1="55" x2="172" y2="55" stroke="#F59E0B" stroke-width="1.8" marker-end="url(#arr-amb-6)"/>
-        <text x="154" y="46" text-anchor="middle" fill="#F59E0B" font-size="9" font-family="JetBrains Mono, monospace">8KB</text>
+        <line x1="136" y1="55" x2="172" y2="55" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#arr-amb-6)"/>
+        <text x="154" y="46" text-anchor="middle" fill="#a78bfa" font-size="9" font-family="JetBrains Mono, monospace">8KB</text>
 
-        <rect x="174" y="24" width="148" height="62" rx="6" fill="#101217" stroke="#F59E0B" stroke-width="1.8"/>
-        <text x="248" y="49" text-anchor="middle" fill="#F59E0B" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">hashlib SHA-256</text>
+        <rect x="174" y="24" width="148" height="62" rx="6" fill="#101217" stroke="#a78bfa" stroke-width="1.8"/>
+        <text x="248" y="49" text-anchor="middle" fill="#a78bfa" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">hashlib SHA-256</text>
         <text x="248" y="68" text-anchor="middle" fill="#9CA3AF" font-size="10" font-family="IBM Plex Sans, sans-serif">64-char fingerprints</text>
 
         <line x1="322" y1="55" x2="358" y2="55" stroke="#F2F4F7" stroke-width="1.8" marker-end="url(#arr-bone-6)"/>
@@ -1050,11 +1050,11 @@ if __name__ == "__main__":
         <line x1="431" y1="118" x2="431" y2="88" stroke="#F2F4F7" stroke-width="1.5" marker-end="url(#arr-bone-6)"/>
         <text x="466" y="106" text-anchor="middle" fill="#F2F4F7" font-size="8.5" font-family="JetBrains Mono, monospace">baseline</text>
 
-        <line x1="502" y1="55" x2="538" y2="55" stroke="#10B981" stroke-width="1.8" marker-end="url(#arr-em-6)"/>
-        <text x="520" y="46" text-anchor="middle" fill="#10B981" font-size="9" font-family="JetBrains Mono, monospace">diff</text>
+        <line x1="502" y1="55" x2="538" y2="55" stroke="#a1a1aa" stroke-width="1.8" marker-end="url(#arr-em-6)"/>
+        <text x="520" y="46" text-anchor="middle" fill="#a1a1aa" font-size="9" font-family="JetBrains Mono, monospace">diff</text>
 
-        <rect x="540" y="24" width="130" height="62" rx="6" fill="#101217" stroke="#10B981" stroke-width="1.8"/>
-        <text x="605" y="49" text-anchor="middle" fill="#10B981" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">Audit Report</text>
+        <rect x="540" y="24" width="130" height="62" rx="6" fill="#101217" stroke="#a1a1aa" stroke-width="1.8"/>
+        <text x="605" y="49" text-anchor="middle" fill="#a1a1aa" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">Audit Report</text>
         <text x="605" y="68" text-anchor="middle" fill="#9CA3AF" font-size="10" font-family="IBM Plex Sans, sans-serif">Tamper alert list</text>
       </svg>
     `,

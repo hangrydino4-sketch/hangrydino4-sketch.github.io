@@ -25,7 +25,7 @@ class PortfolioErrorBoundary extends Component {
         <main className="min-h-screen bg-obsidian p-8 text-bone">
           <h1 className="font-display text-3xl">Portfolio unavailable</h1>
           <p className="mt-3 text-bone/70">A portfolio module could not be displayed. Refresh the page or return to the GitHub repository.</p>
-          <a className="mt-5 inline-block border border-hairline px-4 py-3" href="https://github.com/hangrydino4-sketch">Open GitHub</a>
+          <a className="mt-5 inline-block border border-hairline px-4 py-3" href="https://github.com/hangrydino4-sketch" target="_blank" rel="noopener noreferrer">Open GitHub</a>
         </main>
       );
     }

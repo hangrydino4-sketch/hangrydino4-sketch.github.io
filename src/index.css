@@ -5,8 +5,8 @@
   --color-panel: #101217;
   --color-hairline: #212531;
   --color-bone: #F2F4F7;
-  --color-amber: #F59E0B;
-  --color-emerald: #10B981;
+  --color-purple: #a78bfa;
+  --color-muted: #a1a1aa;
 
   --font-display: "Instrument Sans", system-ui, -apple-system, sans-serif;
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
@@ -35,8 +35,18 @@
     scrollbar-color: #212531 #090A0D;
   }
 
+  ::selection {
+    background: rgba(167, 139, 250, 0.38);
+    color: #fafafa;
+  }
+
+  ::-moz-selection {
+    background: rgba(167, 139, 250, 0.38);
+    color: #fafafa;
+  }
+
   :focus-visible {
-    outline: 2px solid #F59E0B;
+    outline: 2px solid #a78bfa;
     outline-offset: 3px;
   }
 
@@ -55,7 +65,7 @@
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #F59E0B;
+    background: #a78bfa;
   }
 }
 

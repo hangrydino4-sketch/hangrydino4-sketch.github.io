@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
-const SECTION_T = { hero: 0, projects: 0.34, skills: 0.67, contact: 1 };
+const STATION_T = { hero: 0, projects: 1 / 3, skills: 2 / 3, contact: 1 };
 
 function readToken(varName, fallback) {
   if (typeof window === 'undefined') return fallback;
@@ -11,8 +11,7 @@ function readToken(varName, fallback) {
 export default function SpatialRigScene({ activeSection = 'hero', onWebGLFail }) {
   const containerRef = useRef(null);
   const activeSectionRef = useRef(activeSection);
-
-  useEffect(() => { activeSectionRef.current = activeSection; }, [activeSection]);
+  const navigateRef = useRef(null);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -53,15 +52,15 @@ export default function SpatialRigScene({ activeSection = 'hero', onWebGLFail })
     const curve = new THREE.CatmullRomCurve3(stations, false, 'catmullrom', 0.45);
     scene.add(new THREE.Line(
       geo(new THREE.BufferGeometry().setFromPoints(curve.getPoints(160))),
-      mat(new THREE.LineBasicMaterial({ color: brightPurple, transparent: true, opacity: 0.9 }))
+      mat(new THREE.LineBasicMaterial({ color: brightPurple, transparent: true, opacity: 0.55 }))
     ));
     scene.add(new THREE.Mesh(
       geo(new THREE.TubeGeometry(curve, 120, 0.045, 8, false)),
-      mat(new THREE.MeshBasicMaterial({ color: purple, transparent: true, opacity: 0.24, blending: THREE.AdditiveBlending, depthWrite: false }))
+      mat(new THREE.MeshBasicMaterial({ color: purple, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false }))
     ));
 
-    const whiteWire = mat(new THREE.LineBasicMaterial({ color: white, transparent: true, opacity: 0.62 }));
-    const purpleWire = mat(new THREE.LineBasicMaterial({ color: purple, transparent: true, opacity: 0.78 }));
+    const whiteWire = mat(new THREE.LineBasicMaterial({ color: white, transparent: true, opacity: 0.55 }));
+    const purpleWire = mat(new THREE.LineBasicMaterial({ color: purple, transparent: true, opacity: 0.72 }));
 
     const neuralHub = new THREE.Group();
     neuralHub.position.copy(stations[0]);
@@ -69,12 +68,59 @@ export default function SpatialRigScene({ activeSection = 'hero', onWebGLFail })
     neuralHub.add(new THREE.LineSegments(geo(new THREE.EdgesGeometry(geo(new THREE.IcosahedronGeometry(0.42, 0)))), purpleWire));
     scene.add(neuralHub);
 
+    class RibbonCurve extends THREE.Curve {
+      getPoint(t, target = new THREE.Vector3()) {
+        const angle = t * Math.PI * 2;
+        return target.set(
+          (Math.sin(angle) + 2 * Math.sin(2 * angle)) * 0.42,
+          (Math.cos(angle) - 2 * Math.cos(2 * angle)) * 0.42,
+          -Math.sin(3 * angle) * 0.34
+        );
+      }
+    }
+
+    const ribbonCurve = new RibbonCurve();
+    const ribbonShape = new THREE.Shape();
+    const halfWidth = 0.12;
+    const halfThickness = 0.0275;
+    const chamfer = 0.018;
+    ribbonShape.moveTo(-halfWidth + chamfer, -halfThickness);
+    ribbonShape.lineTo(halfWidth - chamfer, -halfThickness);
+    ribbonShape.lineTo(halfWidth, -halfThickness + chamfer);
+    ribbonShape.lineTo(halfWidth, halfThickness - chamfer);
+    ribbonShape.lineTo(halfWidth - chamfer, halfThickness);
+    ribbonShape.lineTo(-halfWidth + chamfer, halfThickness);
+    ribbonShape.lineTo(-halfWidth, halfThickness - chamfer);
+    ribbonShape.lineTo(-halfWidth, -halfThickness + chamfer);
+    ribbonShape.closePath();
+
+    const ribbonGeo = geo(new THREE.ExtrudeGeometry(ribbonShape, {
+      depth: 0.055,
+      steps: 140,
+      bevelEnabled: false,
+      extrudePath: ribbonCurve,
+    }));
+    const ribbonBodyMat = mat(new THREE.MeshBasicMaterial({
+      color: bg,
+      transparent: true,
+      opacity: 0.72,
+      polygonOffset: true,
+      polygonOffsetFactor: 1,
+    }));
     const automationPipeline = new THREE.Group();
     automationPipeline.position.copy(stations[1]);
-    automationPipeline.add(new THREE.LineSegments(geo(new THREE.WireframeGeometry(geo(new THREE.TorusKnotGeometry(0.72, 0.17, 76, 10, 2, 3)))), whiteWire));
-    const innerLoop = new THREE.LineSegments(geo(new THREE.WireframeGeometry(geo(new THREE.TorusGeometry(0.56, 0.045, 8, 48)))), purpleWire);
-    innerLoop.rotation.x = Math.PI * 0.35;
-    automationPipeline.add(innerLoop);
+    automationPipeline.add(new THREE.Mesh(ribbonGeo, ribbonBodyMat));
+    automationPipeline.add(new THREE.LineSegments(
+      geo(new THREE.EdgesGeometry(ribbonGeo, 18)),
+      whiteWire
+    ));
+    const circuitTrace = new THREE.LineSegments(
+      geo(new THREE.WireframeGeometry(geo(new THREE.TorusKnotGeometry(0.66, 0.012, 72, 4, 2, 3)))),
+      purpleWire
+    );
+    circuitTrace.position.z = 0.04;
+    circuitTrace.rotation.z = Math.PI / 4;
+    automationPipeline.add(circuitTrace);
     scene.add(automationPipeline);
 
     const modularMatrix = new THREE.Group();
@@ -89,7 +135,7 @@ export default function SpatialRigScene({ activeSection = 'hero', onWebGLFail })
     signalBeacon.add(new THREE.Mesh(geo(new THREE.SphereGeometry(0.18, 16, 16)), mat(new THREE.MeshBasicMaterial({ color: brightPurple }))));
     const beaconRings = [];
     for (let i = 0; i < 4; i += 1) {
-      const ringMat = mat(new THREE.MeshBasicMaterial({ color: i % 2 ? purple : white, side: THREE.DoubleSide, transparent: true, opacity: 0.7 }));
+      const ringMat = mat(new THREE.MeshBasicMaterial({ color: i % 2 ? purple : white, side: THREE.DoubleSide, transparent: true, opacity: 0.45 }));
       const ring = new THREE.Mesh(geo(new THREE.RingGeometry(0.55, 0.585, 64)), ringMat);
       ring.rotation.x = Math.PI * 0.38;
       ring.rotation.y = i * Math.PI / 8;
@@ -99,16 +145,21 @@ export default function SpatialRigScene({ activeSection = 'hero', onWebGLFail })
     scene.add(signalBeacon);
 
     const pulseGroup = new THREE.Group();
-    pulseGroup.add(new THREE.Mesh(geo(new THREE.SphereGeometry(0.11, 16, 16)), mat(new THREE.MeshBasicMaterial({ color: brightPurple }))));
-    const pulseHaloMat = mat(new THREE.MeshBasicMaterial({ color: purple, transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false }));
-    const pulseHalo = new THREE.Mesh(geo(new THREE.SphereGeometry(0.24, 16, 16)), pulseHaloMat);
+    pulseGroup.add(new THREE.Mesh(geo(new THREE.SphereGeometry(0.055, 16, 16)), mat(new THREE.MeshBasicMaterial({ color: brightPurple }))));
+    const pulseHaloMat = mat(new THREE.MeshBasicMaterial({ color: purple, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false }));
+    const pulseHalo = new THREE.Mesh(geo(new THREE.SphereGeometry(0.13, 16, 16)), pulseHaloMat);
     pulseGroup.add(pulseHalo);
     scene.add(pulseGroup);
 
     const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
     const lookTarget = stations[0].clone();
-    let targetT = SECTION_T[activeSectionRef.current] ?? 0;
+    let targetT = STATION_T[activeSectionRef.current] ?? 0;
     let currentT = targetT;
+    let settleUntil = 0;
+    navigateRef.current = (section) => {
+      targetT = STATION_T[section] ?? 0;
+      settleUntil = performance.now() + 900;
+    };
     let isVisible = true;
     let isTabVisible = !document.hidden;
     let rafId = null;
@@ -116,14 +167,34 @@ export default function SpatialRigScene({ activeSection = 'hero', onWebGLFail })
     let elapsed = 0;
 
     const updateScrollTarget = () => {
+      if (performance.now() < settleUntil) return;
       const workspace = document.querySelector('[aria-label="Portfolio workspace"]');
-      if (workspace && workspace.scrollHeight > workspace.clientHeight + 20) {
-        const workspaceMax = workspace.scrollHeight - workspace.clientHeight;
-        targetT = workspaceMax > 20 ? Math.min(1, Math.max(0, workspace.scrollTop / workspaceMax)) : (SECTION_T[activeSectionRef.current] ?? 0);
-        return;
-      }
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      targetT = maxScroll > 20 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : (SECTION_T[activeSectionRef.current] ?? 0);
+      const workspaceScrollable = workspace && workspace.scrollHeight > workspace.clientHeight + 20;
+      let candidates = [
+        { key: 'hero', element: document.getElementById('hero') },
+        { key: 'skills', element: document.getElementById('sandbox') || document.getElementById('skills') },
+        { key: 'projects', element: document.getElementById('projects') },
+        { key: 'contact', element: document.getElementById('contact') },
+      ].filter(({ element }) => element);
+      if (workspaceScrollable && workspace.scrollTop > 100) candidates = candidates.filter(({ key }) => key !== 'hero');
+      let nearest = candidates[0];
+      let nearestDistance = Infinity;
+      candidates.forEach((candidate) => {
+        const rect = candidate.element.getBoundingClientRect();
+        const workspaceRect = workspace?.getBoundingClientRect();
+        const position = workspaceScrollable
+          ? (candidate.key === 'hero' ? 0 : rect.top - (workspaceRect?.top ?? 0) + workspace.scrollTop)
+          : (candidate.key === 'hero' ? 0 : rect.top + window.scrollY);
+        const viewportPosition = workspaceScrollable
+          ? workspace.scrollTop + workspace.clientHeight * 0.18
+          : window.scrollY + window.innerHeight * 0.18;
+        const distance = Math.abs(position - viewportPosition);
+        if (distance < nearestDistance) {
+          nearest = candidate;
+          nearestDistance = distance;
+        }
+      });
+      targetT = STATION_T[nearest.key] ?? 0;
     };
     const handlePointerMove = (event) => {
       pointer.targetX = (event.clientX / window.innerWidth) * 2 - 1;
@@ -142,15 +213,12 @@ export default function SpatialRigScene({ activeSection = 'hero', onWebGLFail })
       const delta = Math.min(clock.getDelta(), 0.05);
       elapsed += delta;
       const workspace = document.querySelector('[aria-label="Portfolio workspace"]');
-      const workspaceScrollable = workspace && workspace.scrollHeight > workspace.clientHeight + 20;
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      if (!workspaceScrollable && maxScroll <= 20) targetT = SECTION_T[activeSectionRef.current] ?? 0;
       currentT += (targetT - currentT) * 0.065;
       const nodePos = curve.getPointAt(Math.min(1, Math.max(0, currentT)));
       pulseGroup.position.copy(nodePos);
-      const heartbeat = 1 + Math.sin(elapsed * 4.2) * 0.25;
+      const heartbeat = 1 + Math.sin(elapsed * 4.2) * 0.08;
       pulseHalo.scale.setScalar(heartbeat);
-      pulseHaloMat.opacity = 0.22 + (Math.sin(elapsed * 4.2) + 1) * 0.14;
+      pulseHaloMat.opacity = Math.min(0.24, 0.18 + (Math.sin(elapsed * 4.2) + 1) * 0.025);
       pointer.x += (pointer.targetX - pointer.x) * 0.05;
       pointer.y += (pointer.targetY - pointer.y) * 0.05;
       camera.position.x += (nodePos.x + 0.35 + pointer.x * 0.45 - camera.position.x) * 0.055;
@@ -160,8 +228,8 @@ export default function SpatialRigScene({ activeSection = 'hero', onWebGLFail })
       camera.lookAt(lookTarget);
       neuralHub.rotation.y += delta * 0.16;
       neuralHub.rotation.x += delta * 0.07;
-      automationPipeline.rotation.y += delta * 0.22;
-      innerLoop.rotation.z -= delta * 0.32;
+      automationPipeline.rotation.y += delta * 0.24;
+      automationPipeline.rotation.x = 0.28 + Math.sin(elapsed * 0.4) * 0.08;
       modularMatrix.rotation.y += delta * 0.15;
       innerOcta.rotation.y -= delta * 0.28;
       beaconRings.forEach(({ ring, ringMat, phase }) => {
@@ -207,6 +275,11 @@ export default function SpatialRigScene({ activeSection = 'hero', onWebGLFail })
       if (renderer.domElement.parentNode === container) container.removeChild(renderer.domElement);
     };
   }, [onWebGLFail]);
+
+  useEffect(() => {
+    activeSectionRef.current = activeSection;
+    navigateRef.current?.(activeSection);
+  }, [activeSection]);
 
   return <div ref={containerRef} className="spatial-rig__canvas" aria-hidden="true" />;
 }

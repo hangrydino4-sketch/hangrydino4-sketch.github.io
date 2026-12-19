@@ -24,7 +24,7 @@ export default function HeroCanvas3DScene({ onWebGLFail }) {
 
     const bgColor = new THREE.Color(readThemeColor('--bg', '#090A0D'));
     const lineColor = new THREE.Color(readThemeColor('--fg', '#F2F4F7'));
-    const accentColor = new THREE.Color(readThemeColor('--accent', '#F59E0B'));
+    const accentColor = new THREE.Color(readThemeColor('--accent', '#a78bfa'));
 
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(bgColor, 0.085);
