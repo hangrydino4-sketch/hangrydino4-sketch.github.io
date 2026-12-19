@@ -1,4 +1,5 @@
 import { Github, Linkedin, Mail, MapPin, Radio } from 'lucide-react';
+import PrimaryPaneHero from './PrimaryPaneHero.jsx';
 
 export default function TelemetryRail({ onResume }) {
   return (
@@ -8,14 +9,13 @@ export default function TelemetryRail({ onResume }) {
         <Radio aria-hidden="true" size={16} className="text-amber" />
       </div>
       <div className="max-w-xl">
-        <p className="font-mono text-xs text-amber">ELIJAH BERG / 0xEB</p>
-        <h1 className="mt-4 font-display text-5xl leading-[0.92] font-semibold tracking-tight text-bone lg:text-6xl xl:text-7xl">
-          Security engineering for machine-speed threats.
-        </h1>
-        <p className="mt-7 max-w-lg text-base leading-7 text-bone/70">
-          Cybersecurity P-TECH student and Python builder focused on AI-assisted defense,
-          deterministic guardrails, threat hunting, and practical blue-team automation.
-        </p>
+        <PrimaryPaneHero
+          name="Security engineering for machine-speed threats."
+          role="ELIJAH BERG / 0xEB"
+          summary="Cybersecurity P-TECH student and Python builder focused on AI-assisted defense, deterministic guardrails, threat hunting, and practical blue-team automation."
+          primaryCta={{ label: 'VIEW RESUME', onClick: onResume }}
+          secondaryCta={{ label: 'Projects', href: '#projects' }}
+        />
         <div className="mt-8 flex items-center gap-2 font-mono text-xs text-bone/70">
           <MapPin aria-hidden="true" size={14} /> Longmont, CO · EN / 中文
         </div>
@@ -33,9 +33,6 @@ export default function TelemetryRail({ onResume }) {
           ))}
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
-          <button type="button" onClick={onResume} className="min-h-11 bg-amber px-4 font-mono text-xs font-bold text-obsidian">
-            VIEW RESUME
-          </button>
           <a href="https://github.com/hangrydino4-sketch" target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-2 border border-hairline px-4 font-mono text-xs text-bone">
             <Github aria-hidden="true" size={14} /> GITHUB
           </a>
