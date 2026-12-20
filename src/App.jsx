@@ -105,7 +105,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <SplitProgressRail />
       <PortfolioErrorBoundary>
-        <main className="min-h-screen bg-obsidian text-bone lg:block">
+        <main className="min-h-screen bg-obsidian text-bone lg:grid lg:grid-cols-[36%_64%]">
           <TelemetryRail
             onResume={() => setResumeOpen(true)}
             activeSection={activeSection}
@@ -113,7 +113,7 @@ export default function App() {
             onNavigate={navigateTo}
             sound={sound}
           />
-          <div ref={workspaceRef} className="min-w-0 px-6 md:px-10 lg:h-screen lg:overflow-y-auto lg:px-12 xl:px-16" role="region" aria-label="Portfolio workspace">
+          <div ref={workspaceRef} className="min-w-0 lg:col-start-2 px-6 md:px-10 lg:h-screen lg:overflow-y-auto lg:px-12 xl:px-16" role="region" aria-label="Portfolio workspace">
             <RevealBlock onMouseEnter={() => setActiveSection('projects')}><ProjectsSection sound={sound} /></RevealBlock>
             <RevealBlock onMouseEnter={() => setActiveSection('skills')}><SkillsSection /></RevealBlock>
             <RevealBlock onMouseEnter={() => setActiveSection('contact')}><ExperienceLedger /></RevealBlock>
