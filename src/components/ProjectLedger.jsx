@@ -112,7 +112,7 @@ function ProjectModal({ project, onClose }) {
   );
 }
 
-export default function ProjectLedger({ projects }) {
+export default function ProjectLedger({ projects, sound }) {
   const [selected, setSelected] = useState(null);
   return (
     <>
@@ -121,7 +121,17 @@ export default function ProjectLedger({ projects }) {
         <h2 id="projects-title" className="mt-1 font-display text-3xl font-semibold">Selected Projects</h2>
         <div className="mt-5 border-t border-hairline">
           {projects.map((project) => (
-            <button key={project.id} type="button" onClick={() => setSelected(project)} aria-haspopup="dialog" className="group grid min-h-[76px] w-full grid-cols-[38px_1fr_auto] items-center border-b border-hairline py-5 text-left hover:bg-panel">
+            <button
+              key={project.id}
+              type="button"
+              onMouseEnter={() => sound?.playTick()}
+              onClick={() => {
+                sound?.playClick();
+                setSelected(project);
+              }}
+              aria-haspopup="dialog"
+              className="group grid min-h-[76px] w-full grid-cols-[38px_1fr_auto] items-center border-b border-hairline py-5 text-left hover:bg-panel"
+            >
               <span className="font-mono text-xs text-[var(--accent-purple)]">{project.index}</span>
               <span>
                 <strong className="block font-display text-lg font-semibold">{project.title}</strong>

@@ -86,17 +86,27 @@ textarea::-webkit-resizer {
   border: 1px solid #6d28d9;
 }
 
-html,
-body,
-[aria-label="Portfolio workspace"] {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #a78bfa #090A0D;
 }
 
-html::-webkit-scrollbar,
-body::-webkit-scrollbar,
-[aria-label="Portfolio workspace"]::-webkit-scrollbar {
-  display: none;
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #090A0D;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #a78bfa;
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #c084fc;
 }
 
 .scroll-rail {
