@@ -48,7 +48,7 @@ export default function App() {
     const sections = ['overview', 'projects', 'skills', 'contact']
       .map((id) => document.getElementById(id))
       .filter(Boolean);
-    const root = desktop ? container : null;
+    const root = null;
     const observer = new IntersectionObserver((entries) => {
       const visible = entries
         .filter((entry) => entry.isIntersecting)
@@ -60,9 +60,9 @@ export default function App() {
     sections.forEach((section) => observer.observe(section));
 
     const handleScroll = () => {
-      if (desktop && container.scrollTop < 80) setActiveSection('hero');
+      if (desktop && window.scrollY < 80) setActiveSection('hero');
     };
-    container.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
 
     const initialSection = window.location.hash.slice(1);
@@ -71,34 +71,26 @@ export default function App() {
       requestAnimationFrame(() => {
         const target = document.getElementById(initialSection);
         if (!target) return;
-        if (desktop) {
-          const top = container.scrollTop + target.getBoundingClientRect().top - container.getBoundingClientRect().top - 24;
-          container.scrollTo({ top, behavior: 'auto' });
-        } else {
-          target.scrollIntoView({ behavior: 'auto', block: 'start' });
-        }
+        target.scrollIntoView({ behavior: 'auto', block: 'start' });
       });
     }
     return () => {
       observer.disconnect();
-      container.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('scroll', handleScroll);
     };
   }, []);
 
   function navigateTo(sectionId) {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const behavior = reducedMotion ? 'auto' : 'smooth';
-    const container = workspaceRef.current;
     const targetId = sectionId === 'hero' ? 'overview' : sectionId;
     requestAnimationFrame(() => {
       const target = document.getElementById(targetId);
-      if (targetId === 'overview' && container && window.matchMedia('(min-width: 1024px)').matches) {
-        container.scrollTo({ top: 0, behavior });
-      } else if (target && container && window.matchMedia('(min-width: 1024px)').matches) {
-        const top = container.scrollTop + target.getBoundingClientRect().top - container.getBoundingClientRect().top - 24;
-        container.scrollTo({ top, behavior });
+      if (targetId === 'overview') {
+        window.scrollTo({ top: 0, behavior });
       } else if (target) {
-        target.scrollIntoView({ behavior, block: 'start' });
+        const top = target.getBoundingClientRect().top + window.scrollY - 24;
+        window.scrollTo({ top, behavior });
       }
     });
     const url = sectionId === 'hero'
@@ -120,7 +112,7 @@ export default function App() {
             onNavigate={navigateTo}
             sound={sound}
           />
-          <div ref={workspaceRef} className="min-w-0 lg:col-start-2 px-6 md:px-10 lg:h-screen lg:overflow-y-auto lg:px-12 xl:px-16" role="region" aria-label="Portfolio workspace">
+          <div ref={workspaceRef} className="min-w-0 lg:col-start-2 px-6 md:px-10 lg:px-12 xl:px-16" role="region" aria-label="Portfolio workspace">
             <RevealBlock onMouseEnter={() => setActiveSection('hero')}><OverviewSection onNavigate={navigateTo} sound={sound} /></RevealBlock>
             <RevealBlock onMouseEnter={() => setActiveSection('skills')}><ThreatSandbox /></RevealBlock>
             <RevealBlock onMouseEnter={() => setActiveSection('projects')}><ProjectsSection sound={sound} /></RevealBlock>

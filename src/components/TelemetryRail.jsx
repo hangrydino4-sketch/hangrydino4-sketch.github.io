@@ -53,7 +53,14 @@ export default function TelemetryRail({ onResume, activeSection, onSectionChange
           <a href="https://www.linkedin.com/in/elijah-berg-3b345b3b5" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 border border-hairline px-4 font-mono text-xs text-bone">
             <Linkedin aria-hidden="true" size={14} /> LINKEDIN
           </a>
-          <a href="mailto:elijahbergwork@gmail.com" className="flex min-h-11 items-center gap-2 border border-hairline px-4 font-mono text-xs text-bone">
+          <a
+            href="#contact"
+            onClick={(event) => {
+              event.preventDefault();
+              onNavigate?.('contact');
+            }}
+            className="flex min-h-11 items-center gap-2 border border-hairline px-4 font-mono text-xs text-bone"
+          >
             <Mail aria-hidden="true" size={14} /> CONTACT
           </a>
         </div>
