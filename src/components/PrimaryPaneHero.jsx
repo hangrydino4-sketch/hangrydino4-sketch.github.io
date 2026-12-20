@@ -6,7 +6,15 @@ export default function PrimaryPaneHero({
   primaryCta = { label: 'View Projects', href: '#projects' },
   secondaryCta = { label: 'Contact', href: '#contact' },
   sound,
+  onNavigate,
 }) {
+  function handleHashClick(event, cta) {
+    if (!cta?.href?.startsWith('#') || !onNavigate) return;
+    event.preventDefault();
+    sound?.playClick();
+    onNavigate(cta.href.slice(1));
+  }
+
   return (
     <section className="primary-hero" aria-labelledby="hero-heading">
       <div className="primary-hero__copy">
@@ -19,10 +27,10 @@ export default function PrimaryPaneHero({
               {primaryCta.label}
             </button>
           ) : (
-            <a href={primaryCta.href} onMouseEnter={() => sound?.playTick()} onClick={() => sound?.playClick()} className="btn-tactile btn-tactile--primary">{primaryCta.label}</a>
+            <a href={primaryCta.href} onMouseEnter={() => sound?.playTick()} onClick={(event) => handleHashClick(event, primaryCta)} className="btn-tactile btn-tactile--primary">{primaryCta.label}</a>
           )}
           {secondaryCta && (
-            <a href={secondaryCta.href} onMouseEnter={() => sound?.playTick()} onClick={() => sound?.playClick()} className="btn-tactile btn-tactile--ghost">{secondaryCta.label}</a>
+            <a href={secondaryCta.href} onMouseEnter={() => sound?.playTick()} onClick={(event) => handleHashClick(event, secondaryCta)} className="btn-tactile btn-tactile--ghost">{secondaryCta.label}</a>
           )}
         </div>
       </div>

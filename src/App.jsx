@@ -5,6 +5,8 @@ import ProjectsSection from './components/ProjectsSection.jsx';
 import SkillsSection from './components/SkillsSection.jsx';
 import ExperienceLedger from './components/ExperienceLedger.jsx';
 import ContactSection from './components/ContactSection.jsx';
+import OverviewSection from './components/OverviewSection.jsx';
+import ThreatSandbox from './components/ThreatSandbox.jsx';
 import ResumeModal from './components/ResumeModal.jsx';
 import { RevealBlock, SplitProgressRail } from './components/MotionPrimitives.jsx';
 import { useSoundEngine } from './hooks/useSoundEngine.js';
@@ -43,7 +45,7 @@ export default function App() {
     const container = workspaceRef.current;
     if (!container) return undefined;
     const desktop = window.matchMedia('(min-width: 1024px)').matches;
-    const sections = ['projects', 'skills', 'contact']
+    const sections = ['overview', 'projects', 'skills', 'contact']
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     const root = desktop ? container : null;
@@ -51,7 +53,9 @@ export default function App() {
       const visible = entries
         .filter((entry) => entry.isIntersecting)
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-      if (visible[0]?.target.id) setActiveSection(visible[0].target.id);
+      if (visible[0]?.target.id) {
+        setActiveSection(visible[0].target.id === 'overview' ? 'hero' : visible[0].target.id);
+      }
     }, { root, rootMargin: '-20% 0px -55% 0px', threshold: [0, 0.15, 0.35, 0.6] });
     sections.forEach((section) => observer.observe(section));
 
@@ -62,8 +66,8 @@ export default function App() {
     handleScroll();
 
     const initialSection = window.location.hash.slice(1);
-    if (['projects', 'skills', 'contact'].includes(initialSection)) {
-      setActiveSection(initialSection);
+    if (['overview', 'projects', 'skills', 'contact'].includes(initialSection)) {
+      setActiveSection(initialSection === 'overview' ? 'hero' : initialSection);
       requestAnimationFrame(() => {
         const target = document.getElementById(initialSection);
         if (!target) return;
@@ -85,19 +89,22 @@ export default function App() {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const behavior = reducedMotion ? 'auto' : 'smooth';
     const container = workspaceRef.current;
-    if (sectionId === 'hero') {
-      if (container && window.matchMedia('(min-width: 1024px)').matches) container.scrollTo({ top: 0, behavior });
-      else window.scrollTo({ top: 0, behavior });
-    } else {
-      const target = document.getElementById(sectionId);
-      if (target && container && window.matchMedia('(min-width: 1024px)').matches) {
+    const targetId = sectionId === 'hero' ? 'overview' : sectionId;
+    requestAnimationFrame(() => {
+      const target = document.getElementById(targetId);
+      if (targetId === 'overview' && container && window.matchMedia('(min-width: 1024px)').matches) {
+        container.scrollTo({ top: 0, behavior });
+      } else if (target && container && window.matchMedia('(min-width: 1024px)').matches) {
         const top = container.scrollTop + target.getBoundingClientRect().top - container.getBoundingClientRect().top - 24;
         container.scrollTo({ top, behavior });
       } else if (target) {
         target.scrollIntoView({ behavior, block: 'start' });
       }
-    }
-    window.history.pushState(null, '', sectionId === 'hero' ? `${window.location.pathname}${window.location.search}` : `#${sectionId}`);
+    });
+    const url = sectionId === 'hero'
+      ? `${window.location.pathname}${window.location.search}`
+      : `#${sectionId}`;
+    window.history.pushState(null, '', url);
     setActiveSection(sectionId);
   }
 
@@ -114,6 +121,8 @@ export default function App() {
             sound={sound}
           />
           <div ref={workspaceRef} className="min-w-0 lg:col-start-2 px-6 md:px-10 lg:h-screen lg:overflow-y-auto lg:px-12 xl:px-16" role="region" aria-label="Portfolio workspace">
+            <RevealBlock onMouseEnter={() => setActiveSection('hero')}><OverviewSection onNavigate={navigateTo} sound={sound} /></RevealBlock>
+            <RevealBlock onMouseEnter={() => setActiveSection('skills')}><ThreatSandbox /></RevealBlock>
             <RevealBlock onMouseEnter={() => setActiveSection('projects')}><ProjectsSection sound={sound} /></RevealBlock>
             <RevealBlock onMouseEnter={() => setActiveSection('skills')}><SkillsSection /></RevealBlock>
             <RevealBlock onMouseEnter={() => setActiveSection('contact')}><ExperienceLedger /></RevealBlock>

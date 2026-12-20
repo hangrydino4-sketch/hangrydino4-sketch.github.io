@@ -1,23 +1,29 @@
 import { useEffect, useRef, useState } from 'react';
 
 const EMAIL = 'elijahbergwork@gmail.com';
+const PHONE = '303-946-3798';
 
 export default function ContactSection({ sound }) {
-  const [copyStatus, setCopyStatus] = useState('Copy Email');
-  const resetTimer = useRef(null);
+  const [emailCopyStatus, setEmailCopyStatus] = useState('Copy Email');
+  const [phoneCopyStatus, setPhoneCopyStatus] = useState('Copy Phone');
+  const emailTimer = useRef(null);
+  const phoneTimer = useRef(null);
 
-  useEffect(() => () => window.clearTimeout(resetTimer.current), []);
+  useEffect(() => () => {
+    window.clearTimeout(emailTimer.current);
+    window.clearTimeout(phoneTimer.current);
+  }, []);
 
-  async function copyEmail() {
+  async function copyValue(value, setStatus, timerRef, defaultStatus) {
     try {
-      await navigator.clipboard.writeText(EMAIL);
+      await navigator.clipboard.writeText(value);
       sound?.playClick();
-      setCopyStatus('Copied!');
+      setStatus('Copied!');
     } catch {
-      setCopyStatus('Copy unavailable');
+      setStatus('Copy unavailable');
     }
-    window.clearTimeout(resetTimer.current);
-    resetTimer.current = window.setTimeout(() => setCopyStatus('Copy Email'), 1600);
+    window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => setStatus(defaultStatus), 1600);
   }
 
   return (
@@ -29,16 +35,19 @@ export default function ContactSection({ sound }) {
           <dt className="font-mono text-[10px] uppercase text-bone/60">Email</dt>
           <dd className="mt-2 flex flex-wrap items-center gap-3">
             <a href={`mailto:${EMAIL}`} className="font-mono text-sm text-[var(--accent-purple)]">{EMAIL}</a>
-            <button type="button" onClick={copyEmail} className="min-h-11 border border-hairline px-3 font-mono text-[10px] text-bone">{copyStatus}</button>
+            <button type="button" onClick={() => copyValue(EMAIL, setEmailCopyStatus, emailTimer, 'Copy Email')} className="min-h-11 border border-hairline px-3 font-mono text-[10px] text-bone">{emailCopyStatus}</button>
+          </dd>
+        </div>
+        <div>
+          <dt className="font-mono text-[10px] uppercase text-bone/60">Phone</dt>
+          <dd className="mt-2 flex flex-wrap items-center gap-3">
+            <a href="tel:+13039463798" className="font-mono text-sm text-[var(--accent-purple)]">{PHONE}</a>
+            <button type="button" onClick={() => copyValue(PHONE, setPhoneCopyStatus, phoneTimer, 'Copy Phone')} className="min-h-11 border border-hairline px-3 font-mono text-[10px] text-bone">{phoneCopyStatus}</button>
           </dd>
         </div>
         <div>
           <dt className="font-mono text-[10px] uppercase text-bone/60">GitHub</dt>
           <dd className="mt-1"><a href="https://github.com/hangrydino4-sketch" target="_blank" rel="noopener noreferrer" className="font-mono text-sm text-[var(--accent-purple)]">https://github.com/hangrydino4-sketch</a></dd>
-        </div>
-        <div>
-          <dt className="font-mono text-[10px] uppercase text-bone/60">Location</dt>
-          <dd className="mt-1 font-mono text-sm">Longmont, CO</dd>
         </div>
       </dl>
     </section>
