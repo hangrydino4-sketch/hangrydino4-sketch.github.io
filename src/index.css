@@ -44,24 +44,22 @@
   }
 }
 
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
 textarea::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  display: none;
 }
 
 textarea::-webkit-scrollbar-track {
-  background: #0a0a0c;
-  border-radius: 0 !important;
+  display: none;
 }
 
 textarea::-webkit-scrollbar-thumb {
-  background: #a78bfa;
-  border-radius: 0 !important;
-  border: none;
-}
-
-textarea::-webkit-scrollbar-thumb:hover {
-  background: #c084fc;
+  display: none;
 }
 
 textarea::-webkit-scrollbar-button {
@@ -72,13 +70,13 @@ textarea::-webkit-scrollbar-button {
 
 @supports not selector(::-webkit-scrollbar) {
   textarea {
-    scrollbar-width: thin;
-    scrollbar-color: #a78bfa #0a0a0c;
+    scrollbar-width: none;
   }
 }
 
 textarea {
   resize: none;
+  scrollbar-width: none;
 }
 
 textarea::-webkit-resizer {
@@ -107,6 +105,19 @@ textarea::-webkit-resizer {
 
 *::-webkit-scrollbar-thumb:hover {
   background: #c084fc;
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@media (max-width: 1023px) {
+  html,
+  body {
+    overflow-y: auto;
+  }
 }
 
 .scroll-rail {
