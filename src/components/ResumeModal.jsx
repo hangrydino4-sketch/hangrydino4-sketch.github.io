@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Copy, Printer, X } from 'lucide-react';
 import useModalFocus from '../hooks/useModalFocus.js';
+import { SPRING_SNAPPY, TACTILE_HOVER, TACTILE_TAP } from './MotionPrimitives.jsx';
 
 const resumeText = `Elijah Berg
 Longmont, CO 80503 | (303) 946-3798 | elijahbergwork@gmail.com
@@ -55,9 +57,9 @@ export default function ResumeModal({ open, onClose }) {
             <p className="mt-1 font-mono text-[10px] text-[var(--accent-purple)]">Longmont, CO · elijahbergwork@gmail.com · 303-946-3798</p>
           </div>
           <div className="flex items-center gap-2">
-            <button type="button" onClick={copyResume} className="flex min-h-11 items-center gap-2 border border-hairline px-3 font-mono text-[10px]"><Copy aria-hidden="true" size={14} /> {copyStatus || 'Copy'}</button>
-            <button type="button" onClick={() => window.print()} className="flex min-h-11 items-center gap-2 border border-hairline px-3 font-mono text-[10px]"><Printer aria-hidden="true" size={14} /> Print</button>
-            <button type="button" onClick={onClose} aria-label="Close resume" className="min-h-11 min-w-11"><X aria-hidden="true" className="mx-auto" /></button>
+            <motion.button type="button" onClick={copyResume} whileHover={TACTILE_HOVER} whileTap={TACTILE_TAP} transition={SPRING_SNAPPY} className="flex min-h-11 items-center gap-2 border border-hairline px-3 font-mono text-[10px]"><Copy aria-hidden="true" size={14} /> {copyStatus || 'Copy'}</motion.button>
+            <motion.button type="button" onClick={() => window.print()} whileHover={TACTILE_HOVER} whileTap={TACTILE_TAP} transition={SPRING_SNAPPY} className="flex min-h-11 items-center gap-2 border border-hairline px-3 font-mono text-[10px]"><Printer aria-hidden="true" size={14} /> Print</motion.button>
+            <motion.button type="button" onClick={onClose} aria-label="Close resume" whileHover={TACTILE_HOVER} whileTap={TACTILE_TAP} transition={SPRING_SNAPPY} className="min-h-11 min-w-11"><X aria-hidden="true" className="mx-auto" /></motion.button>
           </div>
         </header>
         <section className="mt-6">

@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Play, RotateCcw } from 'lucide-react';
+import { EASE_OUT_EXPO, PANEL_TRANSITION, SPRING_SNAPPY, TACTILE_HOVER, TACTILE_TAP } from './MotionPrimitives.jsx';
 
 const samples = {
   phishing: `Return-Path: <bounce-8842@amaz0n-security-update.com>
@@ -109,7 +111,7 @@ export default function ThreatSandbox() {
   }
 
   return (
-    <section id="sandbox" className="border-b border-hairline py-10" aria-labelledby="sandbox-title">
+    <motion.section id="sandbox" className="border-b border-hairline py-10" aria-labelledby="sandbox-title" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}>
       <div className="mb-5 flex items-end justify-between gap-4">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--accent-purple)]">Interactive detector // local heuristic engine</p>
@@ -118,24 +120,25 @@ export default function ThreatSandbox() {
       </div>
       <div className="flex flex-wrap gap-2 border-t border-hairline pt-4">
         {Object.keys(samples).map((key) => (
-          <button key={key} type="button" onClick={() => { setInput(samples[key]); setResult(null); setError(''); }} className="min-h-11 border border-hairline px-3 font-mono text-[10px] text-bone/70 hover:border-[var(--accent-purple)] hover:text-[var(--accent-purple)] active:translate-y-px">
+          <motion.button key={key} type="button" onClick={() => { setInput(samples[key]); setResult(null); setError(''); }} whileHover={TACTILE_HOVER} whileTap={TACTILE_TAP} transition={SPRING_SNAPPY} className="min-h-11 border border-hairline px-3 font-mono text-[10px] text-bone/70 hover:border-[var(--accent-purple)] hover:text-[var(--accent-purple)]">
             Load {key === 'ssh' ? 'Linux auth' : key === 'script' ? 'obfuscated script' : 'phishing'} sample
-          </button>
+          </motion.button>
         ))}
-        <button type="button" onClick={() => { setInput(''); setResult(null); setError(''); }} className="min-h-11 px-3 font-mono text-[10px] text-bone/70 active:translate-y-px"><RotateCcw aria-hidden="true" size={13} className="mr-1 inline" /> Clear</button>
+        <motion.button type="button" onClick={() => { setInput(''); setResult(null); setError(''); }} whileHover={TACTILE_HOVER} whileTap={TACTILE_TAP} transition={SPRING_SNAPPY} className="min-h-11 px-3 font-mono text-[10px] text-bone/70"><RotateCcw aria-hidden="true" size={13} className="mr-1 inline" /> Clear</motion.button>
       </div>
       <div className="mt-4 grid border border-hairline md:grid-cols-[1fr_260px]">
         <div className="border-b border-hairline p-4 md:border-b-0 md:border-r">
           <label htmlFor="security-input" className="mb-2 block font-mono text-[10px] uppercase text-bone/70">Security artifact</label>
           <textarea id="security-input" value={input} onChange={(event) => { setInput(event.target.value); setResult(null); setError(''); }} rows={12} className="min-h-[240px] w-full resize-none bg-obsidian p-3 font-mono text-xs leading-5 outline-none" placeholder="Paste email headers, auth logs, or a suspicious script…" />
           {error && <p role="alert" className="mt-2 text-sm text-[var(--accent-purple)]">{error}</p>}
-          <button type="button" onClick={runAnalysis} className="mt-3 flex min-h-11 items-center gap-2 bg-[var(--accent-purple)] px-4 font-mono text-[11px] font-bold text-obsidian active:translate-y-px">
+          <motion.button type="button" onClick={runAnalysis} whileHover={TACTILE_HOVER} whileTap={TACTILE_TAP} transition={SPRING_SNAPPY} className="mt-3 flex min-h-11 items-center gap-2 bg-[var(--accent-purple)] px-4 font-mono text-[11px] font-bold text-obsidian">
             <Play aria-hidden="true" size={14} /> Run threat analysis
-          </button>
+          </motion.button>
         </div>
         <div className="p-4 font-mono text-[11px]" aria-live="polite">
-          {result ? (
-            <>
+          <AnimatePresence mode="wait">
+            {result ? (
+              <motion.div key="analysis-output" layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={PANEL_TRANSITION}>
               <p className="text-bone/70">THREAT ASSESSMENT</p>
               <p className="mt-2 text-sm text-[var(--accent-purple)]">{result.severity}</p>
               <p className="mt-5 text-bone/70">DETECTED</p>
@@ -151,10 +154,11 @@ export default function ThreatSandbox() {
               <p className="mt-1 leading-5 text-bone/70">{result.summary}</p>
               <p className="mt-5 text-bone/70">MITIGATION</p>
               <p className="mt-1 leading-5 text-bone/70">{result.mitigation}</p>
-            </>
-          ) : <p className="text-bone/70">Awaiting artifact…</p>}
+              </motion.div>
+            ) : <motion.p key="awaiting-output" layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={PANEL_TRANSITION} className="text-bone/70">Awaiting artifact…</motion.p>}
+          </AnimatePresence>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

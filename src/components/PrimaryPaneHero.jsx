@@ -1,3 +1,6 @@
+import { motion } from 'framer-motion';
+import { SPRING_SNAPPY, TACTILE_HOVER, TACTILE_TAP } from './MotionPrimitives.jsx';
+
 export default function PrimaryPaneHero({
   name = 'Elijah Berg',
   role = 'Applied AI & Automation Engineer',
@@ -23,14 +26,14 @@ export default function PrimaryPaneHero({
         <p className="primary-hero__summary">{tagline || summary}</p>
         <div className="primary-hero__actions">
           {primaryCta.onClick ? (
-            <button type="button" onClick={primaryCta.onClick} onMouseEnter={() => sound?.playTick()} className="btn-tactile btn-tactile--primary">
+            <motion.button type="button" onClick={primaryCta.onClick} onMouseEnter={() => sound?.playTick()} whileHover={TACTILE_HOVER} whileTap={TACTILE_TAP} transition={SPRING_SNAPPY} className="btn-tactile btn-tactile--primary">
               {primaryCta.label}
-            </button>
+            </motion.button>
           ) : (
-            <a href={primaryCta.href} onMouseEnter={() => sound?.playTick()} onClick={(event) => handleHashClick(event, primaryCta)} className="btn-tactile btn-tactile--primary">{primaryCta.label}</a>
+            <motion.a href={primaryCta.href} onMouseEnter={() => sound?.playTick()} onClick={(event) => handleHashClick(event, primaryCta)} whileHover={TACTILE_HOVER} whileTap={TACTILE_TAP} transition={SPRING_SNAPPY} className="btn-tactile btn-tactile--primary">{primaryCta.label}</motion.a>
           )}
           {secondaryCta && (
-            <a href={secondaryCta.href} onMouseEnter={() => sound?.playTick()} onClick={(event) => handleHashClick(event, secondaryCta)} className="btn-tactile btn-tactile--ghost">{secondaryCta.label}</a>
+            <motion.a href={secondaryCta.href} onMouseEnter={() => sound?.playTick()} onClick={(event) => handleHashClick(event, secondaryCta)} whileHover={TACTILE_HOVER} whileTap={TACTILE_TAP} transition={SPRING_SNAPPY} className="btn-tactile btn-tactile--ghost">{secondaryCta.label}</motion.a>
           )}
         </div>
       </div>

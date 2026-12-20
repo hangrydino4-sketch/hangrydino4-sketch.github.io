@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Copy, ExternalLink, Play, X } from 'lucide-react';
 import useModalFocus from '../hooks/useModalFocus.js';
+import { PANEL_TRANSITION, SPRING_SNAPPY, TACTILE_HOVER, TACTILE_TAP } from './MotionPrimitives.jsx';
 
 const demoLabels = {
   'soc-triage-agent': 'Run triage guardrail',
@@ -47,7 +49,15 @@ export function ProjectModal({ project, onClose }) {
     requestAnimationFrame(() => document.getElementById(`project-tab-${nextTab.toLowerCase()}`)?.focus());
   }
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm" role="presentation">
+    <motion.div
+      layout
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm"
+      role="presentation"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={PANEL_TRANSITION}
+    >
       <div ref={panelRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="project-modal-title" className="modal-panel max-h-[92vh] w-full max-w-5xl overflow-hidden border border-hairline bg-panel">
         <header className="flex items-start justify-between border-b border-hairline p-5">
           <div>
@@ -55,24 +65,24 @@ export function ProjectModal({ project, onClose }) {
             <h2 id="project-modal-title" className="mt-2 font-display text-2xl">{project.title}</h2>
           </div>
           <div className="flex items-center gap-2">
-            <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} repository in a new tab`} className="flex min-h-11 items-center gap-2 border border-hairline px-3 font-mono text-[10px]">
+            <motion.a href={project.repoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} repository in a new tab`} whileHover={TACTILE_HOVER} whileTap={TACTILE_TAP} transition={SPRING_SNAPPY} className="flex min-h-11 items-center gap-2 border border-hairline px-3 font-mono text-[10px]">
               <ExternalLink aria-hidden="true" size={14} /> Repository
-            </a>
-            <button type="button" onClick={onClose} aria-label="Close project" className="min-h-11 min-w-11"><X aria-hidden="true" className="mx-auto" /></button>
+            </motion.a>
+            <motion.button type="button" onClick={onClose} aria-label="Close project" whileHover={TACTILE_HOVER} whileTap={TACTILE_TAP} transition={SPRING_SNAPPY} className="min-h-11 min-w-11"><X aria-hidden="true" className="mx-auto" /></motion.button>
           </div>
         </header>
         <nav aria-label="Project inspection tabs" role="tablist" onKeyDown={handleTabKeyDown} className="flex border-b border-hairline">
           {tabs.map((name) => (
-            <button id={`project-tab-${name.toLowerCase()}`} key={name} type="button" role="tab" aria-selected={tab === name} aria-controls={`project-panel-${name.toLowerCase()}`} tabIndex={tab === name ? 0 : -1} onClick={() => setTab(name)} className={`min-h-11 border-r border-hairline px-5 font-mono text-[11px] ${tab === name ? 'bg-[var(--accent-purple)] text-obsidian' : 'text-bone/70 hover:text-bone'}`}>{name}</button>
+            <motion.button id={`project-tab-${name.toLowerCase()}`} key={name} type="button" role="tab" aria-selected={tab === name} aria-controls={`project-panel-${name.toLowerCase()}`} tabIndex={tab === name ? 0 : -1} onClick={() => setTab(name)} whileHover={TACTILE_HOVER} whileTap={TACTILE_TAP} transition={SPRING_SNAPPY} className={`min-h-11 border-r border-hairline px-5 font-mono text-[11px] ${tab === name ? 'bg-[var(--accent-purple)] text-obsidian' : 'text-bone/70 hover:text-bone'}`}>{name}</motion.button>
           ))}
         </nav>
         <div className="project-scroll max-h-[68vh] overflow-y-auto p-5">
           {tab === 'Demo' && (
             <div id="project-panel-demo" role="tabpanel" aria-labelledby="project-tab-demo" className="space-y-5">
               <p className="max-w-3xl text-bone/70">{project.shortDesc}</p>
-              <button type="button" onClick={runDemo} className="flex min-h-11 items-center gap-2 bg-[var(--accent-purple)] px-4 font-mono text-[11px] font-bold text-obsidian active:translate-y-px">
+              <motion.button type="button" onClick={runDemo} whileHover={TACTILE_HOVER} whileTap={TACTILE_TAP} transition={SPRING_SNAPPY} className="flex min-h-11 items-center gap-2 bg-[var(--accent-purple)] px-4 font-mono text-[11px] font-bold text-obsidian">
                 <Play aria-hidden="true" size={14} /> {demoLabels[project.id] ?? 'Run simulated demo'}
-              </button>
+              </motion.button>
               <div className="grid gap-3 md:grid-cols-3">
                 {project.artifacts?.map((artifact) => (
                   <div key={artifact.title} className="border border-hairline p-4">
@@ -95,7 +105,7 @@ export function ProjectModal({ project, onClose }) {
             <div id="project-panel-source" role="tabpanel" aria-labelledby="project-tab-source">
               <div className="mb-3 flex items-center justify-between">
                 <code className="font-mono text-xs text-[var(--accent-purple)]">$ {project.runCmd}</code>
-                <button type="button" onClick={copySource} className="flex min-h-11 items-center gap-2 border border-hairline px-3 font-mono text-[10px]"><Copy aria-hidden="true" size={14} /> {copyStatus || 'Copy Python'}</button>
+                <motion.button type="button" onClick={copySource} whileHover={TACTILE_HOVER} whileTap={TACTILE_TAP} transition={SPRING_SNAPPY} className="flex min-h-11 items-center gap-2 border border-hairline px-3 font-mono text-[10px]"><Copy aria-hidden="true" size={14} /> {copyStatus || 'Copy Python'}</motion.button>
               </div>
               <pre className="project-scroll overflow-x-auto bg-obsidian p-5 text-xs leading-5 text-bone/75"><code>{project.code}</code></pre>
             </div>
@@ -125,15 +135,15 @@ export function ProjectModal({ project, onClose }) {
                 </section>
                 <section>
                   <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--accent-purple)]">GitHub Repository</p>
-                  <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-2 border border-hairline px-4 font-mono text-[11px] text-[var(--accent-purple)]">
+                  <motion.a href={project.repoUrl} target="_blank" rel="noopener noreferrer" whileHover={TACTILE_HOVER} whileTap={TACTILE_TAP} transition={SPRING_SNAPPY} className="mt-3 inline-flex min-h-11 items-center gap-2 border border-hairline px-4 font-mono text-[11px] text-[var(--accent-purple)]">
                     <ExternalLink aria-hidden="true" size={14} /> Open repository
-                  </a>
+                  </motion.a>
                 </section>
               </div>
             </div>
           )}
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
