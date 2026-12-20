@@ -9,7 +9,7 @@ const education = [
 
 export default function ExperienceLedger() {
   return (
-    <section id="contact" className="py-10" aria-labelledby="experience-title">
+    <section id="experience" className="py-10" aria-labelledby="experience-title">
       <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--accent-purple)]">Operator record</p>
       <h2 id="experience-title" className="mt-1 font-display text-3xl font-semibold">Experience & Education</h2>
       <div className="mt-5 border-t border-hairline">

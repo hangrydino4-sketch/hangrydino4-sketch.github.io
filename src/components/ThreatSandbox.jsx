@@ -109,7 +109,7 @@ export default function ThreatSandbox() {
   }
 
   return (
-    <section id="skills" className="border-b border-hairline py-10" aria-labelledby="sandbox-title">
+    <section id="sandbox" className="border-b border-hairline py-10" aria-labelledby="sandbox-title">
       <div className="mb-5 flex items-end justify-between gap-4">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--accent-purple)]">Interactive detector // local heuristic engine</p>

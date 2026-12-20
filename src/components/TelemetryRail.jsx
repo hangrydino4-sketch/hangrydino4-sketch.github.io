@@ -6,7 +6,7 @@ import { TactileNav } from './MotionPrimitives.jsx';
 import { projects } from '../data/projects.js';
 
 const NAV_ITEMS = [
-  { id: 'hero', label: 'Overview', href: '#hero' },
+  { id: 'hero', label: 'Overview', href: '#overview' },
   { id: 'projects', label: 'Projects', href: '#projects' },
   { id: 'skills', label: 'Skills', href: '#skills' },
   { id: 'contact', label: 'Contact', href: '#contact' },
@@ -31,6 +31,7 @@ export default function TelemetryRail({ onResume, activeSection, onSectionChange
           primaryCta={{ label: 'View Projects', href: '#projects' }}
           secondaryCta={{ label: 'Contact', href: '#contact' }}
           sound={sound}
+          onNavigate={onNavigate}
         />
         <div className="mt-8 flex items-center gap-2 font-mono text-xs text-bone/70">
           <MapPin aria-hidden="true" size={14} /> Longmont, CO · EN / 中文
