@@ -1,7 +1,7 @@
 import { motion, useScroll, useSpring } from 'framer-motion';
 
-export function SplitProgressRail({ containerRef }) {
-  const { scrollYProgress } = useScroll(containerRef ? { container: containerRef } : undefined);
+export function SplitProgressRail() {
+  const { scrollYProgress } = useScroll();
   const scaleY = useSpring(scrollYProgress, { stiffness: 180, damping: 26, restDelta: 0.001 });
 
   return (
