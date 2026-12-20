@@ -60,6 +60,21 @@ export default function App() {
     };
     container.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
+
+    const initialSection = window.location.hash.slice(1);
+    if (['projects', 'skills', 'contact'].includes(initialSection)) {
+      setActiveSection(initialSection);
+      requestAnimationFrame(() => {
+        const target = document.getElementById(initialSection);
+        if (!target) return;
+        if (desktop) {
+          const top = container.scrollTop + target.getBoundingClientRect().top - container.getBoundingClientRect().top - 24;
+          container.scrollTo({ top, behavior: 'auto' });
+        } else {
+          target.scrollIntoView({ behavior: 'auto', block: 'start' });
+        }
+      });
+    }
     return () => {
       observer.disconnect();
       container.removeEventListener('scroll', handleScroll);
