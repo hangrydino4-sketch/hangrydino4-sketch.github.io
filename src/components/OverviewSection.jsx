@@ -7,11 +7,11 @@ export default function OverviewSection({ onNavigate, sound }) {
         className="mt-3 max-w-4xl font-display font-semibold leading-[0.95]"
         style={{ fontSize: 'clamp(2.75rem, 6vw, 5.75rem)', letterSpacing: '-0.04em' }}
       >
-        Applied AI for faster, safer defenses.
+        Shipping applied AI and Python automation for real-world systems.
       </h1>
       <p className="mt-6 max-w-3xl text-base leading-7 text-bone/80">
-        Elijah Berg builds AI-assisted security workflows and deterministic Python tools for real operational environments.
-        His work combines retrieval, agentic triage, and guardrails to turn noisy technical signals into inspectable action.
+        Elijah Berg builds AI-powered security tools and Python automation scripts for real-world workflows.
+        His projects use RAG, agentic triage, and built-in guardrails to turn raw logs and alerts into clear, reliable actions.
       </p>
       <div className="mt-7 grid border border-hairline sm:grid-cols-3">
         {[

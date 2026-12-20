@@ -66,7 +66,7 @@ export function ProjectModal({ project, onClose }) {
             <button id={`project-tab-${name.toLowerCase()}`} key={name} type="button" role="tab" aria-selected={tab === name} aria-controls={`project-panel-${name.toLowerCase()}`} tabIndex={tab === name ? 0 : -1} onClick={() => setTab(name)} className={`min-h-11 border-r border-hairline px-5 font-mono text-[11px] ${tab === name ? 'bg-[var(--accent-purple)] text-obsidian' : 'text-bone/70 hover:text-bone'}`}>{name}</button>
           ))}
         </nav>
-        <div className="max-h-[68vh] overflow-y-auto p-5">
+        <div className="project-scroll max-h-[68vh] overflow-y-auto p-5">
           {tab === 'Demo' && (
             <div id="project-panel-demo" role="tabpanel" aria-labelledby="project-tab-demo" className="space-y-5">
               <p className="max-w-3xl text-bone/70">{project.shortDesc}</p>
@@ -78,14 +78,14 @@ export function ProjectModal({ project, onClose }) {
                   <div key={artifact.title} className="border border-hairline p-4">
                     <p className="font-mono text-[9px] uppercase text-[var(--accent-purple)]">{artifact.stage}</p>
                     <h3 className="mt-2 font-semibold">{artifact.title}</h3>
-                    <pre className="mt-3 max-h-52 overflow-auto bg-obsidian p-3 text-[10px] leading-4 text-bone/70">{artifact.code}</pre>
+                    <pre className="project-scroll mt-3 max-h-52 overflow-auto bg-obsidian p-3 text-[10px] leading-4 text-bone/70">{artifact.code}</pre>
                   </div>
                 ))}
               </div>
               {demoRunning && (
                 <div aria-live="polite" className="border border-[var(--fg-muted)]/50 bg-obsidian p-4">
                   <p className="font-mono text-[10px] text-[var(--accent-purple)]">SIMULATED RUNTIME / COMPLETE</p>
-                  <pre className="mt-3 whitespace-pre-wrap font-mono text-xs text-bone/75">{project.artifacts?.map((artifact) => `${artifact.title}\n${artifact.code}`).join('\n\n') ?? 'Demo execution complete.'}</pre>
+                  <pre className="project-scroll mt-3 max-h-52 overflow-auto whitespace-pre-wrap font-mono text-xs text-bone/75">{project.artifacts?.map((artifact) => `${artifact.title}\n${artifact.code}`).join('\n\n') ?? 'Demo execution complete.'}</pre>
                 </div>
               )}
               <code className="block border border-hairline p-3 font-mono text-xs text-[var(--accent-purple)]">$ {project.runCmd}</code>
@@ -97,7 +97,7 @@ export function ProjectModal({ project, onClose }) {
                 <code className="font-mono text-xs text-[var(--accent-purple)]">$ {project.runCmd}</code>
                 <button type="button" onClick={copySource} className="flex min-h-11 items-center gap-2 border border-hairline px-3 font-mono text-[10px]"><Copy aria-hidden="true" size={14} /> {copyStatus || 'Copy Python'}</button>
               </div>
-              <pre className="overflow-x-auto bg-obsidian p-5 text-xs leading-5 text-bone/75"><code>{project.code}</code></pre>
+              <pre className="project-scroll overflow-x-auto bg-obsidian p-5 text-xs leading-5 text-bone/75"><code>{project.code}</code></pre>
             </div>
           )}
           {tab === 'Architecture' && (
@@ -109,7 +109,7 @@ export function ProjectModal({ project, onClose }) {
                 </section>
                 <section>
                   <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--accent-purple)]">Architecture &amp; Key Decisions</p>
-                  {project.diagramSvg && <div className="mt-3 overflow-x-auto [&_svg]:min-w-[680px]" dangerouslySetInnerHTML={{ __html: project.diagramSvg }} />}
+                  {project.diagramSvg && <div className="project-scroll mt-3 overflow-x-auto [&_svg]:min-w-[680px]" dangerouslySetInnerHTML={{ __html: project.diagramSvg }} />}
                   <p className="mt-3 text-sm leading-6 text-bone/70">{project.diagramCaption}</p>
                   {project.howItWorks?.length > 0 && (
                     <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-bone/70">
