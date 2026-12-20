@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
+import { SPRING_SNAPPY, TACTILE_HOVER, TACTILE_TAP } from './MotionPrimitives.jsx';
 
 export default function ProjectCard({ project, index, sound, onSelect }) {
   const indexLabel = String(index + 1).padStart(2, '0');
@@ -14,9 +15,9 @@ export default function ProjectCard({ project, index, sound, onSelect }) {
       }}
       aria-haspopup="dialog"
       className="group grid min-h-[76px] w-full grid-cols-[38px_1fr_auto] items-center border-b border-hairline py-5 text-left hover:bg-panel"
-      whileHover={{ x: 3 }}
-      whileTap={{ scale: 0.995 }}
-      transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+      whileHover={{ ...TACTILE_HOVER, x: 3 }}
+      whileTap={TACTILE_TAP}
+      transition={SPRING_SNAPPY}
     >
       <span className="font-mono text-xs text-[var(--accent-purple)]">{indexLabel}</span>
       <span className="min-w-0 pr-4">
