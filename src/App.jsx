@@ -114,7 +114,7 @@ export default function App() {
             onNavigate={navigateTo}
             sound={sound}
           />
-          <div ref={workspaceRef} className="min-w-0 px-6 md:px-10 lg:h-screen lg:overflow-y-auto lg:px-12 xl:px-16" role="region" aria-label="Portfolio workspace">
+          <div ref={workspaceRef} className="min-w-0 lg:col-start-2 px-6 md:px-10 lg:h-screen lg:overflow-y-auto lg:px-12 xl:px-16" role="region" aria-label="Portfolio workspace">
             <RevealBlock onMouseEnter={() => setActiveSection('projects')}><ProjectsSection sound={sound} /></RevealBlock>
             <RevealBlock onMouseEnter={() => setActiveSection('skills')}><SkillsSection /></RevealBlock>
             <RevealBlock onMouseEnter={() => setActiveSection('contact')}><ExperienceLedger /></RevealBlock>
