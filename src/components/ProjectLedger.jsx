@@ -102,8 +102,34 @@ export function ProjectModal({ project, onClose }) {
           )}
           {tab === 'Architecture' && (
             <div id="project-panel-architecture" role="tabpanel" aria-labelledby="project-tab-architecture">
-              <div className="overflow-x-auto [&_svg]:min-w-[680px]" dangerouslySetInnerHTML={{ __html: project.diagramSvg }} />
-              <p className="mt-4 text-sm text-bone/60">{project.diagramCaption}</p>
+              <div className="grid gap-5">
+                <section>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--accent-purple)]">Overview / Challenge</p>
+                  <p className="mt-2 max-w-3xl text-sm leading-6 text-bone/75">{project.impactSummary || project.shortDesc}</p>
+                </section>
+                <section>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--accent-purple)]">Architecture &amp; Key Decisions</p>
+                  {project.diagramSvg && <div className="mt-3 overflow-x-auto [&_svg]:min-w-[680px]" dangerouslySetInnerHTML={{ __html: project.diagramSvg }} />}
+                  <p className="mt-3 text-sm leading-6 text-bone/70">{project.diagramCaption}</p>
+                  {project.howItWorks?.length > 0 && (
+                    <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-bone/70">
+                      {project.howItWorks.map((decision) => <li key={decision.slice(0, 40)}>{decision}</li>)}
+                    </ul>
+                  )}
+                </section>
+                <section>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--accent-purple)]">Tech Stack</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {project.tags.map((tag) => <span key={tag} className="border border-hairline px-3 py-2 font-mono text-[10px] text-bone/80">{tag}</span>)}
+                  </div>
+                </section>
+                <section>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--accent-purple)]">GitHub Repository</p>
+                  <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-2 border border-hairline px-4 font-mono text-[11px] text-[var(--accent-purple)]">
+                    <ExternalLink aria-hidden="true" size={14} /> Open repository
+                  </a>
+                </section>
+              </div>
             </div>
           )}
         </div>

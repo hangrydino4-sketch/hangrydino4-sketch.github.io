@@ -2,6 +2,14 @@
  * Complete catalog of 6 Python & AI cybersecurity projects.
  * Text tokens wrapped in {{...}} (e.g. {{SOC}} or {{hashes|SHA-256}}) map to
  * TERM_GLOSSARY entries and render as interactive tooltip triggers.
+ *
+ * Copy/paste template for a new project:
+ * { id: 'project-slug', category: 'ai', index: '07', title: 'Project Name',
+ *   badge: 'Category', accent: 'purple', repoUrl: 'https://github.com/.../...',
+ *   impactSummary: 'Problem solved, how it works, and the result.',
+ *   shortDesc: 'Concise technical summary.', tags: ['Python 3'],
+ *   howItWorks: ['How the system operates.'], diagramCaption: '', diagramSvg: '',
+ *   artifacts: [], code: '', runCmd: 'python3 project.py' }
  */
 const PROJECTS = [
   {
@@ -9,6 +17,7 @@ const PROJECTS = [
     category: 'ai',
     index: '01',
     title: 'Autonomous SOC Triage & Remediation Agent',
+    impactSummary: 'Turns SSH alerts into guarded triage actions while preventing automated blocks from targeting internal networks.',
     badge: 'Agentic AI · SecOps',
     accent: 'purple',
     repoUrl: 'https://github.com/hangrydino4-sketch/autonomous-soc-triage-agent',
@@ -291,6 +300,7 @@ if __name__ == "__main__":
     category: 'ai',
     index: '02',
     title: 'RAG Threat-Hunting Assistant (MITRE ATT&CK)',
+    impactSummary: 'Retrieves cited ATT&CK techniques for FIM alerts instead of asking a general model to infer security context.',
     badge: 'RAG · ChromaDB',
     accent: 'muted',
     repoUrl: 'https://github.com/hangrydino4-sketch/mitre-rag-threat-hunter',
@@ -577,6 +587,7 @@ if __name__ == "__main__":
     category: 'ai',
     index: '03',
     title: 'AI Phishing & Email Header Analyzer',
+    impactSummary: 'Flags suspicious email headers and phishing language locally so analysts can triage artifacts before delivery.',
     badge: 'Python · AI API',
     accent: 'purple',
     repoUrl: 'https://github.com/hangrydino4-sketch/cybersecurity-python-toolkit',
@@ -729,6 +740,7 @@ if __name__ == "__main__":
     category: 'linux',
     index: '04',
     title: 'Linux SSH Brute-Force & Auth Sentinel',
+    impactSummary: 'Correlates SSH failures and emits threshold alerts to surface brute-force activity quickly.',
     badge: 'Linux · Blue Team',
     accent: 'muted',
     repoUrl: 'https://github.com/hangrydino4-sketch/cybersecurity-python-toolkit',
@@ -870,6 +882,7 @@ if __name__ == "__main__":
     category: 'linux',
     index: '05',
     title: 'Multi-Threaded Port & Banner Grabber',
+    impactSummary: 'Enumerates authorized targets concurrently and collects service banners for a faster reconnaissance inventory.',
     badge: 'Networking · Recon',
     accent: 'purple',
     repoUrl: 'https://github.com/hangrydino4-sketch/cybersecurity-python-toolkit',
@@ -1001,6 +1014,7 @@ if __name__ == "__main__":
     category: 'ai',
     index: '06',
     title: 'SHA-256 File Integrity Monitor (FIM)',
+    impactSummary: 'Baselines directory hashes and detects added, changed, or deleted files to support integrity investigations.',
     badge: 'Defense · Cryptography',
     accent: 'muted',
     repoUrl: 'https://github.com/hangrydino4-sketch/cybersecurity-python-toolkit',

@@ -14,7 +14,7 @@ const NAV_ITEMS = [
 
 export default function TelemetryRail({ onResume, activeSection, onSectionChange, onNavigate, sound }) {
   return (
-    <aside id="hero" className="primary-pane-spatial lg:col-start-1 lg:sticky lg:top-0 lg:h-screen overflow-y-auto border-b lg:border-b-0 lg:border-r border-hairline bg-obsidian px-6 py-7 lg:px-10 lg:py-10">
+    <aside id="hero" className="primary-pane-spatial lg:col-start-1 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto border-b lg:border-b-0 lg:border-r border-hairline bg-obsidian px-6 py-7 lg:px-10 lg:py-10">
       <SpatialRigBackdrop activeSection={activeSection} />
       <div className="mb-10 flex items-center justify-between lg:mb-0">
         <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-[var(--accent-purple)]">● Telemetry // Live</span>
