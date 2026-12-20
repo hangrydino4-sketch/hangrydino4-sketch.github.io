@@ -54,7 +54,7 @@ export default function App() {
           />
           <div ref={workspaceRef} className="min-w-0 px-6 md:px-10 lg:h-screen lg:overflow-y-auto lg:px-12 xl:px-16" role="region" aria-label="Portfolio workspace">
             <RevealBlock onMouseEnter={() => setActiveSection('skills')}><ThreatSandbox /></RevealBlock>
-            <RevealBlock onMouseEnter={() => setActiveSection('projects')}><ProjectLedger projects={PROJECTS} /></RevealBlock>
+            <RevealBlock onMouseEnter={() => setActiveSection('projects')}><ProjectLedger projects={PROJECTS} sound={sound} /></RevealBlock>
             <RevealBlock onMouseEnter={() => setActiveSection('contact')}><ExperienceLedger /></RevealBlock>
           </div>
           <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
