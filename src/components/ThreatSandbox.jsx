@@ -127,7 +127,7 @@ export default function ThreatSandbox() {
       <div className="mt-4 grid border border-hairline md:grid-cols-[1fr_260px]">
         <div className="border-b border-hairline p-4 md:border-b-0 md:border-r">
           <label htmlFor="security-input" className="mb-2 block font-mono text-[10px] uppercase text-bone/70">Security artifact</label>
-          <textarea id="security-input" value={input} onChange={(event) => { setInput(event.target.value); setResult(null); setError(''); }} rows={12} className="min-h-[240px] w-full resize-y bg-obsidian p-3 font-mono text-xs leading-5 outline-none" placeholder="Paste email headers, auth logs, or a suspicious script…" />
+          <textarea id="security-input" value={input} onChange={(event) => { setInput(event.target.value); setResult(null); setError(''); }} rows={12} className="min-h-[240px] w-full resize-none bg-obsidian p-3 font-mono text-xs leading-5 outline-none" placeholder="Paste email headers, auth logs, or a suspicious script…" />
           {error && <p role="alert" className="mt-2 text-sm text-[var(--accent-purple)]">{error}</p>}
           <button type="button" onClick={runAnalysis} className="mt-3 flex min-h-11 items-center gap-2 bg-[var(--accent-purple)] px-4 font-mono text-[11px] font-bold text-obsidian active:translate-y-px">
             <Play aria-hidden="true" size={14} /> Run threat analysis
