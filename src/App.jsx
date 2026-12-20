@@ -36,6 +36,7 @@ class PortfolioErrorBoundary extends Component {
 export default function App() {
   const [resumeOpen, setResumeOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
+  const workspaceRef = useRef(null);
   const sound = useSoundEngine();
 
   useEffect(() => {
