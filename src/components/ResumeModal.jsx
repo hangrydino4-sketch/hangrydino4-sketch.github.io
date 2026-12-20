@@ -3,7 +3,7 @@ import { Copy, Printer, X } from 'lucide-react';
 import useModalFocus from '../hooks/useModalFocus.js';
 
 const resumeText = `Elijah Berg
-Longmont, CO 80503 | (303) 946-3798 | hangrydino4@gmail.com
+Longmont, CO 80503 | (303) 946-3798 | elijahbergwork@gmail.com
 github.com/hangrydino4-sketch | linkedin.com/in/elijah-berg-3b345b3b5
 
 Professional Summary
@@ -52,7 +52,7 @@ export default function ResumeModal({ open, onClose }) {
         <header className="flex justify-between gap-4 border-b border-hairline pb-5">
           <div>
             <h2 id="resume-title" className="font-display text-3xl">Elijah Berg</h2>
-            <p className="mt-1 font-mono text-[10px] text-[var(--accent-purple)]">Longmont, CO · hangrydino4@gmail.com · 303-946-3798</p>
+            <p className="mt-1 font-mono text-[10px] text-[var(--accent-purple)]">Longmont, CO · elijahbergwork@gmail.com · 303-946-3798</p>
           </div>
           <div className="flex items-center gap-2">
             <button type="button" onClick={copyResume} className="flex min-h-11 items-center gap-2 border border-hairline px-3 font-mono text-[10px]"><Copy aria-hidden="true" size={14} /> {copyStatus || 'Copy'}</button>

@@ -16,7 +16,7 @@ export default function TelemetryRail({ onResume, activeSection, onSectionChange
   return (
     <aside id="hero" className="primary-pane-spatial lg:col-start-1 lg:sticky lg:top-0 lg:h-screen overflow-y-auto border-b lg:border-b-0 lg:border-r border-hairline bg-obsidian px-6 py-7 lg:px-10 lg:py-10">
       <SpatialRigBackdrop activeSection={activeSection} />
-      <div className="mb-10 flex items-center justify-between">
+      <div className="mb-10 flex items-center justify-between lg:mb-0">
         <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-[var(--accent-purple)]">● Telemetry // Live</span>
         <div className="flex items-center gap-3">
           <Radio aria-hidden="true" size={16} className="text-[var(--accent-purple)]" />
@@ -33,7 +33,7 @@ export default function TelemetryRail({ onResume, activeSection, onSectionChange
           sound={sound}
           onNavigate={onNavigate}
         />
-        <div className="mt-8 flex items-center gap-2 font-mono text-xs text-bone/70">
+        <div className="mt-5 flex items-center gap-2 font-mono text-xs text-bone/70">
           <MapPin aria-hidden="true" size={14} /> Longmont, CO · EN / 中文
         </div>
         <TactileNav items={NAV_ITEMS} activeId={activeSection} onSelect={onSectionChange} onNavigate={onNavigate} sound={sound} />
@@ -45,7 +45,7 @@ export default function TelemetryRail({ onResume, activeSection, onSectionChange
             </div>
           ))}
         </div>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-5 flex flex-wrap gap-3">
           <button type="button" onClick={onResume} className="flex min-h-11 items-center gap-2 border border-hairline px-4 font-mono text-xs text-bone">RESUME</button>
           <a href="https://github.com/hangrydino4-sketch" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 border border-hairline px-4 font-mono text-xs text-bone">
             <Github aria-hidden="true" size={14} /> GITHUB
@@ -53,7 +53,14 @@ export default function TelemetryRail({ onResume, activeSection, onSectionChange
           <a href="https://www.linkedin.com/in/elijah-berg-3b345b3b5" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 border border-hairline px-4 font-mono text-xs text-bone">
             <Linkedin aria-hidden="true" size={14} /> LINKEDIN
           </a>
-          <a href="mailto:hangrydino4@gmail.com" className="flex min-h-11 items-center gap-2 border border-hairline px-4 font-mono text-xs text-bone">
+          <a
+            href="#contact"
+            onClick={(event) => {
+              event.preventDefault();
+              onNavigate?.('contact');
+            }}
+            className="flex min-h-11 items-center gap-2 border border-hairline px-4 font-mono text-xs text-bone"
+          >
             <Mail aria-hidden="true" size={14} /> CONTACT
           </a>
         </div>
