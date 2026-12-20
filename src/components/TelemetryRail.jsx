@@ -13,7 +13,7 @@ const NAV_ITEMS = [
 
 export default function TelemetryRail({ onResume, activeSection, onSectionChange, sound }) {
   return (
-    <aside id="hero" className="primary-pane-spatial lg:sticky lg:top-0 lg:self-start lg:flex lg:h-screen lg:flex-col lg:justify-between border-b lg:border-b-0 lg:border-r border-hairline bg-obsidian px-6 py-7 lg:px-10 lg:py-10">
+    <aside id="hero" className="primary-pane-spatial lg:sticky lg:top-0 lg:self-start lg:flex lg:h-[100dvh] lg:min-h-screen lg:flex-col lg:justify-between lg:overflow-y-auto lg:[scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-b lg:border-b-0 lg:border-r border-hairline bg-obsidian px-6 py-7 lg:px-10 lg:py-6">
       <SpatialRigBackdrop activeSection={activeSection} />
       <div className="mb-10 flex items-center justify-between lg:mb-0">
         <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-[var(--accent-purple)]">● Telemetry // Live</span>
@@ -31,11 +31,11 @@ export default function TelemetryRail({ onResume, activeSection, onSectionChange
           secondaryCta={{ label: 'Contact', href: '#contact' }}
           sound={sound}
         />
-        <div className="mt-8 flex items-center gap-2 font-mono text-xs text-bone/70">
+        <div className="mt-5 flex items-center gap-2 font-mono text-xs text-bone/70">
           <MapPin aria-hidden="true" size={14} /> Longmont, CO · EN / 中文
         </div>
         <TactileNav items={NAV_ITEMS} activeId={activeSection} onSelect={onSectionChange} sound={sound} />
-        <div className="mt-8 grid grid-cols-3 border border-hairline">
+        <div className="mt-5 grid grid-cols-3 border border-hairline">
           {[['06', 'Projects'], ['PY', 'Primary'], ['AI', 'Security']].map(([value, label]) => (
             <div key={label} className="border-r border-hairline px-3 py-4 last:border-r-0">
               <strong className={`block font-mono text-lg ${value === '06' ? 'text-[var(--accent-purple)]' : 'text-bone'}`}>{value}</strong>
@@ -43,7 +43,7 @@ export default function TelemetryRail({ onResume, activeSection, onSectionChange
             </div>
           ))}
         </div>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-5 flex flex-wrap gap-3">
           <button type="button" onClick={onResume} className="flex min-h-11 items-center gap-2 border border-hairline px-4 font-mono text-xs text-bone">RESUME</button>
           <a href="https://github.com/hangrydino4-sketch" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 border border-hairline px-4 font-mono text-xs text-bone">
             <Github aria-hidden="true" size={14} /> GITHUB

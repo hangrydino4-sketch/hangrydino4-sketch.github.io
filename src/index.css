@@ -53,7 +53,7 @@ body {
 }
 
 textarea {
-  resize: none;
+  resize: vertical;
   scrollbar-width: none;
 }
 
