@@ -3,6 +3,7 @@ import PrimaryPaneHero from './PrimaryPaneHero.jsx';
 import SpatialRigBackdrop from './SpatialRigBackdrop.jsx';
 import SoundToggle from './SoundToggle.jsx';
 import { TactileNav } from './MotionPrimitives.jsx';
+import { projects } from '../data/projects.js';
 
 const NAV_ITEMS = [
   { id: 'hero', label: 'Overview', href: '#hero' },
@@ -11,7 +12,7 @@ const NAV_ITEMS = [
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
-export default function TelemetryRail({ onResume, activeSection, onSectionChange, sound }) {
+export default function TelemetryRail({ onResume, activeSection, onSectionChange, onNavigate, sound }) {
   return (
     <aside id="hero" className="primary-pane-spatial lg:sticky lg:top-0 lg:h-screen overflow-y-auto border-b lg:border-b-0 lg:border-r border-hairline bg-obsidian px-6 py-7 lg:px-10 lg:py-10">
       <SpatialRigBackdrop activeSection={activeSection} />
@@ -34,11 +35,11 @@ export default function TelemetryRail({ onResume, activeSection, onSectionChange
         <div className="mt-8 flex items-center gap-2 font-mono text-xs text-bone/70">
           <MapPin aria-hidden="true" size={14} /> Longmont, CO · EN / 中文
         </div>
-        <TactileNav items={NAV_ITEMS} activeId={activeSection} onSelect={onSectionChange} sound={sound} />
+        <TactileNav items={NAV_ITEMS} activeId={activeSection} onSelect={onSectionChange} onNavigate={onNavigate} sound={sound} />
         <div className="mt-8 grid grid-cols-3 border border-hairline">
-          {[['06', 'Projects'], ['PY', 'Primary'], ['AI', 'Security']].map(([value, label]) => (
+          {[[String(projects.length).padStart(2, '0'), 'Projects'], ['PY', 'Primary'], ['AI', 'Security']].map(([value, label]) => (
             <div key={label} className="border-r border-hairline px-3 py-4 last:border-r-0">
-              <strong className={`block font-mono text-lg ${value === '06' ? 'text-[var(--accent-purple)]' : 'text-bone'}`}>{value}</strong>
+              <strong className={`block font-mono text-lg ${label === 'Projects' ? 'text-[var(--accent-purple)]' : 'text-bone'}`}>{value}</strong>
               <span className="font-mono text-[9px] uppercase tracking-widest text-bone/70">{label}</span>
             </div>
           ))}

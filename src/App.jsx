@@ -1,14 +1,13 @@
-import { Component, useRef, useState } from 'react';
+import { Component, useEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import TelemetryRail from './components/TelemetryRail.jsx';
-import ThreatSandbox from './components/ThreatSandbox.jsx';
-import ProjectLedger from './components/ProjectLedger.jsx';
+import ProjectsSection from './components/ProjectsSection.jsx';
+import SkillsSection from './components/SkillsSection.jsx';
 import ExperienceLedger from './components/ExperienceLedger.jsx';
 import ResumeModal from './components/ResumeModal.jsx';
 import ScrollRail from './components/ScrollRail.jsx';
 import { RevealBlock, SplitProgressRail } from './components/MotionPrimitives.jsx';
 import { useSoundEngine } from './hooks/useSoundEngine.js';
-import { PROJECTS } from './data/projects.js';
 
 class PortfolioErrorBoundary extends Component {
   constructor(props) {
@@ -40,6 +39,53 @@ export default function App() {
   const workspaceRef = useRef(null);
   const sound = useSoundEngine();
 
+  useEffect(() => {
+    const container = workspaceRef.current;
+    if (!container) return undefined;
+    const desktop = window.matchMedia('(min-width: 1024px)').matches;
+    const sections = ['projects', 'skills', 'contact']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    const root = desktop ? container : null;
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (visible[0]?.target.id) setActiveSection(visible[0].target.id);
+    }, { root, rootMargin: '-20% 0px -55% 0px', threshold: [0, 0.15, 0.35, 0.6] });
+    sections.forEach((section) => observer.observe(section));
+
+    const handleScroll = () => {
+      if (desktop && container.scrollTop < 80) setActiveSection('hero');
+    };
+    container.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => {
+      observer.disconnect();
+      container.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
+  function navigateTo(sectionId) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const behavior = reducedMotion ? 'auto' : 'smooth';
+    const container = workspaceRef.current;
+    if (sectionId === 'hero') {
+      if (container && window.matchMedia('(min-width: 1024px)').matches) container.scrollTo({ top: 0, behavior });
+      else window.scrollTo({ top: 0, behavior });
+    } else {
+      const target = document.getElementById(sectionId);
+      if (target && container && window.matchMedia('(min-width: 1024px)').matches) {
+        const top = container.scrollTop + target.getBoundingClientRect().top - container.getBoundingClientRect().top - 24;
+        container.scrollTo({ top, behavior });
+      } else if (target) {
+        target.scrollIntoView({ behavior, block: 'start' });
+      }
+    }
+    window.history.pushState(null, '', sectionId === 'hero' ? `${window.location.pathname}${window.location.search}` : `#${sectionId}`);
+    setActiveSection(sectionId);
+  }
+
   return (
     <MotionConfig reducedMotion="user">
       <ScrollRail />
@@ -50,11 +96,12 @@ export default function App() {
             onResume={() => setResumeOpen(true)}
             activeSection={activeSection}
             onSectionChange={setActiveSection}
+            onNavigate={navigateTo}
             sound={sound}
           />
           <div ref={workspaceRef} className="min-w-0 px-6 md:px-10 lg:h-screen lg:overflow-y-auto lg:px-12 xl:px-16" role="region" aria-label="Portfolio workspace">
-            <RevealBlock onMouseEnter={() => setActiveSection('skills')}><ThreatSandbox /></RevealBlock>
-            <RevealBlock onMouseEnter={() => setActiveSection('projects')}><ProjectLedger projects={PROJECTS} sound={sound} /></RevealBlock>
+            <RevealBlock onMouseEnter={() => setActiveSection('projects')}><ProjectsSection sound={sound} /></RevealBlock>
+            <RevealBlock onMouseEnter={() => setActiveSection('skills')}><SkillsSection /></RevealBlock>
             <RevealBlock onMouseEnter={() => setActiveSection('contact')}><ExperienceLedger /></RevealBlock>
           </div>
           <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />

@@ -3,7 +3,7 @@
  * Text tokens wrapped in {{...}} (e.g. {{SOC}} or {{hashes|SHA-256}}) map to
  * TERM_GLOSSARY entries and render as interactive tooltip triggers.
  */
-export const PROJECTS = [
+const PROJECTS = [
   {
     id: 'soc-triage-agent',
     category: 'ai',
@@ -1154,3 +1154,13 @@ if __name__ == "__main__":
         verify_integrity(target)`,
   },
 ];
+
+export const projects = PROJECTS.map((project) => ({
+  ...project,
+  summary: project.shortDesc,
+  details: project.howItWorks,
+  githubUrl: project.repoUrl,
+  demoUrl: null,
+}));
+
+export { PROJECTS };
