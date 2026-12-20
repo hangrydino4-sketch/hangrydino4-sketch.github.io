@@ -44,12 +44,13 @@
   }
 }
 
-html,
-body {
+html {
+  overflow-y: scroll;
   overflow-x: hidden;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #a78bfa #090A0D;
+}
+
+body {
+  overflow: visible;
 }
 
 textarea {
@@ -62,26 +63,28 @@ textarea::-webkit-resizer {
   border: 1px solid #6d28d9;
 }
 
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
+html::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
-html::-webkit-scrollbar-track,
-body::-webkit-scrollbar-track {
-  background: #090A0D;
+html::-webkit-scrollbar-track {
+  background: #09090b;
 }
 
-html::-webkit-scrollbar-thumb,
-body::-webkit-scrollbar-thumb {
-  background: #a78bfa;
-  border-radius: 999px;
+html::-webkit-scrollbar-thumb {
+  background: #a855f7;
+  border-radius: 0;
 }
 
-html::-webkit-scrollbar-thumb:hover,
-body::-webkit-scrollbar-thumb:hover {
+html::-webkit-scrollbar-thumb:hover {
   background: #c084fc;
+}
+
+html::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 textarea {
