@@ -19,7 +19,7 @@ export function RevealBlock({ children, delay = 0, className = '', onMouseEnter 
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ type: 'spring', stiffness: 240, damping: 28, delay }}
+      transition={{ duration: 0.55, delay, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </motion.div>
@@ -50,7 +50,7 @@ export function TactileNav({ items, activeId, onSelect, onNavigate, sound }) {
               <motion.span
                 layoutId="active-nav-pill"
                 className="tactile-nav__pill"
-                transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
                 aria-hidden="true"
               />
             )}

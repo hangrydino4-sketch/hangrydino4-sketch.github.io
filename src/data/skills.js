@@ -1,3 +1,7 @@
+/*
+ * Copy/paste template for a future skill category:
+ * { title: 'Category Name', skills: ['Skill A', 'Skill B'] },
+ */
 export const skillCategories = [
   {
     title: 'Languages',
