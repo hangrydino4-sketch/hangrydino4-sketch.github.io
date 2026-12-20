@@ -26,7 +26,7 @@ export function RevealBlock({ children, delay = 0, className = '', onMouseEnter 
   );
 }
 
-export function TactileNav({ items, activeId, onSelect, sound }) {
+export function TactileNav({ items, activeId, onSelect, onNavigate, sound }) {
   return (
     <nav className="tactile-nav" aria-label="Primary sections">
       {items.map((item) => {
@@ -39,9 +39,11 @@ export function TactileNav({ items, activeId, onSelect, sound }) {
             aria-current={isActive ? 'location' : undefined}
             onMouseEnter={() => sound?.playTick()}
             onFocus={() => sound?.playTick()}
-            onClick={() => {
+            onClick={(event) => {
+              event.preventDefault();
               sound?.playSectionShift();
               onSelect?.(item.id);
+              onNavigate?.(item.id);
             }}
           >
             {isActive && (

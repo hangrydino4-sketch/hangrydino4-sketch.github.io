@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Copy, ExternalLink, Play, X } from 'lucide-react';
+import { Copy, ExternalLink, Play, X } from 'lucide-react';
 import useModalFocus from '../hooks/useModalFocus.js';
 
 const demoLabels = {
@@ -11,7 +11,7 @@ const demoLabels = {
   'fim-hash-guardian': 'Verify integrity baseline',
 };
 
-function ProjectModal({ project, onClose }) {
+export function ProjectModal({ project, onClose }) {
   const [tab, setTab] = useState('Demo');
   const [demoRunning, setDemoRunning] = useState(false);
   const [copyStatus, setCopyStatus] = useState('');
@@ -109,40 +109,5 @@ function ProjectModal({ project, onClose }) {
         </div>
       </div>
     </div>
-  );
-}
-
-export default function ProjectLedger({ projects, sound }) {
-  const [selected, setSelected] = useState(null);
-  return (
-    <>
-      <section id="projects" className="border-b border-hairline py-10" aria-labelledby="projects-title">
-        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--accent-purple)]">Implementation ledger</p>
-        <h2 id="projects-title" className="mt-1 font-display text-3xl font-semibold">Selected Projects</h2>
-        <div className="mt-5 border-t border-hairline">
-          {projects.map((project) => (
-            <button
-              key={project.id}
-              type="button"
-              onMouseEnter={() => sound?.playTick()}
-              onClick={() => {
-                sound?.playClick();
-                setSelected(project);
-              }}
-              aria-haspopup="dialog"
-              className="group grid min-h-[76px] w-full grid-cols-[38px_1fr_auto] items-center border-b border-hairline py-5 text-left hover:bg-panel"
-            >
-              <span className="font-mono text-xs text-[var(--accent-purple)]">{project.index}</span>
-              <span>
-                <strong className="block font-display text-lg font-semibold">{project.title}</strong>
-                <span className="mt-1 block font-mono text-[9px] uppercase tracking-wider text-bone/70">{project.tags.slice(0, 4).join(' · ')}</span>
-              </span>
-              <ArrowUpRight aria-hidden="true" size={18} className="text-bone/70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent-purple)]" />
-            </button>
-          ))}
-        </div>
-      </section>
-      {selected && <ProjectModal project={selected} onClose={() => setSelected(null)} />}
-    </>
   );
 }
