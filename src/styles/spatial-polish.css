@@ -14,9 +14,12 @@
 body { background-color: var(--bg); color: var(--fg); }
 .primary-pane-spatial { position: relative; overflow: hidden; isolation: isolate; background-color: var(--bg); border-right: 1px solid var(--border); }
 .primary-pane-spatial > *:not(.spatial-rig-backdrop) { position: relative; z-index: 1; }
-.primary-pane-spatial .primary-hero__title { margin-bottom: 0.5rem; }
+.primary-pane-spatial .primary-hero__title { margin-bottom: 0; }
 .primary-pane-spatial .primary-hero__summary { margin-bottom: 0.75rem; }
 .primary-pane-spatial .tactile-nav { margin-top: 0.75rem; }
+.primary-hero__identity { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.75rem; white-space: nowrap; }
+.primary-hero__location { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--fg-muted); font-family: var(--font-mono, monospace); font-size: 0.6875rem; letter-spacing: 0.04em; opacity: 0.82; transform: translateY(0.08rem); }
+.primary-hero__location svg { flex: 0 0 auto; }
 .spatial-rig-backdrop { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.72; }
 .spatial-rig__canvas, .spatial-rig__canvas canvas { width: 100%; height: 100%; display: block; }
 .spatial-rig-backdrop__scrim {

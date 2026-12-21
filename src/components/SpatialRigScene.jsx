@@ -114,13 +114,6 @@ export default function SpatialRigScene({ activeSection = 'hero', onWebGLFail })
       geo(new THREE.EdgesGeometry(ribbonGeo, 18)),
       whiteWire
     ));
-    const circuitTrace = new THREE.LineSegments(
-      geo(new THREE.WireframeGeometry(geo(new THREE.TorusKnotGeometry(0.66, 0.012, 72, 4, 2, 3)))),
-      purpleWire
-    );
-    circuitTrace.position.z = 0.04;
-    circuitTrace.rotation.z = Math.PI / 4;
-    automationPipeline.add(circuitTrace);
     scene.add(automationPipeline);
 
     const modularMatrix = new THREE.Group();
@@ -225,7 +218,7 @@ export default function SpatialRigScene({ activeSection = 'hero', onWebGLFail })
       camera.position.y += (nodePos.y + 0.2 + pointer.y * 0.32 - camera.position.y) * 0.055;
       camera.position.z += (nodePos.z + 4.85 - camera.position.z) * 0.055;
       lookTarget.lerp(nodePos, 0.08);
-      camera.lookAt(lookTarget);
+      camera.lookAt(lookTarget.x, lookTarget.y + 0.35, lookTarget.z);
       neuralHub.rotation.y += delta * 0.16;
       neuralHub.rotation.x += delta * 0.07;
       automationPipeline.rotation.y += delta * 0.24;
