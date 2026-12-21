@@ -1,8 +1,10 @@
+import { MapPin } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { SPRING_SNAPPY, TACTILE_HOVER, TACTILE_TAP } from './MotionPrimitives.jsx';
 
 export default function PrimaryPaneHero({
   name = 'Elijah Berg',
+  location,
   role = 'Applied AI & Automation Engineer',
   tagline = 'Shipping applied AI and Python automation for real-world systems.',
   summary,
@@ -22,7 +24,15 @@ export default function PrimaryPaneHero({
     <section className="primary-hero" aria-labelledby="hero-heading">
       <div className="primary-hero__copy">
         <p className="primary-hero__eyebrow">{role}</p>
-        <h1 id="hero-heading" className="primary-hero__title">{name}</h1>
+        <div className="primary-hero__identity">
+          <h1 id="hero-heading" className="primary-hero__title">{name}</h1>
+          {location && (
+            <span className="primary-hero__location">
+              <MapPin aria-hidden="true" size={12} />
+              {location}
+            </span>
+          )}
+        </div>
         <p className="primary-hero__summary">{tagline || summary}</p>
         <div className="primary-hero__actions">
           {primaryCta.onClick ? (

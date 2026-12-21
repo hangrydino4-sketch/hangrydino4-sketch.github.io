@@ -19,6 +19,7 @@ export default function TelemetryRail({ onResume, activeSection, onSectionChange
       <div className="mt-8 flex min-h-0 flex-1 flex-col max-w-xl">
         <PrimaryPaneHero
           name="Elijah Berg"
+          location="Longmont, CO"
           role="Applied AI & Automation Engineer"
           tagline="Shipping applied AI and Python automation for real-world systems."
           primaryCta={{ label: 'View Projects', href: '#projects' }}
